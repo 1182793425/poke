@@ -1,0 +1,97 @@
+{
+  "completed": 9,
+  "total": 9,
+  "failures": [],
+  "results": [
+    {
+      "size": [
+        568,
+        320
+      ],
+      "scale": "80",
+      "failures": [],
+      "railWidth": 166.359375,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "scale": "100",
+      "failures": [],
+      "railWidth": 114.109375,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "scale": "120",
+      "failures": [],
+      "railWidth": 62.03125,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        667,
+        375
+      ],
+      "scale": "100",
+      "failures": [],
+      "railWidth": 154.71875,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        667,
+        375
+      ],
+      "scale": "120",
+      "failures": [],
+      "railWidth": 97.59375,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "scale": "80",
+      "failures": [],
+      "railWidth": 330.03125,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        667,
+        375
+      ],
+      "scale": "80",
+      "failures": [],
+      "railWidth": 212.03125,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "scale": "100",
+      "failures": [],
+      "railWidth": 272.71875,
+      "bubbles": 5
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "scale": "120",
+      "failures": [],
+      "railWidth": 215.59375,
+      "bubbles": 5
+    }
+  ]
+}

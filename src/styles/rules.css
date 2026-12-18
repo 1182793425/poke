@@ -1,0 +1,256 @@
+/* Controls for the custom hidden-hand rules. */
+.game-shell {
+  min-height: 760px;
+}
+.hand-dock {
+  height: 280px;
+}
+.bet-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.action-bar:has(.bet-controls) {
+  min-height: 99px;
+}
+.mode-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.mode-controls button {
+  padding: 7px 14px;
+  font-size: var(--text-sm);
+}
+.mode-controls .selected {
+  background: linear-gradient(var(--color-muted), var(--color-panel));
+  border-color: var(--color-text);
+}
+.mode-controls small {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.sealed-notice {
+  text-align: center;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  padding: 4px;
+}
+.bid-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bid-line label {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.bid-line input[type='number'] {
+  width: 72px;
+  padding: 6px;
+  font-size: var(--text-sm);
+}
+.bid-line input[type='range'] {
+  width: 100px;
+  padding: 0;
+  accent-color: var(--color-accent);
+}
+.bid-line > span {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.bid-line > span b {
+  color: var(--color-accent);
+  font-size: var(--text-md);
+}
+.bid-line button {
+  font-size: var(--text-sm);
+  padding: 9px 12px;
+}
+.choose-black {
+  background: linear-gradient(var(--color-panel), var(--color-page));
+  color: var(--color-text);
+  border: 2px solid var(--color-muted);
+  min-width: 130px;
+}
+.choose-white {
+  background: linear-gradient(var(--color-text), var(--color-text));
+  color: var(--color-panel);
+  border: 2px solid white;
+  min-width: 130px;
+}
+.dealer-center h2 {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  text-shadow: 0 3px var(--color-panel);
+}
+.dealer-center > p {
+  font-size: var(--text-sm);
+  margin-top: 8px;
+}
+.dealer-center > small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  margin-top: 10px;
+}
+.contest-seats {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.contest-seats span {
+  padding: 6px 10px;
+  border-radius: var(--radius-ui);
+  background: color-mix(in srgb, var(--color-panel) 66.67%, transparent);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.contest-seats .ready {
+  background: var(--color-accent);
+  color: var(--color-panel);
+}
+.contest-last {
+  font-size: var(--text-sm) !important;
+  color: var(--color-text);
+}
+.contest-last span {
+  font-size: var(--text-sm);
+}
+.skill-card.disguise {
+  background: linear-gradient(145deg, var(--color-muted), var(--color-panel));
+  border-color: var(--color-text);
+}
+.skill-card.random {
+  background: linear-gradient(145deg, var(--color-accent), var(--color-panel));
+  border-color: var(--color-accent);
+}
+.skill-card.suit {
+  background: linear-gradient(145deg, var(--color-panel), var(--color-panel));
+}
+.skill-card.exchange {
+  background: linear-gradient(145deg, var(--color-muted), var(--color-panel));
+}
+.skill-card.counter {
+  background: linear-gradient(145deg, var(--color-panel), var(--color-panel));
+}
+@media (max-height: 820px) and (min-width: 900px) {
+  .hand-dock {
+    height: 260px;
+  }
+  .game-shell {
+    min-height: 740px;
+  }
+  .action-bar:has(.bet-controls) {
+    min-height: 95px;
+  }
+  .hand-row {
+    min-height: 143px;
+  }
+}
+@media (max-width: 1100px) {
+  .bid-line input[type='range'] {
+    width: 70px;
+  }
+  .bid-line {
+    gap: 6px;
+  }
+  .bid-line button {
+    padding: 8px 10px;
+    font-size: var(--text-sm);
+  }
+  .mode-controls small {
+    max-width: 180px;
+  }
+  .dealer-center h2 {
+    font-size: var(--text-lg);
+  }
+}
+@media (max-width: 850px) {
+  .hand-dock {
+    height: auto;
+    min-height: 280px;
+  }
+  .game-shell {
+    min-height: 100dvh;
+  }
+  .mode-controls {
+    flex-wrap: wrap;
+  }
+  .bid-line {
+    justify-content: flex-start;
+  }
+  .bid-line input[type='range'] {
+    width: 80px;
+  }
+}
+@media (max-width: 580px) {
+  .action-bar:has(.bet-controls) {
+    min-height: 130px;
+  }
+  .bid-line {
+    gap: 5px;
+  }
+  .bid-line button {
+    padding: 7px 9px;
+    font-size: var(--text-sm);
+  }
+  .bid-line input[type='range'] {
+    width: 65px;
+  }
+  .bid-line label {
+    font-size: var(--text-sm);
+  }
+  .bid-line input[type='number'] {
+    width: 57px;
+    padding: 5px;
+  }
+  .bid-line > span {
+    font-size: var(--text-sm);
+  }
+  .mode-controls {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .mode-controls button {
+    padding: 7px 9px;
+    font-size: var(--text-sm);
+  }
+  .mode-controls small {
+    font-size: var(--text-sm);
+    max-width: none;
+  }
+  .sealed-notice {
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+  .dealer-center h2 {
+    font-size: var(--text-lg);
+  }
+  .dealer-center .contest-last {
+    font-size: var(--text-sm) !important;
+  }
+  .contest-seats {
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .contest-seats span {
+    font-size: var(--text-sm);
+    padding: 4px 6px;
+  }
+  .dealer-center .turn-indicator {
+    margin-top: 8px;
+  }
+  .dealer-center > small {
+    font-size: var(--text-sm);
+  }
+  .dealer-center > p {
+    font-size: var(--text-sm);
+  }
+}

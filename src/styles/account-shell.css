@@ -1,0 +1,271 @@
+/* One fixed account shell; only its content viewport scrolls between tabs. */
+.modal-shade.account-shade .account-dialog,
+.modal-shade.account-shade .account-dialog.friends-page {
+  position: relative !important;
+  inset: auto !important;
+  width: min(94vw, 1200px) !important;
+  height: min(88dvh, 780px) !important;
+  max-height: 88dvh !important;
+  max-width: 94vw !important;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) !important;
+  overflow: hidden !important;
+}
+.modal-shade.account-shade .account-dialog > .account-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-sm) !important;
+  min-height: var(--control-md);
+  margin: 0 !important;
+  padding: var(--space-sm) calc(var(--control-sm) + var(--space-md)) var(--space-sm) var(--space-sm) !important;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.modal-shade.account-shade .account-tabs > button {
+  flex: 0 0 auto;
+  min-width: 130px;
+  height: var(--control-md) !important;
+  margin: 0 !important;
+  padding: 0 var(--space-md) !important;
+  font-size: var(--text-md) !important;
+  white-space: nowrap;
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-muted) !important;
+  outline: none;
+  box-shadow: none !important;
+}
+.modal-shade.account-shade .account-tabs > button.active {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-accent) !important;
+}
+.modal-shade.account-shade .account-dialog > .account-content {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: var(--space-sm);
+  box-sizing: border-box;
+  align-content: start;
+}
+.modal-shade.account-shade .account-dialog > .close {
+  position: absolute;
+  top: calc(var(--space-lg) + var(--space-sm));
+  right: var(--space-lg);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  min-width: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--color-text) !important;
+}
+.account-dialog > .close svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.modal-shade.account-shade .account-dialog[data-account-tab='login'] {
+  overflow: auto !important;
+  padding-top: calc(var(--space-lg) + var(--control-sm)) !important;
+}
+.account-content > .friends-workspace {
+  height: 100%;
+  min-height: 0;
+}
+
+.modal-shade .friends-page .friend-row {
+  flex-wrap: nowrap !important;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+.modal-shade .friends-page .friend-row > .friend-person {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: 0 !important;
+  padding: var(--space-sm) !important;
+  gap: var(--space-sm);
+  overflow: hidden;
+}
+.friend-person-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  gap: var(--space-sm);
+}
+.friend-person-info > :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: var(--text-sm) !important;
+}
+.modal-shade .friends-page .friend-row > button:not(.friend-person) {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0 var(--space-sm) !important;
+  font-size: var(--text-sm) !important;
+}
+
+/* A friend is one quiet row: identity first, invitation as an inline action. */
+.modal-shade .friends-page .friend-row {
+  border-radius: var(--radius-ui);
+  padding: 0 var(--space-sm);
+  background: transparent;
+}
+.modal-shade .friends-page .friend-row-selected {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+.modal-shade .friends-page .friend-row > .friend-person {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.modal-shade .friends-page .friend-row > button.friend-invite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background: transparent !important;
+  color: var(--color-muted) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  font-weight: 400;
+}
+.friend-invite svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.modal-shade .friends-page .friend-invite:hover {
+  color: var(--color-text) !important;
+}
+/* Compact editing: fields and avatar selection share the same horizontal band. */
+.modal-shade .account-dialog .profile-edit-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-md) var(--space-lg);
+  align-items: start;
+}
+.profile-edit-fields {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.modal-shade .profile-edit-fields > label {
+  margin: 0;
+  gap: var(--space-sm);
+}
+.modal-shade .profile-edit-fields textarea {
+  min-height: var(--control-md);
+  height: calc(var(--control-md) + var(--space-md));
+  resize: vertical;
+}
+.profile-avatar-picker {
+  min-width: 0;
+}
+.modal-shade .profile-avatar-picker > p {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-md);
+  line-height: 1.3;
+}
+.modal-shade .profile-avatar-picker .avatar-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--control-sm)) !important;
+  grid-auto-rows: var(--control-sm);
+  align-content: start;
+  justify-content: start;
+  gap: var(--space-sm) !important;
+  width: 100%;
+  height: calc(2 * var(--control-sm) + 3 * var(--space-sm));
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  padding: var(--space-sm);
+  margin: 0;
+}
+.modal-shade .profile-avatar-picker .avatar-options button {
+  width: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  min-width: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  padding: 0 !important;
+}
+.modal-shade .profile-edit-grid > .button-row {
+  margin: 0;
+  gap: var(--space-md);
+}
+/* Profile overview: identity across the top; balances and metrics share a row. */
+.modal-shade .account-dialog[data-account-tab='profile'] > .account-content {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-md);
+}
+.modal-shade .account-dialog[data-account-tab='profile'] .profile-hero {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+.modal-shade .account-dialog .profile-hero > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+}
+.modal-shade .account-dialog .profile-hero .rank-badge {
+  justify-self: start;
+  min-height: 0;
+  padding: var(--space-sm);
+  font-size: var(--text-sm);
+}
+.modal-shade .account-dialog .profile-hero .profile-identifiers,
+.modal-shade .account-dialog .profile-hero p {
+  grid-column: 1 / -1;
+}
+.modal-shade .account-dialog[data-account-tab='profile'] .profile-points {
+  grid-column: 1;
+  align-self: stretch;
+  gap: var(--space-md);
+  padding: var(--space-sm);
+}
+.modal-shade .account-dialog[data-account-tab='profile'] .profile-metrics {
+  grid-column: 2;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.modal-shade .account-dialog .profile-metrics article {
+  margin: 0;
+  padding: var(--space-sm);
+}
+@media (max-width: 760px) {
+  .modal-shade .account-dialog .profile-edit-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .modal-shade .account-dialog[data-account-tab='profile'] .profile-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

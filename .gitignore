@@ -1,0 +1,8 @@
+.tools/
+node_modules/
+dist/
+*.log
+*.exe
+data/
+
+.env.local

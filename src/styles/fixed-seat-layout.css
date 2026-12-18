@@ -1,0 +1,150 @@
+/* All match sizes occupy a subset of the same five-seat template. */
+.game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.compact-seat {
+  position: absolute !important;
+  inset: auto !important;
+  translate: none !important;
+  transform: none !important;
+  margin: 0;
+}
+.game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.seat-0 {
+  left: 3% !important;
+  bottom: var(--space-sm) !important;
+}
+.game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.seat-1 {
+  left: 23% !important;
+  top: var(--space-sm) !important;
+}
+.game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.seat-2 {
+  right: 23% !important;
+  top: var(--space-sm) !important;
+}
+.game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.seat-3 {
+  right: 3% !important;
+  bottom: var(--space-sm) !important;
+}
+.game-shell.ingame.preparing .arena[data-seat-layout='five'] .opponent-seats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+}
+.game-shell.ingame.preparing .arena[data-seat-layout='five'] .seat-0 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.game-shell.ingame.preparing .arena[data-seat-layout='five'] .seat-1 {
+  grid-column: 2;
+  grid-row: 1;
+}
+.game-shell.ingame.preparing .arena[data-seat-layout='five'] .seat-2 {
+  grid-column: 3;
+  grid-row: 1;
+}
+.game-shell.ingame.preparing .arena[data-seat-layout='five'] .seat-3 {
+  grid-column: 4;
+  grid-row: 1;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .player-seat.compact-seat {
+    position: relative !important;
+    inset: auto !important;
+    align-self: center;
+    justify-self: center;
+    grid-row: 1;
+  }
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .seat-0 {
+    grid-column: 1;
+  }
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .seat-1 {
+    grid-column: 2;
+  }
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .seat-2 {
+    grid-column: 4;
+  }
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] .seat-3 {
+    grid-column: 5;
+  }
+  .game-shell.ingame:not(.preparing) .arena[data-seat-layout='five'] > .table-center {
+    width: calc(100% - 4 * var(--mobile-seat-width) - 8 * var(--space-sm)) !important;
+    top: 50% !important;
+    bottom: auto !important;
+    translate: -50% -50%;
+  }
+}
+/* Transient private information is always acknowledged at screen centre. */
+.private-result-shade.private-intel-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: auto !important;
+  padding: var(--space-md);
+  background: color-mix(in srgb, var(--color-page) 75%, transparent);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+  z-index: var(--layer-dialog) !important;
+}
+.private-intel-modal .private-result-dialog {
+  position: relative;
+  width: min(680px, calc(var(--ui-viewport-width) * 0.94)) !important;
+  max-height: calc(var(--ui-viewport-height) * 0.9) !important;
+  margin: 0 !important;
+  padding: var(--space-lg);
+  overflow: auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+.private-intel-modal .private-result-dialog > :is(span, h2) {
+  display: block;
+  padding-right: var(--control-sm);
+  margin: 0 0 var(--space-sm);
+}
+.private-intel-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.private-intel-modal .private-reveal-card {
+  margin: 0;
+  animation: none;
+}
+.private-intel-modal .private-reveal-card .playing-card {
+  height: clamp(84px, 25dvh, 150px);
+  width: auto;
+  aspect-ratio: 5 / 7;
+}
+.private-intel-description {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.private-intel-modal .private-intel-description p {
+  margin: 0;
+  font-size: var(--text-md) !important;
+}
+.private-intel-description small {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.private-intel-modal .private-result-dialog > .gold {
+  display: block;
+  width: auto;
+  margin: var(--space-md) 0 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  min-height: var(--control-md);
+}
+.private-intel-modal .private-result-dialog > .close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  padding: 0;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}

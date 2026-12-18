@@ -1,0 +1,831 @@
+/* Landscape game layout: one viewport, one spacing and type scale. */
+.game-shell {
+  --ui: clamp(12px, 1.15vw, 20px);
+  font-size: var(--text-md);
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  padding: 0 3vw 7vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      color-mix(in srgb, var(--color-panel) 66.67%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(155deg, var(--color-panel), var(--color-panel) 58%, var(--color-panel));
+}
+.game-shell button,
+.game-shell input,
+.game-shell select {
+  font-size: inherit;
+  min-height: 2.7em;
+  border-radius: var(--radius-ui);
+  padding: 0.55em 1em;
+}
+.game-shell .game-header {
+  height: 10vh;
+  min-height: 60px;
+  margin: 0 -3vw;
+  padding: 0 3vw;
+  display: flex;
+  align-items: center;
+  gap: 1.4vw;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+  box-shadow: 0 1px color-mix(in srgb, var(--color-text) 25.1%, transparent);
+}
+.game-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  flex: 1;
+}
+.game-header h1 {
+  font-size: var(--text-lg);
+  margin: 0;
+  color: var(--color-text);
+}
+.game-header .brand small {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.header-controls .account-entry {
+  font-size: var(--text-sm);
+}
+.game-header .back-button {
+  order: -1;
+}
+.game-shell .game-lobby {
+  max-width: 1500px;
+  margin: auto;
+  padding: 2vh 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.lobby-title {
+  padding: 1vh 0 2vh;
+}
+.lobby-title small {
+  letter-spacing: 0.3em;
+  color: var(--color-muted);
+}
+.lobby-title h2 {
+  font-size: var(--text-lg);
+  margin: 0.3em 0;
+}
+.lobby-title p {
+  margin: 0;
+  color: var(--color-text);
+}
+.game-shell .lobby-portals {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.8fr;
+  gap: 1.5vw;
+  margin: 1vh 0 3vh;
+}
+.game-shell .lobby-portals > button {
+  min-height: 25vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5em 2em;
+  border: 1px solid color-mix(in srgb, var(--color-text) 53.33%, transparent);
+  border-radius: var(--radius-ui);
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      color-mix(in srgb, var(--color-text) 53.33%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(140deg, var(--color-panel), var(--color-panel));
+  box-shadow: 0 0.5em 1.5em color-mix(in srgb, var(--color-panel) 33.33%, transparent);
+}
+.game-shell .lobby-portals > button:first-child {
+  background:
+    radial-gradient(circle at 85% 10%, var(--color-accent), transparent 55%),
+    linear-gradient(135deg, var(--color-accent), var(--color-panel));
+  color: var(--color-panel);
+}
+.game-shell .lobby-portals > button:nth-child(2) {
+  background:
+    radial-gradient(circle at 80% 10%, var(--color-text), transparent 55%),
+    linear-gradient(135deg, var(--color-panel), var(--color-panel));
+}
+.game-shell .lobby-portals span {
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+.game-shell .lobby-portals b {
+  font-size: var(--text-lg);
+  margin: 0.35em 0;
+}
+.game-shell .lobby-portals small {
+  font-size: var(--text-sm);
+  opacity: 0.85;
+}
+.game-shell .room-directory {
+  padding: 1em 1.3em;
+  border: 1px solid color-mix(in srgb, var(--color-muted) 25.1%, transparent);
+  border-radius: var(--radius-ui);
+  background: color-mix(in srgb, var(--color-panel) 53.33%, transparent);
+}
+.room-directory > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.room-directory h3 {
+  font-size: var(--text-md);
+}
+.room-directory h3 small {
+  font-size: var(--text-sm);
+  margin-left: 1em;
+}
+.game-shell .room-filters {
+  display: flex;
+  gap: 0.7em;
+}
+.room-filters input {
+  flex: 1;
+}
+.game-shell .room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1em;
+}
+.game-shell .empty-rooms {
+  padding: 1em;
+  color: var(--color-text);
+}
+.lobby-footnote {
+  display: block;
+  text-align: center;
+  margin-top: 1.5em;
+  color: var(--color-text);
+}
+.game-shell.ingame {
+  height: 100dvh;
+  min-height: 560px;
+  display: grid;
+  grid-template-rows: 10vh 5vh 1fr 31vh 7vh;
+  padding: 0 2vw;
+  gap: 0;
+}
+.ingame .game-header {
+  margin: 0 -2vw;
+  padding: 0 2vw;
+}
+.game-shell .round-banner {
+  margin: 0;
+  padding: 0.3em 1em;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  justify-content: center;
+  gap: 1.5em;
+}
+.round-banner .round-dots {
+  display: none;
+}
+.game-shell .arena {
+  position: relative;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.arena .table-rim,
+.arena .table-shadow {
+  display: none;
+}
+.game-shell .table-center {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 48%;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.table-center .pot {
+  margin: 0 auto 0.5em;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.table-center .pot strong {
+  font-size: var(--text-lg);
+  line-height: 1.1;
+}
+.table-center .pot > span {
+  font-size: var(--text-sm);
+}
+.table-center .community-cards {
+  gap: 0.5em;
+  justify-content: center;
+}
+.game-shell .community-cards .playing-card {
+  width: clamp(46px, 5vw, 88px);
+  height: clamp(65px, 7vw, 122px);
+}
+.game-shell .round-note {
+  font-size: var(--text-sm);
+  margin: 0.6em 0;
+  opacity: 0.7;
+}
+.game-shell .player-seat.compact-seat {
+  position: absolute;
+  top: 6%;
+  left: 3%;
+  width: 19%;
+  padding: 0.4em;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  transform: none;
+}
+.game-shell .seat-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2em;
+}
+.game-shell .seat-person {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
+}
+.seat-person .portrait-ring {
+  width: 3.5em !important;
+  height: 3.5em !important;
+  display: grid;
+  place-items: center;
+}
+.seat-person .profile-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.seat-person b {
+  font-size: var(--text-md);
+}
+.game-shell .opponent-cards {
+  display: flex;
+  gap: 0.4em;
+  margin: 0.5em 0 0 3em;
+}
+.game-shell .opponent-cards .playing-card {
+  width: 3.2em;
+  height: 4.5em;
+}
+.game-shell .seat-caption {
+  font-size: var(--text-sm);
+  display: flex;
+  gap: 1em;
+  justify-content: flex-start;
+  margin: 0.5em 0 0 4em;
+}
+.game-shell .seat-1 {
+  left: auto !important;
+  right: 3%;
+  top: 6%;
+}
+.arena[data-opponents='1'] .seat-0 {
+  left: 40%;
+  top: 0;
+}
+.arena[data-opponents='3'] .seat-1 {
+  left: 40% !important;
+  right: auto;
+  top: -2%;
+}
+.arena[data-opponents='3'] .seat-2 {
+  left: auto !important;
+  right: 3%;
+  top: 6%;
+}
+.arena[data-opponents='4'] .seat-0 {
+  top: 40%;
+}
+.arena[data-opponents='4'] .seat-1 {
+  left: 23% !important;
+  right: auto;
+  top: -2%;
+}
+.arena[data-opponents='4'] .seat-2 {
+  left: auto !important;
+  right: 23%;
+  top: -2%;
+}
+.arena[data-opponents='4'] .seat-3 {
+  left: auto !important;
+  right: 3%;
+  top: 40%;
+}
+.player-seat.active .portrait-ring {
+  box-shadow:
+    0 0 0 3px var(--color-accent),
+    0 0 25px color-mix(in srgb, var(--color-accent) 53.33%, transparent);
+}
+.game-shell .hand-dock {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 1.5vw;
+  margin: 0;
+  padding: 0 1vw;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--color-panel) 73.33%, transparent),
+    transparent
+  );
+  box-shadow: none;
+  min-height: 0;
+  z-index: 5;
+}
+.game-shell .self-player {
+  position: relative;
+  align-self: end;
+  flex: 0 0 11vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  margin: 0 0 1em;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.self-player .portrait-ring {
+  width: 5em !important;
+  height: 5em !important;
+}
+.self-player .profile-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.self-player > small {
+  font-size: var(--text-sm);
+}
+.self-player .contribution {
+  display: none;
+}
+.game-shell .dock-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.game-shell .action-bar {
+  min-height: 4em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.3em;
+  background: none;
+  border: 0;
+}
+.game-shell .hand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5vw;
+  min-height: 0;
+  flex: 1;
+  padding: 0;
+  background: none;
+}
+.game-shell .hole-area {
+  flex: 0 0 auto;
+  position: relative;
+  padding: 0;
+}
+.game-shell .hole-cards {
+  display: flex;
+  gap: 0.6em;
+}
+.game-shell .hole-cards .playing-card {
+  width: clamp(65px, 6.8vw, 120px);
+  height: clamp(90px, 9.4vw, 165px);
+}
+.hand-label {
+  font-size: var(--text-sm);
+  margin-bottom: 0.4em;
+}
+.hand-label small {
+  font-size: var(--text-sm);
+}
+.game-shell .hand-divider {
+  width: 1px;
+  align-self: stretch;
+  background: color-mix(in srgb, var(--color-text) 20%, transparent);
+  margin: 1em 0.5em;
+  min-height: 0;
+}
+.game-shell .skill-hand {
+  min-width: 0;
+  width: min(51vw, 900px);
+  max-width: 51vw;
+  flex: 0 1 51vw;
+}
+.game-shell .skill-cards {
+  display: flex;
+  gap: 0.6em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5em 0.2em 1em;
+  max-width: 100%;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+}
+.game-shell .skill-card {
+  flex: 0 0 clamp(80px, 8vw, 140px);
+  width: clamp(80px, 8vw, 140px);
+  height: clamp(105px, 10vw, 176px);
+  padding: 0.5em;
+  transform: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 0;
+}
+.game-shell .skill-card > span {
+  font-size: var(--text-lg);
+}
+.game-shell .skill-card > b {
+  font-size: var(--text-sm);
+}
+.game-shell .skill-card > small,
+.game-shell .skill-card > em {
+  font-size: var(--text-sm);
+}
+.game-shell .dock-tools {
+  position: absolute;
+  right: 1vw;
+  top: 0;
+  display: flex;
+  gap: 0.35em;
+  font-size: var(--text-sm);
+}
+.dock-tools .quick-chat-trigger,
+.dock-tools .dock-intel {
+  display: none;
+}
+.game-shell .hand-label small {
+  display: none;
+}
+.game-shell .bet-announcement {
+  display: flex;
+  gap: 0.65em;
+  align-items: baseline;
+  justify-content: center;
+  top: 75%;
+  left: 50%;
+  padding: 0.55em 1em;
+  font-size: var(--text-sm);
+  background: color-mix(in srgb, var(--color-panel) 73.33%, transparent);
+  border: 0;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.game-shell .bet-announcement b,
+.game-shell .bet-announcement span,
+.game-shell .bet-announcement strong {
+  font-size: var(--text-md);
+  line-height: 1.3;
+}
+.game-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding: 0.4em 2vw;
+  margin: 0 -2vw;
+  background: color-mix(in srgb, var(--color-panel) 90.98%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-muted) 25.1%, transparent);
+  z-index: 8;
+  font-size: var(--text-sm);
+}
+.game-status-bar .energy-meter {
+  flex: 1;
+}
+.game-status-bar .energy-meter > div {
+  height: 1.4em;
+}
+.game-status-bar b {
+  color: var(--color-accent);
+}
+.game-shell .settings-audio-button {
+  position: fixed;
+  z-index: 71;
+  left: 50%;
+  top: 64%;
+  transform: translateX(-50%);
+}
+.settings-page {
+  min-height: 260px;
+}
+.settings-page label {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 1em 0;
+}
+.settings-page select {
+  flex: 1;
+}
+.friends-page.account-dialog {
+  width: 96vw;
+  max-width: 1500px;
+  height: 92dvh;
+  max-height: 92dvh;
+  padding: 1.5em;
+  background: linear-gradient(135deg, var(--color-panel), var(--color-panel));
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
+  border-radius: var(--radius-ui);
+  display: flex;
+  flex-direction: column;
+}
+.friends-page .account-tabs {
+  flex-shrink: 0;
+}
+.friends-page h2 {
+  margin: 0.5em 0;
+}
+.friends-workspace {
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) 1fr;
+  gap: 1.5em;
+  flex: 1;
+  min-height: 0;
+}
+.friends-sidebar {
+  overflow: auto;
+  padding-right: 1em;
+  border-right: 1px solid color-mix(in srgb, var(--color-muted) 26.67%, transparent);
+}
+.friends-page .friend-row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0.7em;
+  background: color-mix(in srgb, var(--color-text) 3.53%, transparent);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8.24%, transparent);
+}
+.friends-page .friend-person {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+}
+.friends-page .friend-row button {
+  font-size: var(--text-sm);
+}
+.friends-conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.friends-conversation > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5em 0;
+}
+.friends-conversation .friend-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 1em;
+  background: color-mix(in srgb, var(--color-page) 25.1%, transparent);
+  border: 0;
+}
+.friends-conversation .chat-messages {
+  flex: 1;
+  max-height: none;
+  overflow: auto;
+  padding: 1em;
+}
+.friends-conversation .friend-chat form {
+  display: flex;
+  gap: 0.8em;
+}
+.friends-conversation input {
+  flex: 1;
+}
+.friends-conversation .chat-messages article {
+  width: fit-content;
+  max-width: 80%;
+  padding: 0.5em 1em;
+  margin-bottom: 1em;
+  background: var(--color-panel);
+  border-radius: var(--radius-ui);
+}
+.friends-conversation .chat-messages article.mine {
+  margin-left: auto;
+  background: var(--color-panel);
+  border-radius: var(--radius-ui);
+}
+.conversation-empty {
+  margin: auto;
+  opacity: 0.6;
+}
+.friend-search {
+  display: flex;
+  gap: 0.4em;
+}
+.friend-search input {
+  min-width: 0;
+  width: 100%;
+}
+.match-results.result-banner {
+  width: min(1100px, 96vw) !important;
+}
+.standing-cards,
+.result-hole,
+.result-board {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.result-divider {
+  display: block;
+  width: 1px;
+  height: 3.5em;
+  background: color-mix(in srgb, var(--color-text) 33.33%, transparent);
+  margin: 0 0.5em;
+}
+.standing-cards .unused {
+  filter: grayscale(1);
+  opacity: 0.32;
+}
+.standing-cards .playing-card:not(.unused) {
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    0 0 12px color-mix(in srgb, var(--color-accent) 33.33%, transparent);
+}
+.match-results .showdown-row {
+  grid-template-columns: 180px minmax(0, 1fr) 100px;
+}
+.match-results .standing-cards .playing-card {
+  width: clamp(28px, 4vw, 64px);
+  height: clamp(40px, 5.6vw, 90px);
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .game-shell.ingame {
+    min-height: 360px;
+    grid-template-rows: 11vh 5vh 1fr 33vh 8vh;
+  }
+  .game-shell {
+    --ui: clamp(10px, 1.2vw, 14px);
+  }
+  .game-shell .action-bar {
+    min-height: 2.8em;
+  }
+  .game-shell .hole-cards .playing-card {
+    width: 6vw;
+    height: 8.2vw;
+  }
+  .game-shell .skill-card {
+    height: 8.5vw;
+    flex-basis: 7vw;
+    min-height: 0;
+  }
+  .game-shell .community-cards .playing-card {
+    width: 4vw;
+    height: 5.6vw;
+  }
+  .game-shell .opponent-cards .playing-card {
+    width: 2.6em;
+    height: 3.6em;
+  }
+  .game-shell .table-center {
+    top: 56%;
+  }
+  .game-shell .lobby-portals > button {
+    min-height: 24vh;
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .game-shell {
+    min-width: 700px;
+  }
+  .game-shell.ingame {
+    min-width: 700px;
+  }
+  .friends-page.account-dialog {
+    width: 98vw;
+  }
+  .friends-workspace {
+    grid-template-columns: 35% 1fr;
+    gap: 0.5em;
+  }
+  .friends-sidebar {
+    padding-right: 0.4em;
+  }
+  .friends-page .friend-row {
+    padding: 0.3em;
+  }
+  .game-shell:before {
+    content: '横屏体验更佳 · 请旋转设备';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    text-align: center;
+    background: var(--color-panel);
+    z-index: 100;
+    font-size: var(--text-sm);
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.game-shell {
+  color: var(--color-text);
+}
+.game-shell .game-header {
+  width: auto;
+  max-width: none;
+}
+.game-shell h2,
+.game-shell h3,
+.game-shell h4 {
+  color: var(--color-text);
+}
+.game-shell .practice-portal small {
+  color: var(--color-panel);
+}
+.game-shell .lobby-title h2 {
+  color: var(--color-text);
+}
+.game-shell .scenery {
+  opacity: 0.15;
+}
+.reaction-picker .reaction-sticker {
+  font-size: var(--text-lg);
+}
+.game-shell .lobby-center {
+  max-height: 100%;
+  overflow: auto;
+  font-size: var(--text-sm);
+}
+.friends-page .friend-chat h3 {
+  color: var(--color-text);
+}
+
+.friends-page.account-dialog {
+  position: fixed;
+  inset: 2dvh 2vw;
+  width: 96vw;
+  max-width: none;
+  height: 96dvh;
+  max-height: none;
+  margin: 0;
+  transform: none;
+}
+.friends-page .account-tabs {
+  display: flex;
+  gap: 0.5em;
+}
+.friends-page .close {
+  font-size: var(--text-md);
+}
+.friends-page .friend-person {
+  color: var(--color-text);
+}
+.friends-page .friend-search input {
+  font-size: var(--text-sm);
+}
+.settings-page {
+  padding-bottom: 5em !important;
+}

@@ -1,0 +1,216 @@
+/* Focused decision flow: one primary row, optional detail. */
+.simple-actions {
+  width: 100%;
+}
+.decision-context {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 13px;
+}
+.decision-context > b {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+.decision-context > span {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.decision-context > small {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.three-decisions {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.75fr;
+  gap: 12px;
+}
+.three-decisions button {
+  min-height: 76px;
+  text-align: left;
+  padding: 15px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.three-decisions strong {
+  font-size: var(--text-lg);
+  letter-spacing: 1px;
+}
+.three-decisions span {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  opacity: 0.85;
+}
+.three-decisions .retreat-action {
+  background: var(--color-panel);
+  box-shadow: none;
+  border-color: var(--color-panel);
+}
+.advanced-toggle {
+  font-size: var(--text-sm);
+  background: none !important;
+  box-shadow: none;
+  border: 0;
+  color: var(--color-muted);
+  padding: 10px 0 0;
+}
+.advanced-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid color-mix(in srgb, var(--color-muted) 26.67%, transparent);
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: var(--text-sm);
+}
+.advanced-actions input {
+  width: 85px;
+  padding: 7px;
+  font-size: var(--text-md);
+}
+.advanced-actions button {
+  font-size: var(--text-sm);
+  padding: 9px;
+}
+.reveal-own {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--text-sm);
+  background: var(--color-panel);
+  border-color: var(--color-muted);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.reveal-own small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.new-skill-list {
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+.new-skill-list article {
+  background: color-mix(in srgb, var(--color-page) 50.2%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 26.67%, transparent);
+  border-radius: var(--radius-ui);
+  padding: 12px;
+}
+.new-skill-list b {
+  color: var(--color-text);
+}
+.new-skill-list p {
+  font-size: var(--text-sm) !important;
+  line-height: 1.6 !important;
+  margin: 5px 0 0 !important;
+}
+.receive-dialog .skill-art {
+  height: 160px;
+  width: 125px;
+}
+.receive-dialog .skill-art > span {
+  font-size: var(--text-lg);
+}
+.receive-dialog .skill-art > b {
+  font-size: var(--text-md);
+}
+.receive-dialog {
+  max-height: 92dvh;
+  overflow: auto;
+}
+.hand-dock {
+  min-height: 300px;
+}
+.operation-heading,
+.mode-controls {
+  display: none;
+}
+.communication-step > small {
+  display: block;
+}
+.action-bar {
+  min-height: 80px;
+}
+.advanced-actions input {
+  background: var(--color-page);
+  color: var(--color-text);
+}
+.skill-card:disabled {
+  opacity: 0.55;
+}
+.waiting-pill {
+  background: transparent;
+  border: 0;
+}
+.dock-tools button {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--color-panel) 40%, transparent);
+  box-shadow: none;
+}
+.round-note {
+  opacity: 0.7;
+}
+.community-cards {
+  margin-top: 8px;
+}
+@media (max-width: 850px) {
+  .decision-context {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .decision-context > b {
+    width: 100%;
+    order: -1;
+  }
+  .decision-context > small {
+    margin-left: auto;
+  }
+  .three-decisions button {
+    padding: 13px 15px;
+  }
+  .three-decisions strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+}
+@media (max-width: 580px) {
+  .three-decisions {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .three-decisions .retreat-action {
+    grid-column: 1/-1;
+    min-height: 43px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+  }
+  .three-decisions .retreat-action strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions button {
+    min-height: 77px;
+    padding: 14px;
+  }
+  .decision-context > b {
+    font-size: var(--text-md);
+  }
+  .decision-context > span,
+  .decision-context > small {
+    font-size: var(--text-sm);
+  }
+  .hand-dock {
+    min-height: 400px;
+  }
+  .advanced-actions span {
+    font-size: var(--text-sm);
+  }
+}

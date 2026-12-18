@@ -1,0 +1,341 @@
+/* Public effects explain action and card slot while keeping hidden faces concealed. */
+.public-event {
+  position: fixed;
+  z-index: 75;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  width: 570px;
+  max-width: 92vw;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-ui);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-panel) 96.08%, transparent),
+    color-mix(in srgb, var(--color-page) 96.08%, transparent)
+  );
+  box-shadow:
+    0 12px 60px color-mix(in srgb, var(--color-page) 80%, transparent),
+    0 0 30px color-mix(in srgb, var(--color-accent) 20%, transparent);
+  padding: 23px 30px;
+  text-align: center;
+  pointer-events: none;
+}
+.public-event h2 {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  margin: 9px 0 13px;
+}
+.event-kicker {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  letter-spacing: 3px;
+}
+.public-event p {
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-top: 14px;
+}
+.reveal-choices {
+  display: flex;
+  gap: 13px;
+  justify-content: center;
+  margin: 17px 0;
+}
+.reveal-choices > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 66px;
+  animation: reveal-choice 0.55s both;
+  animation-delay: var(--delay);
+}
+.reveal-choices b {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.reveal-choices .black,
+.reveal-choices .white {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 64px;
+  font-size: var(--text-lg);
+  border-radius: var(--radius-ui);
+  border: 2px solid var(--color-panel);
+  background: var(--color-page);
+  box-shadow: 0 5px 8px color-mix(in srgb, var(--color-page) 33.33%, transparent);
+}
+.reveal-choices .white {
+  background: var(--color-text);
+  color: var(--color-panel);
+  border-color: var(--color-accent);
+}
+.reveal-choices .black {
+  color: var(--color-page);
+  background: var(--color-panel);
+}
+.reveal-choices small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.reveal-choices .qualified small {
+  color: var(--color-accent);
+  font-weight: 800;
+}
+.reveal-choices .qualified > span {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 33.33%, transparent);
+}
+.change-route {
+  display: flex;
+  position: relative;
+  gap: 45px;
+  justify-content: center;
+  margin: 16px 0;
+}
+.change-route > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 180px;
+}
+.change-route b {
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.change-route small {
+  font-size: var(--text-sm);
+  width: 100%;
+  color: var(--color-muted);
+}
+.change-route .playing-card {
+  animation: public-card-shift 0.8s ease-in-out;
+}
+.change-route > div:nth-child(2) .playing-card {
+  animation-direction: reverse;
+}
+.exchange-arrow {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  animation: exchange-pulse 0.7s infinite alternate;
+}
+.changed-suit {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+.affected-you {
+  display: block;
+  margin-top: 12px;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  background: color-mix(in srgb, var(--color-panel) 33.33%, transparent);
+  border-radius: var(--radius-ui);
+  padding: 7px;
+}
+.skill-target-route {
+  font-size: var(--text-md);
+  color: var(--color-text);
+}
+.skill-target-route span {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  margin: 0 16px;
+}
+.card-motion.suit {
+  animation: suit-morph 1s ease-in-out 2;
+}
+.card-motion.exchange {
+  animation: exchange-card 0.8s ease-in-out 2;
+}
+.card-motion.random {
+  animation: replace-card 0.8s ease-in-out 2;
+}
+.card-change-tag {
+  display: block;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  max-width: 90px;
+  margin-top: 9px;
+  text-align: center;
+  white-space: normal;
+}
+.hole-cards .card-button {
+  position: relative;
+}
+.change-alert {
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+}
+.personal-change {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-muted);
+}
+.personal-change > small {
+  color: var(--color-panel);
+  font-size: var(--text-sm);
+}
+.personal-change h3 {
+  margin: 8px 0;
+  font-size: var(--text-md);
+}
+.personal-change p {
+  font-size: var(--text-sm) !important;
+  margin: 6px 0 !important;
+}
+.private-card-diff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.private-card-diff > span {
+  font-size: var(--text-lg);
+}
+.private-card-diff small {
+  color: var(--color-panel);
+  font-size: var(--text-sm);
+}
+.flash-enter-active,
+.flash-leave-active {
+  transition:
+    opacity 0.25s,
+    scale 0.25s;
+}
+.flash-enter-from,
+.flash-leave-to {
+  opacity: 0;
+  scale: 0.9;
+}
+@keyframes reveal-choice {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateY(0);
+  }
+}
+@keyframes suit-morph {
+  0%,
+  100% {
+    filter: none;
+  }
+  45% {
+    filter: drop-shadow(0 0 15px var(--color-muted)) hue-rotate(45deg);
+    transform: rotateY(35deg) translateY(-8px);
+  }
+}
+@keyframes exchange-card {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(13px) translateY(-8px);
+    filter: drop-shadow(0 0 10px var(--color-accent));
+  }
+}
+@keyframes replace-card {
+  0%,
+  100% {
+    transform: rotateY(0);
+  }
+  50% {
+    transform: rotateY(90deg) translateY(-10px);
+  }
+}
+@keyframes public-card-shift {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(23px) rotate(10deg);
+  }
+}
+@keyframes exchange-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+@media (max-width: 580px) {
+  .public-event {
+    top: 19%;
+    padding: 18px 14px;
+  }
+  .public-event h2 {
+    font-size: var(--text-lg);
+  }
+  .reveal-choices {
+    gap: 8px;
+  }
+  .reveal-choices > div {
+    min-width: 42px;
+  }
+  .reveal-choices b {
+    font-size: var(--text-sm);
+  }
+  .reveal-choices .black,
+  .reveal-choices .white {
+    width: 38px;
+    height: 50px;
+    font-size: var(--text-lg);
+  }
+  .reveal-choices small {
+    font-size: var(--text-sm);
+  }
+  .change-route {
+    gap: 28px;
+  }
+  .change-route > div {
+    max-width: 130px;
+  }
+  .change-route b {
+    font-size: var(--text-sm);
+  }
+  .public-event p {
+    font-size: var(--text-sm);
+  }
+  .card-change-tag {
+    font-size: var(--text-sm);
+    max-width: 60px;
+  }
+  .affected-you {
+    font-size: var(--text-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-event *,
+  .card-motion {
+    animation: none !important;
+  }
+}
+.duel-choice {
+  min-width: 110px;
+  font-size: var(--text-md);
+  padding: 16px;
+}
+.reveal-choices .gesture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 68px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-ui);
+  background: var(--color-panel);
+  font-size: var(--text-lg);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-page) 33.33%, transparent);
+}

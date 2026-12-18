@@ -1,0 +1,97 @@
+/* Compact horizontal settings: artwork left, controls and actions right. */
+.modal-shade.settings-shade .dialog.settings-page {
+  width: min(calc(var(--ui-viewport-width) * 0.94), 1040px) !important;
+  padding: var(--space-lg) !important;
+}
+.modal-shade .settings-page > h2 {
+  margin: 0 0 var(--space-md);
+  padding-right: var(--control-sm);
+}
+.modal-shade .settings-page .settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: var(--space-lg);
+}
+.settings-appearance,
+.settings-controls {
+  min-width: 0;
+}
+.settings-theme-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.settings-theme-summary > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+.settings-theme-summary b {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.modal-shade .settings-page .card-theme-preview {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm);
+  gap: var(--space-sm);
+}
+.modal-shade .settings-page .card-theme-preview .playing-card.rune-tile {
+  height: clamp(74px, 13dvh, 104px) !important;
+}
+.settings-controls {
+  display: grid;
+  gap: var(--space-md);
+}
+.modal-shade .settings-page .settings-controls .setting-row {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) 4ch;
+  grid-column: auto !important;
+  gap: var(--space-sm);
+  align-items: center;
+  margin: 0 !important;
+}
+.modal-shade .settings-page .settings-controls input[type='range'] {
+  grid-column: auto !important;
+  min-width: 0;
+  width: 100%;
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  margin: 0;
+}
+.settings-controls output {
+  text-align: right;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.settings-controls .setting-row > span {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.modal-shade .settings-page .settings-actions > button {
+  flex: 1 1 auto;
+  min-height: var(--control-sm) !important;
+  padding: var(--space-sm) !important;
+  font-size: var(--text-sm) !important;
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .modal-shade .settings-page .settings-grid {
+    gap: var(--space-md);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .settings-theme-summary {
+    flex-wrap: wrap;
+  }
+  .modal-shade .settings-page .card-theme-preview {
+    flex-wrap: wrap;
+  }
+}

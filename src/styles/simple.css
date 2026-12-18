@@ -1,0 +1,459 @@
+/* Only local readability adjustments; retain the established table theme. */
+.self-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--radius-ui);
+  background: var(--color-page);
+  color: var(--color-text);
+  border: 1px solid var(--color-panel);
+  font-size: var(--text-sm);
+}
+.self-summary span {
+  white-space: nowrap;
+}
+.self-summary strong {
+  font-size: var(--text-md);
+  color: var(--color-accent);
+  margin-left: 4px;
+}
+.self-summary > b {
+  font-size: var(--text-sm);
+}
+.simple-skill-effect h2 {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+.literal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 22px 0;
+}
+.literal-end {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 90px;
+}
+.literal-end b {
+  font-size: var(--text-sm);
+}
+.demo-card {
+  position: relative;
+  width: 64px;
+  height: 88px;
+  background: var(--color-text);
+  border: 2px solid var(--color-muted);
+  border-radius: var(--radius-ui);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-lg);
+  color: var(--color-panel);
+}
+.demo-card i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-muted);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  border-radius: var(--radius-ui);
+  animation: mask-cover 4.5s ease both;
+}
+.literal-arrow {
+  font-size: var(--text-lg);
+  color: var(--color-panel);
+}
+.simple-skill-effect p {
+  font-size: var(--text-md);
+  margin: 0;
+}
+.simple-skill-effect > small {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-panel);
+}
+.exchange .demo-card.first {
+  animation: swap-right 4.5s ease both;
+}
+.exchange .demo-card.second {
+  animation: swap-left 4.5s ease both;
+}
+.random .demo-card.first {
+  animation: replace-out 4.5s ease both;
+}
+.suit .demo-card.second {
+  color: var(--color-panel);
+  animation: card-show 4.5s ease both;
+}
+.peek .literal-arrow,
+.counter .literal-arrow {
+  animation: card-show 4.5s ease both;
+}
+@keyframes swap-right {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  65%,
+  100% {
+    transform: translateX(163px);
+  }
+}
+@keyframes swap-left {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  65%,
+  100% {
+    transform: translateX(-163px);
+  }
+}
+@keyframes replace-out {
+  0%,
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes card-show {
+  0%,
+  20% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  65%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes mask-cover {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  65%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.simple-skill-effect h2,
+.simple-skill-effect p {
+  color: var(--color-text);
+}
+.literal-end b {
+  color: var(--color-text);
+}
+.simple-skill-effect > small {
+  color: var(--color-muted);
+}
+.literal-arrow {
+  color: var(--color-accent);
+}
+
+/* Content determines each row's size: no card strip can grow underneath the action bar. */
+.game-shell.ingame {
+  height: 100dvh;
+  min-height: 0;
+  grid-template-rows: 58px 24px minmax(200px, 1fr) auto;
+  overflow: auto;
+}
+.hand-dock {
+  height: auto !important;
+  min-height: 0;
+  max-height: none;
+  align-items: stretch;
+}
+.dock-main {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 10px;
+  align-content: start;
+}
+.action-bar {
+  display: block;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto;
+  align-self: stretch;
+}
+.action-bar:has(> .choose-black),
+.action-bar:has(> .duel-choice) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hand-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  min-height: 0;
+  gap: 16px;
+  overflow: visible;
+}
+.hand-divider,
+.own-contribution-mobile {
+  display: none !important;
+}
+.hole-area {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hole-area > .hand-label {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.hole-cards {
+  grid-column: 1;
+  grid-row: 2;
+}
+.reveal-own {
+  position: static;
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  max-width: 110px;
+  box-shadow: none;
+}
+.skill-hand {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+}
+.skill-hand .hand-label {
+  min-height: 14px;
+}
+.skill-cards {
+  height: 94px;
+  max-width: 100%;
+  margin: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.skill-card {
+  flex-shrink: 0;
+}
+.empty-hand {
+  padding: 12px 0;
+  margin: 0;
+  min-height: 0;
+}
+.dock-tools {
+  position: static;
+  margin: 0;
+  align-self: start;
+  min-width: 145px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(65px, 1fr));
+}
+.raise-dialog > .raise-picker {
+  position: relative;
+  inset: auto;
+  width: 430px;
+  max-width: 94vw;
+  max-height: 90dvh;
+  overflow: auto;
+  margin: 0;
+  padding: 20px;
+}
+.raise-dialog .raise-caption {
+  padding-right: 30px;
+}
+.raise-dialog .close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+.raise-dialog {
+  z-index: 80;
+}
+.card-button {
+  cursor: default;
+}
+.card-button:hover {
+}
+.three-decisions {
+  grid-template-columns: 1.2fr 1fr 0.75fr;
+}
+@media (max-width: 850px) {
+  .self-player {
+    display: none;
+  }
+  .hand-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dock-tools {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    width: auto;
+    overflow: visible;
+  }
+  .dock-tools button {
+    min-height: 28px;
+  }
+  .self-summary {
+    flex-wrap: wrap;
+  }
+  .self-summary > b {
+    display: none;
+  }
+  .self-summary span {
+    font-size: var(--text-sm);
+  }
+  .self-summary strong {
+    font-size: var(--text-md);
+  }
+  .hole-area {
+    grid-template-columns: auto;
+  }
+  .reveal-own {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: none;
+  }
+  .skill-cards {
+    height: 94px;
+  }
+  .hand-label {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .hand-label small {
+    line-height: 1.4;
+  }
+}
+@media (max-width: 650px) {
+  .game-shell.ingame {
+    grid-template-rows: 54px 22px minmax(210px, 1fr) auto;
+    padding-bottom: 8px;
+  }
+  .hand-dock {
+    padding: 9px;
+  }
+  .dock-main {
+    gap: 9px;
+  }
+  .self-summary {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .self-summary span {
+    width: calc(50% - 4px);
+    font-size: var(--text-sm);
+  }
+  .self-summary strong {
+    font-size: var(--text-md);
+  }
+  .hand-row {
+    gap: 10px;
+  }
+  .hole-area {
+    width: 110px;
+  }
+  .decision-context {
+    display: none;
+  }
+  .three-decisions button {
+    min-height: 52px;
+  }
+  .three-decisions .retreat-action {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .three-decisions strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+  .skill-card {
+    width: 54px;
+    height: 75px;
+  }
+  .skill-cards {
+    height: 94px;
+  }
+  .skill-hand {
+    min-width: 0;
+  }
+  .literal-stage {
+    gap: 12px;
+  }
+  .literal-end {
+    min-width: 75px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .game-shell.ingame {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: 44px minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .hand-dock {
+    height: auto !important;
+    min-height: 0;
+    overflow-y: auto;
+    grid-row: 2;
+  }
+  .dock-main {
+    grid-template-rows: auto auto auto;
+  }
+  .self-summary {
+    flex-wrap: wrap;
+    padding: 4px;
+  }
+  .self-summary > b {
+    display: none;
+  }
+  .self-summary span {
+    font-size: var(--text-sm);
+  }
+  .self-summary strong {
+    font-size: var(--text-sm);
+  }
+  .hand-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dock-tools {
+    grid-column: 1/-1;
+  }
+  .arena {
+    min-height: 0;
+  }
+  .hole-area {
+    width: 95px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .simple-skill-effect * {
+    animation: none !important;
+  }
+}

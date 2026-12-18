@@ -1,0 +1,330 @@
+.game-shell:not(.ingame) {
+  overflow: auto;
+}
+.game-lobby {
+  width: min(1120px, 100%);
+  margin: auto;
+  padding: 25px 15px;
+  min-width: 0;
+}
+.lobby-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.lobby-welcome h2 {
+  font-size: var(--text-lg);
+  margin: 6px 0;
+}
+.lobby-welcome p {
+  font-size: var(--text-md);
+  opacity: 0.7;
+}
+.lobby-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--surface-line);
+  padding: 14px 20px;
+  border-radius: var(--radius-ui);
+}
+.lobby-identity span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.lobby-identity small {
+  font-size: var(--text-sm);
+}
+.lobby-portals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+.lobby-portals button {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  text-align: left;
+  padding: 22px;
+  background: var(--panel-a);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
+  color: var(--text);
+  box-shadow: 0 6px 15px color-mix(in srgb, var(--color-panel) 12.55%, transparent);
+}
+.lobby-portals button > span {
+  grid-row: 1/3;
+  font-size: var(--text-lg);
+  color: var(--accent);
+  align-self: center;
+}
+.lobby-portals button b {
+  font-size: var(--text-lg);
+}
+.lobby-portals button small {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.room-directory {
+  padding: 22px;
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+  background: var(--surface);
+  color: var(--ink);
+}
+.room-directory > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.room-directory h3 {
+  margin: 0 0 15px;
+  font-size: var(--text-md);
+}
+.room-directory h3 small {
+  font-weight: normal;
+  font-size: var(--text-sm);
+  margin-left: 10px;
+  opacity: 0.7;
+}
+.room-filters {
+  display: flex;
+  gap: 9px;
+}
+.game-lobby input,
+.game-lobby select,
+.room-create-dialog input,
+.room-create-dialog select {
+  min-width: 0;
+  background: var(--input);
+  color: var(--ink);
+  border: 1px solid var(--surface-line);
+  padding: 9px;
+  border-radius: var(--radius-ui);
+  font: inherit;
+}
+.room-filters input {
+  flex: 1;
+}
+.room-directory button {
+  background: var(--button);
+  color: var(--color-text);
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  font-size: var(--text-sm);
+  box-shadow: none;
+}
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.room-grid article {
+  padding: 15px;
+  background: color-mix(in srgb, var(--page-b) 35%, var(--surface));
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+}
+.room-grid h4 {
+  margin: 0 0 8px;
+}
+.room-grid small,
+.room-grid p {
+  font-size: var(--text-sm);
+}
+.room-grid button {
+  width: 100%;
+  margin-top: 10px;
+}
+.empty-rooms {
+  text-align: center;
+  padding: 32px 10px;
+  opacity: 0.65;
+  font-size: var(--text-sm);
+}
+.join-code {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.join-code input {
+  max-width: 190px;
+}
+.lobby-footnote {
+  display: block;
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: var(--text-sm);
+  opacity: 0.7;
+}
+.room-create-dialog {
+  width: 480px;
+}
+.room-create-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  margin: 10px 0;
+}
+.room-option-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.room-create-dialog .match-settings label {
+  margin: 0;
+}
+.lobby-invites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+.lobby-invites button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--surface-line);
+  padding: 10px;
+}
+.friend-chat {
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+  padding: 12px;
+  margin-top: 15px;
+}
+.friend-chat > small {
+  font-size: var(--text-sm);
+  opacity: 0.75;
+}
+.chat-messages {
+  max-height: 250px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 0;
+}
+.chat-messages article {
+  background: color-mix(in srgb, var(--page-b) 50%, transparent);
+  padding: 8px 12px;
+  border-radius: var(--radius-ui);
+  max-width: 85%;
+  align-self: flex-start;
+}
+.chat-messages article.mine {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--hero) 15%, transparent);
+}
+.chat-messages article p {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.chat-messages small {
+  font-size: var(--text-sm);
+  opacity: 0.7;
+}
+.friend-chat form {
+  display: flex;
+  gap: 8px;
+}
+.friend-chat form input {
+  flex: 1;
+  min-width: 0;
+}
+.visitor-back {
+  margin-bottom: 12px;
+}
+@media (max-width: 700px) {
+  .game-lobby {
+    padding: 16px 5px;
+  }
+  .lobby-welcome h2 {
+    font-size: var(--text-lg);
+  }
+  .lobby-welcome p {
+    font-size: var(--text-sm);
+  }
+  .lobby-identity {
+    padding: 9px;
+    gap: 6px;
+  }
+  .lobby-identity .preset-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: var(--text-lg) !important;
+  }
+  .lobby-identity small {
+    font-size: var(--text-sm);
+  }
+  .lobby-portals {
+    gap: 8px;
+    margin: 15px 0;
+  }
+  .lobby-portals button {
+    padding: 13px 9px;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .lobby-portals button > span {
+    grid-row: auto;
+    font-size: var(--text-lg);
+  }
+  .lobby-portals button b {
+    font-size: var(--text-md);
+  }
+  .lobby-portals button small {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .room-directory {
+    padding: 12px;
+  }
+  .room-directory h3 {
+    font-size: var(--text-md);
+  }
+  .room-directory h3 small {
+    display: none;
+  }
+  .room-filters {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .room-filters input {
+    flex-basis: 100%;
+  }
+  .room-filters select {
+    flex: 1;
+    font-size: var(--text-sm);
+    padding: 7px;
+  }
+  .room-filters button {
+    font-size: var(--text-sm);
+    padding: 6px;
+  }
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+  .lobby-welcome {
+    gap: 8px;
+  }
+  .join-code {
+    justify-content: stretch;
+  }
+  .join-code input {
+    flex: 1;
+  }
+  .room-create-dialog {
+    padding: 20px;
+  }
+  .friend-row {
+    flex-wrap: wrap;
+  }
+}

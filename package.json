@@ -1,0 +1,28 @@
+{
+  "name": "mind-table-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node scripts/go.mjs test ./...",
+    "test:race": "node scripts/go.mjs test -race ./...",
+    "test:ui": "vitest run",
+    "format": "prettier --write src scripts *.js *.json",
+    "format:check": "prettier --check src scripts *.js *.json",
+    "cache:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-garnet.ps1"
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.5.1",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.2",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.12"
+  }
+}

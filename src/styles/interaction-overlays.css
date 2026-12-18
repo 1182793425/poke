@@ -1,0 +1,138 @@
+/* Body-level bubbles escape all seat transforms, stacking contexts and arena clips.
+   They remain below popovers and modal dialogs. */
+.player-bubble.portal-player-bubble {
+  position: fixed !important;
+  right: auto !important;
+  bottom: auto !important;
+  translate: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  z-index: var(--layer-bubble) !important;
+  max-width: min(300px, calc(var(--ui-viewport-width) * 0.4)) !important;
+  width: max-content;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.player-bubble.portal-player-bubble::before {
+  top: var(--bubble-tail);
+  left: -9px;
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%) rotate(45deg);
+}
+.player-bubble.portal-player-bubble[data-direction='left']::before {
+  left: auto;
+  right: -9px;
+  transform: translateY(-50%) rotate(225deg);
+}
+.player-bubble.portal-player-bubble[data-direction='above']::before {
+  top: auto;
+  bottom: -9px;
+  left: var(--bubble-tail);
+  transform: translateX(-50%) rotate(-45deg);
+}
+/* Keep the rail paint separate from the native input hit area and thumb. */
+.game-shell.ingame .bet-amount-control .bet-range-rail {
+  display: block;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: var(--control-sm);
+  isolation: isolate;
+}
+.bet-range-rail .bet-range-track {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 10px;
+  right: 10px;
+  height: 6px;
+  border-radius: var(--radius-ui);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0% var(--range-progress),
+    var(--color-muted) var(--range-progress) 100%
+  );
+  pointer-events: none;
+}
+.game-shell.ingame .bet-amount-control .bet-range-rail input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+  z-index: 1;
+}
+.game-shell.ingame .bet-range-rail input[type='range']::-webkit-slider-runnable-track {
+  height: 6px !important;
+  background: transparent !important;
+  border: 0;
+}
+.game-shell.ingame .bet-range-rail input[type='range']::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-panel) !important;
+  background: var(--color-accent) !important;
+}
+.game-shell.ingame .bet-range-rail input[type='range']::-moz-range-track,
+.game-shell.ingame .bet-range-rail input[type='range']::-moz-range-progress {
+  height: 6px !important;
+  background: transparent !important;
+  border: 0;
+}
+.game-shell.ingame .bet-range-rail input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-panel) !important;
+  background: var(--color-accent) !important;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .game-shell.ingame .dock-main > .action-bar {
+    overflow: visible !important;
+  }
+  .game-shell.ingame .inline-bet-controls {
+    min-width: 0 !important;
+    align-content: center;
+  }
+  .game-shell.ingame .inline-bet-controls > button {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .game-shell.ingame .inline-bet-controls .bet-amount-control {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr) !important;
+  }
+  .game-shell.ingame .bet-amount-caption {
+    min-width: 0;
+  }
+  .game-shell.ingame .bet-amount-caption b {
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame .bet-range-rail {
+    min-width: 24px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .game-shell.ingame .player-seat .opponent-wager > :is(strong, small) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

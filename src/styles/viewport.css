@@ -1,0 +1,1749 @@
+/* Final viewport layout: game fits the viewport; only dialogs/hand strips scroll. */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.game-shell {
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 58px 24px minmax(0, 1fr) 250px;
+  padding: 0 16px 10px;
+  gap: 0;
+}
+.game-shell:not(.ingame) {
+  grid-template-rows: 58px minmax(0, 1fr);
+}
+.game-header {
+  height: 58px;
+  min-width: 0;
+}
+.round-banner {
+  height: 24px;
+  font-size: var(--text-sm);
+}
+.arena {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  flex: initial;
+  width: 100%;
+  max-width: 1400px;
+}
+.table-rim {
+  inset: 10% 16% 4%;
+}
+.table-center {
+  top: 53%;
+  width: 55%;
+}
+.player-seat {
+  width: 130px;
+  padding: 8px 7px;
+}
+.portrait-ring {
+  width: 44px;
+  height: 44px;
+}
+.seat-0 {
+  left: 6%;
+  top: 20%;
+}
+.seat-1 {
+  left: 27%;
+  top: 0;
+}
+.seat-2 {
+  left: 73%;
+  top: 0;
+}
+.seat-3 {
+  left: 94%;
+  top: 20%;
+}
+.seat-name {
+  font-size: var(--text-sm);
+  margin-top: 5px;
+}
+.seat-chips {
+  font-size: var(--text-sm);
+  margin-top: 3px;
+  padding: 2px 6px;
+}
+.opponent-cards {
+  margin-top: 4px;
+}
+.opponent-cards .playing-card.small {
+  width: 24px;
+  height: 33px;
+}
+.seat-state {
+  font-size: var(--text-sm);
+  min-height: 15px;
+}
+.contribution {
+  padding: 5px 7px;
+  margin-top: 5px;
+}
+.contribution > strong {
+  font-size: var(--text-md);
+}
+.contribution > span,
+.contribution .current-bet {
+  font-size: var(--text-sm);
+}
+.contribution .current-bet b {
+  font-size: var(--text-sm);
+}
+.contribution .compact {
+  height: 24px;
+  max-width: 85px;
+  margin: 0 auto;
+}
+.chip-pile.compact .chip-tower {
+  height: calc(var(--height) * 2px + 8px);
+}
+.compact .poker-chip {
+  bottom: calc((var(--level) - 1) * 2px);
+  height: 10px;
+}
+.reward-core {
+  padding: 6px 14px;
+  max-width: 300px;
+  margin-bottom: 8px;
+}
+.reward-core > .chip-pile {
+  height: 55px;
+  max-width: 250px;
+  margin-bottom: 1px;
+}
+.reward-core .chip-tower {
+  width: 27px;
+}
+.reward-core .poker-chip {
+  width: 30px;
+  height: 14px;
+  bottom: calc((var(--level) - 1) * 3px);
+}
+.reward-core .chip-tower {
+  height: calc(var(--height) * 3px + 15px);
+}
+.reward-core strong {
+  font-size: var(--text-lg);
+}
+.reward-core > span {
+  font-size: var(--text-sm);
+  letter-spacing: 1px;
+}
+.reward-core > em {
+  display: none;
+}
+.community-cards {
+  min-height: 75px;
+  gap: 6px;
+  margin-top: 0;
+}
+.community-cards .playing-card {
+  width: 52px;
+  height: 75px;
+}
+.community-cards .playing-card .suit {
+  font-size: var(--text-lg);
+}
+.turn-indicator {
+  margin-top: 9px;
+  padding: 5px 12px;
+  font-size: var(--text-sm);
+}
+.turn-indicator strong {
+  font-size: var(--text-md);
+}
+.round-note {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.hand-dock {
+  height: 250px !important;
+  min-height: 0;
+  max-height: 100%;
+  padding: 10px 14px;
+  max-width: 1400px;
+  gap: 14px;
+  position: relative;
+}
+.self-player {
+  width: 90px;
+  min-width: 0;
+  padding: 0;
+  justify-content: center;
+}
+.self-player .portrait-ring {
+  width: 44px;
+  height: 44px;
+}
+.self-player > b {
+  font-size: var(--text-sm);
+  margin-top: 8px;
+}
+.self-player > .contribution {
+  margin-top: 5px;
+}
+.dock-main {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 112px minmax(0, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+.action-bar {
+  padding: 9px 12px !important;
+  min-height: 0 !important;
+  position: relative;
+  align-items: center;
+}
+.decision-context {
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.decision-context > b {
+  font-size: var(--text-md);
+}
+.decision-context > span,
+.decision-context > small {
+  font-size: var(--text-sm);
+}
+.three-decisions {
+  grid-template-columns: 1.2fr 1fr 0.75fr;
+  gap: 10px;
+}
+.three-decisions button {
+  min-height: 52px;
+  padding: 9px 16px;
+  gap: 3px;
+}
+.three-decisions strong {
+  font-size: var(--text-md);
+}
+.three-decisions span {
+  font-size: var(--text-sm);
+}
+.advanced-toggle {
+  padding: 6px 0 0;
+  font-size: var(--text-sm);
+}
+.hand-row {
+  min-height: 0;
+  gap: 16px;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow: visible;
+}
+.hole-cards .playing-card {
+  width: 48px;
+  height: 69px;
+}
+.hole-cards {
+  gap: 8px;
+}
+.hole-cards .playing-card b {
+  font-size: var(--text-md);
+}
+.hole-cards .playing-card .suit {
+  font-size: var(--text-lg);
+}
+.hole-area {
+  position: relative;
+  flex-shrink: 0;
+}
+.hand-label {
+  font-size: var(--text-sm);
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.hand-label small {
+  font-size: var(--text-sm);
+}
+.reveal-own {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  z-index: 2;
+  margin: 0;
+  padding: 7px 9px;
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--color-page) 60%, transparent);
+}
+.reveal-own small {
+  font-size: var(--text-sm);
+}
+.reveal-own:focus,
+.reveal-own:hover {
+  z-index: 4;
+}
+.hand-divider {
+  height: 75px;
+}
+.skill-hand {
+  min-width: 0;
+  flex: 1;
+  padding-top: 0;
+  align-self: auto;
+}
+.skill-cards {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  gap: 8px;
+  padding: 8px 3px 5px;
+  height: 88px;
+  align-items: center;
+}
+.skill-card {
+  width: 61px;
+  height: 76px;
+  transform: none;
+}
+.skill-card > small {
+  font-size: var(--text-sm);
+}
+.skill-card > span {
+  font-size: var(--text-lg);
+  height: 28px;
+  line-height: 28px;
+}
+.skill-card > b {
+  font-size: var(--text-sm);
+}
+.skill-card > em {
+  font-size: var(--text-sm);
+  margin-top: 3px;
+}
+.skill-card.picked,
+.skill-card:hover {
+}
+.dock-tools {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(65px, 1fr));
+  gap: 4px;
+  min-width: 145px;
+  flex-shrink: 0;
+  width: auto;
+  margin-left: auto;
+}
+.dock-tools button {
+  padding: 6px;
+  font-size: var(--text-sm);
+  min-height: 28px;
+  white-space: nowrap;
+}
+.empty-hand {
+  font-size: var(--text-sm);
+  padding: 10px 0;
+}
+.card-change-tag {
+  font-size: var(--text-sm);
+  margin-top: 6px;
+  max-width: 55px;
+}
+.raise-picker,
+.advanced-actions {
+  position: fixed;
+  right: max(20px, calc((100vw - 1300px) / 2));
+  bottom: 250px;
+  width: 430px;
+  max-width: 94vw;
+  background: color-mix(in srgb, var(--color-page) 97.65%, transparent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-ui);
+  padding: 17px;
+  z-index: 39;
+  box-shadow: 0 10px 35px color-mix(in srgb, var(--color-page) 53.33%, transparent);
+  color: var(--color-text);
+}
+.raise-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+  margin-bottom: 15px;
+}
+.raise-caption strong {
+  font-size: var(--text-md);
+  color: var(--color-accent);
+}
+.raise-picker > input[type='range'] {
+  width: 100%;
+  height: 35px;
+  accent-color: var(--color-accent);
+  padding: 0;
+}
+.raise-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.raise-presets button {
+  padding: 9px;
+  font-size: var(--text-sm);
+}
+.raise-presets input {
+  width: 85px;
+  font-size: var(--text-md);
+}
+.raise-presets .gold {
+  flex: 1;
+}
+.room-settings,
+.lobby-settings {
+  display: flex;
+  gap: 9px;
+  margin: 10px 0 15px;
+}
+.room-settings label {
+  font-size: var(--text-sm);
+  flex: 1;
+  color: var(--color-panel);
+}
+.room-settings input {
+  width: 100%;
+  margin-top: 4px;
+  font-size: var(--text-md);
+  padding: 8px;
+}
+.lobby-settings input {
+  width: 100px;
+  font-size: var(--text-sm);
+  padding: 6px;
+}
+.lobby-settings button {
+  font-size: var(--text-sm);
+  padding: 6px;
+}
+.entrance {
+  min-height: 0;
+  overflow: auto;
+  padding: 15px 0;
+  align-items: center;
+}
+.entrance-card {
+  padding: 22px;
+  width: 360px;
+}
+.entrance-card h2 {
+  font-size: var(--text-lg);
+  margin: 10px 0;
+}
+.entrance-card p {
+  margin-bottom: 12px;
+}
+.entrance-characters {
+  height: 320px;
+}
+.public-event {
+  top: 13%;
+  padding: 25px 32px;
+  max-height: 76dvh;
+  overflow: hidden;
+}
+.reveal-choices > div {
+  animation-duration: 1.2s;
+}
+.skill-cinematic {
+  position: relative;
+  height: 100px;
+  margin: 8px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+.cinematic-symbol {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-shadow: 0 0 25px var(--color-muted);
+}
+.cinematic-cards {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.cinematic-cards > span {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+}
+.skill-cinematic > small {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.skill-cinematic.suit .cinematic-symbol {
+  animation: suit-morph 2s 2;
+}
+.skill-cinematic.peek .cinematic-cards .playing-card:last-child {
+  animation: replace-card 2s 2;
+}
+.skill-cinematic.counter .cinematic-symbol {
+  animation: counter-wave 1.8s 2;
+}
+.skill-cinematic.exchange .cinematic-cards .playing-card {
+  animation: exchange-card 2s 2;
+}
+.skill-cinematic.disguise .cinematic-cards {
+  animation: disguise-wave 2s 2;
+}
+.skill-cinematic.random .cinematic-cards .playing-card:first-child {
+  animation: replace-card 2s 2;
+}
+.card-motion.suit,
+.card-motion.exchange,
+.card-motion.random,
+.change-route .playing-card {
+  animation-duration: 2s;
+}
+.skill-use-copy {
+  background: color-mix(in srgb, var(--color-page) 60%, transparent);
+  border-left: 3px solid var(--color-text);
+  padding: 10px;
+  color: var(--color-text);
+  font-size: var(--text-sm) !important;
+}
+.private-result-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: color-mix(in srgb, var(--color-page) 87.45%, transparent);
+  backdrop-filter: blur(9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.private-result-dialog {
+  width: 370px;
+  max-width: 100%;
+  max-height: 90dvh;
+  overflow: auto;
+  background: linear-gradient(var(--color-panel), var(--color-page));
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-ui);
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 0 60px color-mix(in srgb, var(--color-muted) 20%, transparent);
+}
+.private-result-dialog > span {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  letter-spacing: 2px;
+}
+.private-result-dialog h2 {
+  font-size: var(--text-lg);
+  margin: 13px 0;
+}
+.private-reveal-card {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0;
+  animation: private-flip 1.5s ease-out;
+}
+.private-reveal-card .playing-card {
+  width: 95px;
+  height: 137px;
+}
+.private-reveal-card .playing-card .suit {
+  font-size: var(--text-lg);
+}
+.private-result-dialog > strong {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+.private-result-dialog p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin: 14px 0;
+}
+.private-result-dialog > small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.private-result-dialog > .gold {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+}
+.personal-change .playing-card {
+  flex-shrink: 0;
+}
+.result-banner {
+  top: 53%;
+  max-height: 80%;
+  overflow: auto;
+}
+.lobby-center {
+  top: 50%;
+}
+.dealer-center {
+  top: 52%;
+}
+.speech-bubble {
+  max-width: 145px;
+  font-size: var(--text-sm);
+}
+.receive-dialog {
+  max-height: 90dvh;
+}
+.card-popover {
+  max-height: 90dvh;
+}
+.skill-inspection-shade .card-popover {
+  display: block;
+}
+.skill-inspection-shade .skill-art {
+  height: 145px;
+  width: 118px;
+}
+.skill-inspection-shade .skill-art > span {
+  font-size: var(--text-lg);
+}
+.skill-inspection-shade .skill-art > b {
+  font-size: var(--text-md);
+}
+.skill-inspection-shade .card-popover p {
+  font-size: var(--text-sm);
+  margin: 9px 0;
+}
+.skill-inspection-shade .card-popover {
+  padding: 20px;
+}
+.skill-inspection-shade .card-popover > .purple {
+  font-size: var(--text-md);
+  padding: 11px;
+}
+.room-settings label {
+  min-width: 0;
+}
+@keyframes private-flip {
+  0% {
+    transform: rotateY(90deg) scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0) scale(1);
+  }
+}
+@keyframes counter-wave {
+  50% {
+    transform: rotate(-35deg) translateX(-10px);
+    filter: drop-shadow(0 0 15px var(--color-accent));
+  }
+}
+@keyframes disguise-wave {
+  50% {
+    opacity: 0.35;
+    filter: hue-rotate(80deg);
+    transform: scale(0.9);
+  }
+}
+@media (max-height: 700px) and (min-width: 851px) {
+  .game-shell {
+    grid-template-rows: 50px 22px minmax(0, 1fr) 218px;
+  }
+  .game-header {
+    height: 50px;
+  }
+  .hand-dock {
+    height: 218px !important;
+  }
+  .dock-main {
+    grid-template-rows: 101px minmax(0, 1fr);
+  }
+  .skill-card {
+    height: 64px;
+    width: 54px;
+  }
+  .skill-card > span {
+    font-size: var(--text-md);
+    height: 22px;
+    line-height: 22px;
+  }
+  .skill-cards {
+    height: 73px;
+  }
+  .hole-cards .playing-card {
+    width: 41px;
+    height: 59px;
+  }
+  .portrait-ring {
+    width: 32px;
+    height: 32px;
+  }
+  .player-seat {
+    padding: 5px;
+    width: 112px;
+  }
+  .opponent-cards .playing-card {
+    display: none;
+  }
+  .seat-state {
+    font-size: var(--text-sm);
+    min-height: 11px;
+  }
+  .contribution .chip-pile {
+    height: 17px;
+  }
+  .seat-name {
+    font-size: var(--text-sm);
+    margin-top: 3px;
+  }
+  .reward-core > .chip-pile {
+    height: 39px;
+  }
+  .reward-core strong {
+    font-size: var(--text-lg);
+  }
+  .community-cards .playing-card {
+    width: 41px;
+    height: 59px;
+  }
+  .community-cards {
+    min-height: 59px;
+  }
+  .reward-core {
+    padding: 4px 10px;
+  }
+  .turn-indicator {
+    padding: 3px 9px;
+    font-size: var(--text-sm);
+    margin-top: 5px;
+  }
+  .round-note {
+    display: none;
+  }
+  .raise-picker,
+  .advanced-actions {
+    bottom: 220px;
+  }
+  .entrance-card {
+    padding: 15px;
+  }
+  .entrance-card h2 {
+    font-size: var(--text-lg);
+  }
+  .entrance-characters {
+    height: 270px;
+  }
+}
+@media (max-width: 850px) {
+  .game-shell {
+    grid-template-rows: 54px 22px minmax(0, 1fr) 245px;
+    padding: 0 8px 7px;
+    min-height: 0;
+  }
+  .game-header {
+    height: 54px;
+  }
+  .hand-dock {
+    height: 245px !important;
+    display: block;
+    padding: 10px;
+  }
+  .self-player {
+    display: none;
+  }
+  .dock-main {
+    width: 100%;
+    height: 100%;
+    grid-template-rows: 112px minmax(0, 1fr);
+  }
+  .table-rim {
+    inset: 10% 8% 5%;
+  }
+  .player-seat {
+    width: 105px;
+    padding: 6px;
+  }
+  .portrait-ring {
+    width: 32px;
+    height: 32px;
+  }
+  .seat-0 {
+    left: 9%;
+    top: 45%;
+  }
+  .seat-1 {
+    left: 25%;
+    top: 0;
+  }
+  .seat-2 {
+    left: 75%;
+    top: 0;
+  }
+  .seat-3 {
+    left: 91%;
+    top: 45%;
+  }
+  .opponent-cards .playing-card {
+    display: none;
+  }
+  .opponent-cards {
+    height: 14px;
+    margin-top: 2px;
+  }
+  .skill-count {
+    padding: 2px 5px;
+    transform: none;
+  }
+  .seat-state {
+    font-size: var(--text-sm);
+    min-height: 11px;
+  }
+  .contribution > strong {
+    font-size: var(--text-md);
+  }
+  .contribution {
+    padding: 4px 6px;
+  }
+  .seat-chips {
+    font-size: var(--text-sm);
+    padding: 1px 4px;
+  }
+  .contribution .chip-pile {
+    height: 19px;
+  }
+  .table-center {
+    width: 54%;
+    top: 57%;
+  }
+  .reward-core {
+    max-width: 220px;
+    padding: 6px 10px;
+  }
+  .reward-core > .chip-pile {
+    height: 43px;
+  }
+  .community-cards .playing-card {
+    width: 41px;
+    height: 59px;
+  }
+  .community-cards {
+    min-height: 59px;
+    gap: 4px;
+  }
+  .round-note {
+    display: none;
+  }
+  .turn-indicator {
+    font-size: var(--text-sm);
+    padding: 4px 9px;
+    gap: 6px;
+  }
+  .turn-indicator strong {
+    font-size: var(--text-sm);
+  }
+  .own-contribution-mobile {
+    display: block;
+    max-width: 125px;
+    margin-bottom: 5px;
+  }
+  .own-contribution-mobile .chip-pile {
+    display: none;
+  }
+  .own-contribution-mobile .contribution {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .own-contribution-mobile .contribution > span {
+    font-size: var(--text-sm);
+  }
+  .own-contribution-mobile .contribution > strong {
+    font-size: var(--text-sm);
+  }
+  .own-contribution-mobile .current-bet {
+    font-size: var(--text-sm);
+  }
+  .own-contribution-mobile .current-bet b {
+    font-size: var(--text-sm);
+  }
+  .hand-row {
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .hole-area {
+    width: 112px;
+    margin: 0;
+  }
+  .hand-label small {
+    font-size: var(--text-sm);
+  }
+  .hand-divider {
+    display: none;
+  }
+  .skill-hand {
+    min-width: 0;
+  }
+  .dock-tools {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    right: 5px;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    max-width: 100%;
+  }
+  .dock-tools button {
+    font-size: var(--text-sm);
+    padding: 5px;
+    min-height: 25px;
+  }
+  .raise-picker,
+  .advanced-actions {
+    bottom: 250px;
+    right: 10px;
+  }
+  .decision-context {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .decision-context > b {
+    order: 0;
+    width: auto;
+    font-size: var(--text-md);
+  }
+  .decision-context > span {
+    font-size: var(--text-sm);
+  }
+  .decision-context > small {
+    font-size: var(--text-sm);
+    margin-left: auto;
+  }
+  .three-decisions {
+    grid-template-columns: 1.15fr 1fr 0.75fr;
+    gap: 7px;
+  }
+  .three-decisions button {
+    min-height: 52px;
+    padding: 10px 12px;
+  }
+  .three-decisions .retreat-action {
+    grid-column: auto;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .three-decisions strong,
+  .three-decisions .retreat-action strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+  .skill-cards {
+    height: 88px;
+  }
+  .skill-card {
+    width: 55px;
+    height: 73px;
+  }
+  .reveal-own {
+    top: 45px;
+  }
+  .lobby-center {
+    width: 70%;
+    top: 52%;
+  }
+  .lobby-center h2 {
+    font-size: var(--text-md);
+  }
+  .dealer-center {
+    width: 68%;
+  }
+  .dealer-center h2 {
+    font-size: var(--text-lg);
+  }
+  .public-event {
+    top: 9%;
+    max-height: 74dvh;
+  }
+  .lobby-settings {
+    justify-content: center;
+  }
+  .lobby-settings input {
+    width: 80px;
+  }
+}
+@media (max-width: 580px) {
+  .game-shell {
+    grid-template-rows: 50px 21px minmax(0, 1fr) 240px;
+    padding: 0 6px 6px;
+  }
+  .game-header {
+    height: 50px;
+  }
+  .brand h1 {
+    font-size: var(--text-md);
+  }
+  .brand p {
+    display: none;
+  }
+  .brand > span {
+    font-size: var(--text-lg);
+  }
+  .header-controls {
+    gap: 4px;
+  }
+  .header-controls button {
+    font-size: var(--text-sm);
+    padding: 6px;
+  }
+  .header-controls button:first-of-type {
+    display: block;
+  }
+  .wallet {
+    padding: 4px 6px;
+  }
+  .round-banner {
+    font-size: var(--text-sm);
+    gap: 8px;
+  }
+  .round-banner > b {
+    font-size: var(--text-sm);
+  }
+  .round-dots {
+    display: none;
+  }
+  .hand-dock {
+    height: 240px !important;
+    min-height: 0;
+    padding: 8px;
+  }
+  .dock-main {
+    grid-template-rows: 112px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .action-bar {
+    padding: 8px !important;
+  }
+  .decision-context {
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    gap: 3px 9px;
+  }
+  .decision-context > b {
+    font-size: var(--text-md);
+    order: -1;
+  }
+  .decision-context > small {
+    font-size: var(--text-sm);
+  }
+  .decision-context > span {
+    font-size: var(--text-sm);
+    max-width: 150px;
+  }
+  .three-decisions strong,
+  .three-decisions .retreat-action strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions button {
+    padding: 8px 10px;
+    min-height: 49px;
+  }
+  .three-decisions .retreat-action {
+    min-height: 49px;
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+  .advanced-toggle {
+    font-size: var(--text-sm);
+    padding-top: 5px;
+  }
+  .player-seat {
+    width: 87px;
+    padding: 4px;
+    border-radius: var(--radius-ui);
+  }
+  .portrait-ring {
+    width: 28px;
+    height: 28px;
+  }
+  .seat-1 {
+    left: 17%;
+    top: 0;
+  }
+  .seat-2 {
+    left: 83%;
+    top: 0;
+  }
+  .seat-0 {
+    left: 13%;
+    top: 49%;
+  }
+  .seat-3 {
+    left: 87%;
+    top: 49%;
+  }
+  .seat-name {
+    font-size: var(--text-sm);
+    gap: 3px;
+    margin-top: 3px;
+  }
+  .seat-chips {
+    font-size: var(--text-sm);
+    gap: 4px;
+  }
+  .seat-chips small {
+    font-size: var(--text-sm);
+  }
+  .seat-state {
+    font-size: var(--text-sm);
+    min-height: 10px;
+    max-width: none;
+  }
+  .contribution {
+    padding: 3px 5px;
+    margin-top: 4px;
+  }
+  .contribution > span,
+  .contribution .current-bet {
+    font-size: var(--text-sm);
+  }
+  .contribution > strong {
+    font-size: var(--text-md);
+  }
+  .contribution .current-bet b {
+    font-size: var(--text-sm);
+  }
+  .contribution .chip-pile {
+    height: 14px;
+  }
+  .compact .chip-tower {
+    width: 19px;
+  }
+  .compact .poker-chip {
+    width: 22px;
+    height: 8px;
+  }
+  .table-center {
+    width: 49%;
+    top: 54%;
+  }
+  .reward-core {
+    max-width: 180px;
+    padding: 5px 6px;
+    margin-bottom: 6px;
+  }
+  .reward-core > .chip-pile {
+    height: 35px;
+    max-width: 145px;
+    gap: 0;
+  }
+  .reward-core .chip-tower {
+    width: 16px;
+    height: calc(var(--height) * 2px + 8px);
+  }
+  .reward-core .poker-chip {
+    width: 19px;
+    height: 9px;
+    bottom: calc((var(--level) - 1) * 2px);
+  }
+  .reward-core .poker-chip span {
+    font-size: var(--text-sm);
+  }
+  .reward-core strong {
+    font-size: var(--text-lg);
+  }
+  .reward-core > span {
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+  }
+  .reward-core strong small {
+    font-size: var(--text-sm);
+  }
+  .community-cards .playing-card {
+    width: 29px;
+    height: 43px;
+    border-radius: var(--radius-ui);
+  }
+  .community-cards .playing-card b {
+    font-size: var(--text-sm);
+    left: 3px;
+    top: 2px;
+  }
+  .community-cards .playing-card b small {
+    font-size: var(--text-sm);
+  }
+  .community-cards .playing-card .suit {
+    font-size: var(--text-md);
+  }
+  .community-cards .playing-card .corner {
+    display: none;
+  }
+  .community-cards {
+    min-height: 43px;
+    gap: 3px;
+  }
+  .turn-indicator {
+    font-size: var(--text-sm);
+    padding: 4px 6px;
+    gap: 4px;
+    max-width: 200px;
+    white-space: nowrap;
+  }
+  .turn-indicator .hourglass {
+    display: none;
+  }
+  .turn-indicator strong {
+    font-size: var(--text-sm);
+  }
+  .turn-indicator b {
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .table-rim {
+    inset: 9% 3% 4%;
+    border-width: 6px;
+  }
+  .hole-area {
+    width: 99px;
+  }
+  .hole-cards {
+    gap: 6px;
+  }
+  .hole-cards .playing-card {
+    width: 43px;
+    height: 62px;
+  }
+  .hand-label {
+    font-size: var(--text-sm);
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 2px 4px;
+  }
+  .hand-label small {
+    font-size: var(--text-sm);
+  }
+  .own-contribution-mobile {
+    margin-bottom: 4px;
+  }
+  .own-contribution-mobile .current-bet {
+    font-size: var(--text-sm);
+  }
+  .hole-cards .playing-card b {
+    font-size: var(--text-md);
+  }
+  .hole-cards .playing-card .suit {
+    font-size: var(--text-lg);
+  }
+  .skill-hand {
+    min-width: 0;
+  }
+  .skill-cards {
+    gap: 5px;
+    height: 83px;
+  }
+  .skill-card {
+    width: 46px;
+    height: 68px;
+  }
+  .skill-card > span {
+    font-size: var(--text-lg);
+    height: 25px;
+    line-height: 25px;
+  }
+  .skill-card > b {
+    font-size: var(--text-sm);
+  }
+  .skill-card > em {
+    font-size: var(--text-sm);
+  }
+  .dock-tools {
+    right: 0;
+    gap: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    bottom: calc(100% + 4px);
+  }
+  .dock-tools button {
+    font-size: var(--text-sm);
+    padding: 5px;
+    min-height: 23px;
+  }
+  .raise-picker,
+  .advanced-actions {
+    bottom: 245px;
+    right: 3vw;
+    width: 94vw;
+    padding: 14px;
+  }
+  .raise-presets {
+    gap: 6px;
+  }
+  .raise-presets button {
+    padding: 8px;
+    font-size: var(--text-sm);
+  }
+  .raise-presets input {
+    width: 70px;
+  }
+  .raise-presets .gold {
+    font-size: var(--text-sm);
+  }
+  .lobby-center {
+    width: 70%;
+    top: 51%;
+  }
+  .lobby-center h2 {
+    font-size: var(--text-md);
+  }
+  .lobby-center p {
+    font-size: var(--text-sm);
+    margin: 5px 0;
+  }
+  .lobby-settings {
+    margin: 5px 0;
+    gap: 4px;
+  }
+  .lobby-settings input {
+    width: 65px;
+    font-size: var(--text-sm);
+    padding: 4px;
+  }
+  .lobby-settings button {
+    font-size: var(--text-sm);
+  }
+  .lobby-center .row {
+    gap: 5px;
+  }
+  .lobby-center button {
+    font-size: var(--text-sm);
+    padding: 6px;
+  }
+  .dealer-center {
+    width: 62%;
+    top: 52%;
+  }
+  .dealer-center h2 {
+    font-size: var(--text-md);
+  }
+  .dealer-center > p {
+    font-size: var(--text-sm);
+  }
+  .dealer-center .contest-seats {
+    gap: 3px;
+    margin: 5px 0;
+  }
+  .contest-seats span {
+    font-size: var(--text-sm);
+    padding: 4px;
+  }
+  .dealer-center .contest-last {
+    display: none;
+  }
+  .dealer-center > small {
+    font-size: var(--text-sm);
+  }
+  .result-banner {
+    top: 50%;
+    width: 75%;
+    padding: 12px;
+  }
+  .result-banner h2 {
+    font-size: var(--text-md);
+  }
+  .result-banner p {
+    font-size: var(--text-sm);
+  }
+  .result-banner button {
+    font-size: var(--text-sm);
+    padding: 8px;
+  }
+  .speech-bubble {
+    width: 110px;
+    max-width: 110px;
+    padding: 6px;
+    left: 35px;
+    font-size: var(--text-sm);
+    bottom: calc(100% - 8px);
+  }
+  .seat-2 .speech-bubble,
+  .seat-3 .speech-bubble {
+    right: 35px;
+  }
+  .reveal-own {
+    padding: 5px 7px;
+    font-size: var(--text-sm);
+    top: 43px;
+  }
+  .reveal-own small {
+    font-size: var(--text-sm);
+  }
+  .card-change-tag {
+    font-size: var(--text-sm);
+    margin-top: 3px;
+    max-width: 45px;
+  }
+  .public-event {
+    top: 10%;
+    padding: 16px 14px;
+    max-height: 70dvh;
+  }
+  .public-event h2 {
+    font-size: var(--text-md);
+  }
+  .skill-cinematic {
+    height: 85px;
+    gap: 18px;
+  }
+  .cinematic-symbol {
+    font-size: var(--text-lg);
+  }
+  .change-route {
+    margin: 8px 0;
+  }
+  .change-route b {
+    font-size: var(--text-sm);
+  }
+  .public-event p {
+    font-size: var(--text-sm);
+  }
+  .skill-cinematic > small {
+    font-size: var(--text-sm);
+  }
+  .skill-inspection-shade,
+  .skill-receive-shade,
+  .modal-shade {
+    padding: 12px;
+  }
+  .skill-inspection-shade .card-popover {
+    max-height: 94dvh;
+  }
+  .skill-inspection-shade .skill-art {
+    height: 118px;
+    width: 99px;
+    margin-bottom: 9px;
+  }
+  .skill-inspection-shade .skill-art .rune-ring {
+    width: 70px;
+    height: 70px;
+    left: 12px;
+    top: 12px;
+  }
+  .skill-inspection-shade .skill-art > span {
+    font-size: var(--text-lg);
+  }
+  .skill-inspection-shade .skill-art > b {
+    font-size: var(--text-sm);
+  }
+  .skill-inspection-shade .skill-art > small {
+    font-size: var(--text-sm);
+  }
+  .dialog {
+    max-height: 92dvh;
+    padding: 22px 17px;
+  }
+  .entrance {
+    padding: 10px 0;
+    align-items: flex-start;
+  }
+  .entrance-card {
+    width: min(330px, 90vw);
+    padding: 19px;
+    transform: none;
+  }
+  .entrance-card h2 {
+    font-size: var(--text-lg);
+  }
+  .entrance-characters {
+    display: none;
+  }
+  .entrance-card .start-button {
+    font-size: var(--text-lg);
+  }
+  .entry-join {
+    margin: 16px 0 10px;
+  }
+  .room-settings {
+    margin: 8px 0 12px;
+  }
+  .room-settings input {
+    font-size: var(--text-sm);
+  }
+  .skill-use-copy {
+    font-size: var(--text-sm) !important;
+    padding: 8px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .game-shell {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: 44px minmax(0, 1fr);
+    padding: 0 8px 7px;
+    gap: 5px;
+  }
+  .game-header {
+    grid-column: 1/-1;
+    height: 44px;
+  }
+  .round-banner {
+    position: absolute;
+    top: 47px;
+    left: 15px;
+    z-index: 10;
+    pointer-events: none;
+    font-size: var(--text-sm);
+  }
+  .arena {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+  }
+  .hand-dock {
+    grid-column: 2;
+    grid-row: 2;
+    height: 100% !important;
+    padding: 7px;
+  }
+  .dock-main {
+    grid-template-rows: 112px minmax(0, 1fr);
+  }
+  .self-player {
+    display: none;
+  }
+  .player-seat {
+    width: 68px;
+    padding: 3px;
+  }
+  .portrait-ring {
+    width: 22px;
+    height: 22px;
+  }
+  .seat-1 {
+    left: 20%;
+    top: 4%;
+  }
+  .seat-2 {
+    left: 80%;
+    top: 4%;
+  }
+  .seat-0 {
+    left: 10%;
+    top: 56%;
+  }
+  .seat-3 {
+    left: 90%;
+    top: 56%;
+  }
+  .opponent-cards,
+  .seat-state,
+  .contribution .chip-pile {
+    display: none;
+  }
+  .seat-name {
+    font-size: var(--text-sm);
+    margin-top: 2px;
+  }
+  .seat-chips {
+    font-size: var(--text-sm);
+  }
+  .contribution {
+    padding: 3px;
+    margin-top: 2px;
+  }
+  .contribution > span {
+    font-size: var(--text-sm);
+  }
+  .contribution > strong {
+    font-size: var(--text-sm);
+  }
+  .contribution .current-bet {
+    font-size: var(--text-sm);
+  }
+  .contribution .current-bet b {
+    font-size: var(--text-sm);
+  }
+  .table-center {
+    top: 52%;
+    width: 55%;
+  }
+  .reward-core {
+    max-width: 160px;
+    padding: 4px;
+  }
+  .reward-core > .chip-pile {
+    height: 28px;
+  }
+  .reward-core strong {
+    font-size: var(--text-lg);
+  }
+  .community-cards .playing-card {
+    width: 29px;
+    height: 43px;
+  }
+  .community-cards {
+    min-height: 43px;
+  }
+  .turn-indicator {
+    font-size: var(--text-sm);
+    padding: 3px;
+    margin-top: 4px;
+  }
+  .round-note {
+    display: none;
+  }
+  .dock-tools {
+    bottom: auto;
+    top: 100%;
+    right: 0;
+    display: none;
+  }
+  .decision-context > b {
+    font-size: var(--text-md);
+  }
+  .decision-context > small,
+  .decision-context > span {
+    font-size: var(--text-sm);
+  }
+  .three-decisions button {
+    padding: 8px;
+    min-height: 48px;
+  }
+  .three-decisions strong,
+  .three-decisions .retreat-action strong {
+    font-size: var(--text-md);
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+  .hand-row {
+    gap: 8px;
+  }
+  .hole-area {
+    width: 90px;
+  }
+  .hand-divider {
+    display: none;
+  }
+  .own-contribution-mobile {
+    display: block;
+  }
+  .hole-cards .playing-card {
+    width: 38px;
+    height: 55px;
+  }
+  .skill-card {
+    width: 44px;
+    height: 64px;
+  }
+  .skill-cards {
+    height: 78px;
+  }
+  .skill-hand {
+    min-width: 0;
+  }
+  .raise-picker,
+  .advanced-actions {
+    right: 10px;
+    bottom: 45px;
+    width: 300px;
+  }
+  .public-event {
+    width: 450px;
+    top: 7%;
+    max-height: 86dvh;
+    padding: 14px;
+  }
+  .skill-cinematic {
+    height: 60px;
+  }
+  .public-event .change-route {
+    margin: 7px 0;
+  }
+  .private-result-dialog {
+    padding: 15px;
+    max-height: 94dvh;
+  }
+  .private-reveal-card {
+    margin: 8px 0;
+  }
+  .private-reveal-card .playing-card {
+    width: 62px;
+    height: 90px;
+  }
+  .private-result-dialog h2 {
+    font-size: var(--text-md);
+    margin: 7px 0;
+  }
+  .private-result-dialog > .gold {
+    margin-top: 10px;
+  }
+  .game-shell:not(.ingame) {
+    display: flex;
+    flex-direction: column;
+  }
+  .game-shell:not(.ingame) .entrance {
+    padding: 0;
+    overflow: auto;
+  }
+  .entrance-characters {
+    display: none;
+  }
+  .entrance-card {
+    width: 410px;
+    padding: 12px;
+  }
+  .entrance-card h2 {
+    font-size: var(--text-lg);
+  }
+  .entrance-card p {
+    margin-bottom: 5px;
+  }
+  .room-settings {
+    margin: 5px 0;
+  }
+  .entrance-card > input {
+    margin-bottom: 8px;
+  }
+  .start-button {
+    font-size: var(--text-md);
+    padding: 7px;
+  }
+  .entry-join {
+    margin: 10px 0 5px;
+  }
+  .modal-shade .dialog,
+  .card-popover,
+  .receive-dialog {
+    max-height: 95dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-cinematic *,
+  .private-reveal-card {
+    animation: none !important;
+  }
+}

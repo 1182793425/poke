@@ -1,0 +1,35 @@
+/* Shared interface selection contract. Card artwork keeps its independent palette. */
+:root {
+  --selection-background: var(--color-accent);
+  --selection-text: var(--color-page);
+  --selection-border: var(--color-accent);
+}
+:is(.game-shell, .modal-shade, .quick-chat-panel, .skill-caster)
+  button:is(.gold, .active, .selected, .chosen, .picked, [aria-pressed='true']):not(
+    .skill-card
+  ):not(:disabled) {
+  background: var(--selection-background) !important;
+  color: var(--selection-text) !important;
+  border-color: var(--selection-border) !important;
+  text-shadow: none !important;
+}
+:is(.game-shell, .modal-shade, .quick-chat-panel, .skill-caster)
+  button:is(.gold, .active, .selected, .chosen, .picked, [aria-pressed='true']):not(
+    .skill-card
+  ):not(:disabled)
+  > :is(span, b, strong, small):not(.preset-avatar) {
+  color: inherit !important;
+}
+:is(.game-shell, .modal-shade, .quick-chat-panel, .skill-caster)
+  button:is(.gold, .active, .selected, .chosen, .picked, [aria-pressed='true']):not(
+    .skill-card
+  ):disabled {
+  background: var(--color-panel) !important;
+  color: var(--color-muted) !important;
+  border-color: var(--color-muted) !important;
+}
+.quick-chat-panel > nav > button:not(.active) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+}

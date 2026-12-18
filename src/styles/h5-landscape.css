@@ -1,0 +1,424 @@
+/* Mobile landscape is a single explicit grid, never the legacy right-sidebar layout. */
+@media (orientation: landscape) and (max-height: 600px) {
+  :root {
+    --text-sm: 12px;
+    --text-md: 14px;
+    --text-lg: 18px;
+    --control-sm: 28px;
+    --control-md: 32px;
+    --control-lg: 40px;
+    --space-sm: 4px;
+    --space-md: 8px;
+    --space-lg: 12px;
+  }
+  .game-shell.ingame {
+    --match-top-height: var(--control-md);
+    --match-bottom-height: var(--control-md);
+    --operation-height: clamp(116px, 38dvh, 182px);
+    --hand-card-height: clamp(
+      52px,
+      calc(var(--operation-height) - var(--control-md) - 30px),
+      110px
+    );
+    --mobile-seat-width: clamp(78px, 11vw, 112px);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: var(--match-top-height) minmax(0, 1fr) var(--operation-height) var(
+        --match-bottom-height
+      ) !important;
+    grid-template-areas: 'header' 'arena' 'dock' 'footer' !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: calc(env(safe-area-inset-top, 0px) / var(--ui-scale))
+      calc(env(safe-area-inset-right, 0px) / var(--ui-scale))
+      calc(env(safe-area-inset-bottom, 0px) / var(--ui-scale))
+      calc(env(safe-area-inset-left, 0px) / var(--ui-scale)) !important;
+    box-sizing: border-box;
+  }
+  .game-shell.ingame > .game-header {
+    grid-area: header !important;
+  }
+  .game-shell.ingame > .arena {
+    grid-area: arena !important;
+  }
+  .game-shell.ingame > .hand-dock {
+    grid-area: dock !important;
+  }
+  .game-shell.ingame > .game-status-bar {
+    grid-area: footer !important;
+  }
+  .game-shell.ingame > :is(.game-header, .arena, .hand-dock, .game-status-bar) {
+    position: relative !important;
+    inset: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box;
+  }
+  .game-shell.ingame > .game-header {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    padding: 0 var(--space-md) !important;
+    gap: var(--space-md) !important;
+  }
+  .game-shell.ingame .header-controls {
+    flex-wrap: nowrap !important;
+    gap: var(--space-sm) !important;
+  }
+  .game-shell.ingame .game-header .header-match-summary {
+    font-size: var(--text-sm) !important;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .game-shell.ingame .game-header button {
+    white-space: nowrap;
+    padding: 0 var(--space-sm) !important;
+  }
+  .game-shell.ingame > .hand-dock {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr) !important;
+    gap: var(--space-md) !important;
+    padding: var(--space-sm) var(--space-md) !important;
+    overflow: hidden !important;
+  }
+  .game-shell.ingame .hand-dock > :is(.self-player, .dock-main, .dock-tools) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    min-width: 0;
+  }
+  .game-shell.ingame .hand-dock > .dock-main {
+    --action-slot-height: var(--control-md);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: var(--action-slot-height) minmax(0, 1fr) !important;
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame .dock-main > .action-bar {
+    grid-area: auto !important;
+    height: var(--action-slot-height);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .game-shell.ingame .inline-bet-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+  }
+  .game-shell.ingame .inline-bet-controls > button {
+    padding: 0 var(--space-sm) !important;
+  }
+  .game-shell.ingame .bet-amount-control {
+    grid-template-columns: max-content minmax(40px, 1fr) !important;
+  }
+  .game-shell.ingame .dock-main > .hand-row {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: var(--space-md) !important;
+    min-width: 0;
+  }
+  .game-shell.ingame .hole-area {
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+  .game-shell.ingame .hand-label {
+    font-size: var(--text-sm) !important;
+    line-height: 1;
+  }
+  .game-shell.ingame .hole-cards .playing-card {
+    flex: 0 0 auto;
+  }
+  .game-shell.ingame .hand-dock > .dock-tools {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: var(--space-sm);
+    overflow-y: auto;
+  }
+  .game-shell.ingame .dock-tools > button {
+    min-height: var(--control-sm) !important;
+    height: auto;
+    padding: var(--space-sm) !important;
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame button.skill-card {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    gap: 0 !important;
+    justify-content: space-between;
+  }
+  .game-shell.ingame .skill-card :is(small, b, em) {
+    font-size: var(--text-sm) !important;
+    line-height: 1 !important;
+  }
+  .game-shell.ingame .skill-card > span {
+    font-size: var(--text-md) !important;
+    line-height: 1 !important;
+  }
+  .game-shell.ingame > .game-status-bar {
+    display: flex !important;
+    align-items: center;
+    padding: 0 var(--space-md) 0 calc(var(--control-lg) + 2 * var(--space-md)) !important;
+    gap: var(--space-md) !important;
+    overflow: visible;
+  }
+  .game-shell.ingame .footer-self-avatar {
+    position: absolute;
+    left: var(--space-sm);
+    bottom: 0;
+    width: var(--control-lg);
+    height: var(--control-lg);
+  }
+  .game-shell.ingame .footer-self-avatar .portrait-ring {
+    width: var(--control-lg) !important;
+    height: var(--control-lg) !important;
+    bottom: 0;
+    left: 0;
+  }
+  .game-shell.ingame .game-status-bar > .rank-badge {
+    flex: 0 0 auto;
+    padding: 0 var(--space-sm);
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame .game-status-bar > span {
+    white-space: nowrap;
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame .game-status-bar .energy-meter {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .game-shell.ingame:not(.preparing) .arena > .opponent-seats {
+    position: absolute;
+    inset: var(--space-sm);
+    display: grid;
+    grid-template-columns: repeat(2, var(--mobile-seat-width)) minmax(0, 1fr) repeat(
+        2,
+        var(--mobile-seat-width)
+      );
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame:not(.preparing) .arena .player-seat.compact-seat {
+    position: relative !important;
+    inset: auto !important;
+    translate: none !important;
+    transform: none !important;
+    width: var(--mobile-seat-width) !important;
+    max-width: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+    margin: 0;
+    --opponent-content-width: calc(var(--mobile-seat-width) - 2 * var(--space-sm));
+    --opponent-card-width: calc((var(--opponent-content-width) - var(--space-sm)) / 2);
+  }
+  .game-shell.ingame:not(.preparing) .arena .seat-0 {
+    grid-column: 1;
+  }
+  .game-shell.ingame:not(.preparing) .arena .seat-1 {
+    grid-column: 2;
+  }
+  .game-shell.ingame:not(.preparing) .arena .seat-2 {
+    grid-column: 4;
+  }
+  .game-shell.ingame:not(.preparing) .arena .seat-3 {
+    grid-column: 5;
+  }
+  .game-shell.ingame .player-seat .seat-person .portrait-ring {
+    width: var(--control-sm) !important;
+    height: var(--control-sm) !important;
+  }
+  .game-shell.ingame .player-seat .seat-top {
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame .player-seat .seat-top .opponent-wager {
+    gap: 0;
+  }
+  .game-shell.ingame .player-seat .seat-person > b,
+  .game-shell.ingame .player-seat .seat-top .opponent-wager > strong {
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame .player-seat .opponent-rank {
+    font-size: var(--text-sm) !important;
+    line-height: 1;
+    padding: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .game-shell.ingame .player-seat .opponent-cards .playing-card {
+    width: var(--opponent-card-width) !important;
+    height: calc(var(--opponent-card-width) * 1.4) !important;
+    max-height: none !important;
+  }
+  .game-shell.ingame .player-seat .seat-caption {
+    display: none;
+  }
+  .game-shell.ingame:not(.preparing) .arena > .table-center {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: calc(100% - 4 * var(--mobile-seat-width) - 8 * var(--space-sm)) !important;
+    max-width: 380px;
+    height: auto;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    translate: -50% -50%;
+    transform: none !important;
+    overflow: auto;
+  }
+  .game-shell.ingame .table-center .community-cards {
+    gap: var(--space-sm);
+    flex-wrap: nowrap;
+  }
+  .game-shell.ingame .table-center .community-cards .playing-card {
+    width: clamp(22px, 4vw, 42px) !important;
+    height: auto !important;
+    aspect-ratio: 5 / 7;
+    flex: 0 1 auto;
+  }
+  .game-shell.ingame .reward-core {
+    margin: 0;
+    padding: 0;
+  }
+  .game-shell.ingame .table-center :is(.round-note, .match-ended-note) {
+    font-size: var(--text-sm) !important;
+    line-height: 1.2;
+    margin: var(--space-sm) 0;
+  }
+  .game-shell.ingame .player-bubble {
+    max-width: min(210px, 32vw);
+  }
+  .game-shell.ingame.preparing {
+    grid-template-areas: 'header' 'arena' 'footer' !important;
+    grid-template-rows: var(--match-top-height) minmax(0, 1fr) var(--match-bottom-height) !important;
+  }
+  .game-shell.ingame.preparing > .arena {
+    overflow-y: auto !important;
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame.preparing .opponent-seats {
+    overflow-x: auto;
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame.preparing .arena > .table-center {
+    height: auto;
+    max-height: none;
+    overflow: visible !important;
+    padding: var(--space-sm);
+  }
+  .game-shell.ingame.preparing .room-preparation-header h2 {
+    font-size: var(--text-md) !important;
+  }
+  .game-shell.ingame.preparing .lobby-center :is(label, input, select, button) {
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame.preparing .lobby-center :is(input, select, button) {
+    min-height: var(--control-sm) !important;
+    height: var(--control-sm) !important;
+  }
+  .game-shell.ingame .quick-chat-panel {
+    right: var(--space-md);
+    left: auto;
+    bottom: calc(var(--match-bottom-height) + var(--space-sm));
+    max-height: calc(var(--ui-viewport-height) * 0.72);
+  }
+  .modal-shade {
+    padding: var(--space-md);
+  }
+  .modal-shade .settings-page .settings-grid {
+    gap: var(--space-md);
+  }
+  .modal-shade .settings-page .card-theme-preview .playing-card {
+    height: 74px !important;
+  }
+  .game-shell.ingame .player-seat .seat-person {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    line-height: 1.2 !important;
+  }
+  .game-shell.ingame .player-seat .seat-top .opponent-wager {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .game-shell.ingame > .game-status-bar > .footer-self-avatar {
+    position: absolute !important;
+    left: var(--space-sm) !important;
+    bottom: 0 !important;
+    width: var(--control-lg) !important;
+    height: var(--control-lg) !important;
+    flex: none !important;
+    margin: 0 !important;
+  }
+  .game-shell.ingame .header-controls > .account-entry {
+    display: inline-flex !important;
+  }
+  .game-shell.ingame .player-seat .opponent-cards {
+    display: flex !important;
+    position: static !important;
+    height: calc(var(--opponent-card-width) * 1.4) !important;
+    min-height: calc(var(--opponent-card-width) * 1.4) !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .game-shell.ingame .player-seat .opponent-cards .playing-card {
+    display: flex !important;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .game-shell {
+    min-width: 0 !important;
+  }
+  .game-shell.ingame::after {
+    content: '请横屏游玩\A旋转设备后继续当前对局';
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 1.8;
+    padding: var(--space-lg);
+    background: var(--color-page);
+    color: var(--color-text);
+    font-size: var(--text-lg);
+    z-index: 700;
+  }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button,
+input[type='range'] {
+  touch-action: manipulation;
+}
+
+@media (orientation: landscape) and (max-height: 350px) {
+  :root {
+    --text-sm: 11px;
+    --text-md: 13px;
+    --text-lg: 16px;
+    --control-sm: 24px;
+    --control-md: 28px;
+    --control-lg: 36px;
+  }
+  .game-shell.ingame {
+    --operation-height: clamp(108px, 36dvh, 140px);
+  }
+}

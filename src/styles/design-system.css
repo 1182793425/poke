@@ -1,0 +1,2548 @@
+/* Global design contract: exactly three text, control and spacing sizes. */
+:root {
+  --text-sm: clamp(12px, 1.2vw, 18px);
+  --text-md: clamp(15px, 1.5vw, 23px);
+  --text-lg: clamp(21px, 2.1vw, 32px);
+  --control-sm: clamp(32px, 3.4vw, 48px);
+  --control-md: clamp(40px, 4.1vw, 58px);
+  --control-lg: clamp(48px, 4.8vw, 68px);
+  --space-sm: clamp(6px, 0.6vw, 10px);
+  --space-md: clamp(12px, 1.2vw, 20px);
+  --space-lg: clamp(20px, 2vw, 32px);
+  --layer-bubble: 30;
+  --layer-popover: 100;
+  --layer-dialog: 200;
+  --layer-settings: 300;
+  --layer-account: 400;
+  --layer-confirm: 500;
+  --layer-toast: 600;
+  --control-bg: var(--color-panel);
+  --control-border: color-mix(in srgb, var(--color-muted) 40%, transparent);
+  --control-ink: var(--color-text);
+  font-size: var(--text-md);
+}
+body,
+.game-shell,
+.modal-shade,
+.account-dialog,
+.dialog {
+  font-size: var(--text-md) !important;
+  line-height: 1.5;
+}
+:where(.game-shell, .modal-shade, .private-result-shade)
+  :where(p, label, b, strong, span, div, article, section) {
+  font-size: inherit;
+}
+:where(.game-shell, .modal-shade, .private-result-shade)
+  :where(small, .subtle, .hand-label, .seat-caption) {
+  font-size: var(--text-sm) !important;
+}
+:where(.game-shell, .modal-shade, .private-result-shade) :where(h1, h2, h3, h4) {
+  font-size: var(--text-lg) !important;
+  line-height: 1.25;
+}
+:where(.game-shell, .modal-shade, .private-result-shade)
+  :where(button, input:not([type='range']), select, textarea) {
+  font-family: inherit !important;
+  font-size: var(--text-md) !important;
+  line-height: 1.3 !important;
+  border-radius: var(--radius-ui) !important;
+  border: 1px solid var(--control-border) !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  min-height: var(--control-md) !important;
+  box-sizing: border-box;
+  color: var(--control-ink);
+  background: var(--control-bg);
+  letter-spacing: normal;
+}
+:where(.game-shell, .modal-shade) :where(input:not([type='range']), select, textarea) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  box-shadow: inset 0 1px 4px color-mix(in srgb, var(--color-page) 26.67%, transparent) !important;
+  max-width: 100%;
+}
+:where(.game-shell, .modal-shade) input::placeholder {
+  color: var(--color-muted);
+}
+:where(.game-shell, .modal-shade) button {
+  height: auto;
+  white-space: normal;
+}
+:where(.game-shell, .modal-shade) .close {
+  min-height: var(--control-sm) !important;
+  width: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.game-shell .game-header {
+  gap: var(--space-md);
+  width: calc(100% + 4vw);
+  max-width: none;
+}
+.header-controls {
+  gap: var(--space-md) !important;
+}
+.game-header button {
+  height: var(--control-md) !important;
+  min-height: var(--control-md) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.game-header .account-entry {
+  width: var(--control-md) !important;
+  min-width: var(--control-md) !important;
+  height: var(--control-md) !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  flex: none;
+  aspect-ratio: 1;
+}
+.game-header .account-entry .preset-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  font-size: calc(var(--control-md) * 0.62) !important;
+}
+.preset-avatar {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+  aspect-ratio: 1 !important;
+  flex-shrink: 0;
+  overflow: hidden;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+:where(.game-shell, .modal-shade) :where(.portrait-ring, .avatar-button) {
+  aspect-ratio: 1 !important;
+  flex-shrink: 0;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  overflow: visible;
+}
+.self-player .portrait-ring {
+  width: var(--control-lg) !important;
+  height: var(--control-lg) !important;
+}
+.self-player .preset-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.avatar-options {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, var(--control-lg)) !important;
+  gap: var(--space-md) !important;
+  justify-content: start;
+}
+.modal-shade .avatar-options button {
+  width: var(--control-lg) !important;
+  height: var(--control-lg) !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  display: grid;
+  place-items: center;
+  border-radius: 50% !important;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.avatar-options button .preset-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.avatar-options button.chosen {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.room-directory > header {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-md);
+  margin: 0 0 var(--space-md) !important;
+  padding: 0 !important;
+}
+.room-directory > header button {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+.room-filters {
+  gap: var(--space-md) !important;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.room-directory .room-filters > * {
+  margin: 0 !important;
+}
+.join-code {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.modal-shade {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  z-index: var(--layer-dialog) !important;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--color-page) 66.67%, transparent);
+  backdrop-filter: blur(5px);
+}
+.settings-shade {
+  z-index: var(--layer-settings) !important;
+}
+.account-shade {
+  z-index: var(--layer-account) !important;
+}
+.confirm-shade,
+.modal-shade:has(.exit-dialog) {
+  z-index: var(--layer-confirm) !important;
+}
+.error-toast {
+  position: fixed !important;
+  z-index: var(--layer-toast) !important;
+}
+.private-result-shade {
+  z-index: var(--layer-popover) !important;
+}
+.match-results-shade {
+  z-index: var(--layer-dialog) !important;
+}
+.modal-shade :where(.dialog, .account-dialog, .room-create-dialog) {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: min(94vw, 1200px) !important;
+  max-width: 94vw !important;
+  max-height: 90dvh !important;
+  overflow: auto !important;
+  padding: var(--space-lg) !important;
+  border-radius: var(--radius-ui) !important;
+  background: linear-gradient(135deg, var(--color-panel), var(--color-panel)) !important;
+  color: var(--color-text) !important;
+}
+.modal-shade :where(.dialog, .account-dialog) h2 {
+  margin: 0 0 var(--space-lg);
+}
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+.settings-page .setting-row {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-md);
+  align-items: center;
+  margin: 0 !important;
+}
+.setting-row input[type='range'] {
+  grid-column: 1/-1;
+}
+.settings-page .setting-row select {
+  grid-column: 1/-1;
+  width: 100%;
+}
+.settings-page {
+  min-height: 0 !important;
+  padding-bottom: var(--space-lg) !important;
+}
+.settings-page .settings-grid > button {
+  width: 100%;
+}
+.settings-page .close {
+  position: absolute !important;
+  top: var(--space-sm);
+  right: var(--space-sm);
+}
+input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px !important;
+  min-height: 0 !important;
+  padding: 3px !important;
+  background: var(--color-panel) !important;
+  border: 1px solid var(--color-muted) !important;
+  border-radius: var(--radius-ui) !important;
+  accent-color: var(--color-muted);
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: var(--radius-ui);
+  background: linear-gradient(90deg, var(--color-panel), var(--color-muted), var(--color-accent));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -6px;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-muted);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--color-muted) 53.33%, transparent);
+}
+input[type='range']::-moz-range-track {
+  height: 12px;
+  border-radius: var(--radius-ui);
+  background: linear-gradient(90deg, var(--color-panel), var(--color-muted), var(--color-accent));
+}
+input[type='range']::-moz-range-thumb {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--color-muted);
+  border: 2px solid var(--color-text);
+}
+.room-create-dialog {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-lg);
+}
+.room-create-dialog h2,
+.room-create-dialog .room-option-row,
+.room-create-dialog .match-settings,
+.room-create-dialog > button.gold {
+  grid-column: 1/-1;
+}
+.room-create-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.room-option-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg) !important;
+}
+.match-settings {
+  font-size: var(--text-md) !important;
+  gap: var(--space-md) !important;
+}
+.match-settings label {
+  font-size: var(--text-md) !important;
+}
+.game-shell.ingame {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+.game-shell .arena,
+.game-shell .hand-dock {
+  width: 100% !important;
+  max-width: none !important;
+  justify-self: stretch;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.game-shell .arena {
+  overflow: visible !important;
+}
+.game-shell .hand-dock {
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.game-shell .dock-main,
+.game-shell .hand-row,
+.game-shell .skill-hand {
+  overflow: visible !important;
+  min-height: 0 !important;
+}
+.game-shell .skill-cards {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: var(--space-sm) !important;
+  align-items: stretch;
+}
+.game-shell button.skill-card {
+  height: clamp(96px, 10vw, 176px) !important;
+  min-height: clamp(96px, 10vw, 176px) !important;
+  flex-shrink: 0 !important;
+  padding: var(--space-sm) !important;
+  overflow: visible !important;
+}
+.game-shell .skill-card > span {
+  font-size: var(--text-lg) !important;
+}
+.game-shell .skill-card > b {
+  font-size: var(--text-sm) !important;
+}
+.game-shell .skill-card > small {
+  font-size: var(--text-sm) !important;
+}
+.game-status-bar {
+  position: relative;
+  gap: var(--space-md);
+}
+.game-status-bar > button {
+  order: -1;
+}
+.quick-chat-panel {
+  position: fixed;
+  left: var(--space-md);
+  bottom: calc(8vh + var(--space-md));
+  width: min(480px, 46vw);
+  max-height: 65dvh;
+  overflow: auto;
+  z-index: var(--layer-popover);
+  background: color-mix(in srgb, var(--color-panel) 96.08%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 53.33%, transparent);
+  border-radius: var(--radius-ui);
+  padding: var(--space-md);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--color-page) 46.67%, transparent);
+}
+.quick-chat-panel nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  position: sticky;
+  top: 0;
+  background: var(--color-panel);
+}
+.quick-chat-panel nav .active {
+  background: var(--color-accent);
+  color: var(--color-page);
+}
+.preset-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.preset-lines button {
+  text-align: left;
+}
+.preset-emoji {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+}
+.preset-emoji button {
+  font-size: var(--text-lg) !important;
+}
+.player-bubble {
+  position: absolute;
+  left: calc(100% + var(--space-md));
+  top: 0;
+  right: auto;
+  bottom: auto;
+  width: max-content;
+  max-width: min(330px, 27vw);
+  min-width: 0;
+  min-height: 0;
+  z-index: var(--layer-bubble);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-ui);
+  background: var(--color-text);
+  color: var(--color-panel);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--color-page) 25.1%, transparent);
+  pointer-events: none;
+  animation: bubble-in 0.18s ease-out;
+}
+.player-bubble:before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+  transform: rotate(45deg);
+}
+.player-bubble[data-tone='qualified'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-panel);
+}
+.player-bubble[data-tone='eliminated'] {
+  background: var(--color-text);
+  color: var(--color-panel);
+  border-color: var(--color-muted);
+}
+.player-bubble .reaction-sticker {
+  font-size: var(--text-lg);
+  display: block;
+  animation: reaction-bounce 0.5s ease-in-out 4 alternate;
+}
+.player-bubble[data-tone='qualified']:before,
+.player-bubble[data-tone='eliminated']:before {
+  border-color: inherit;
+}
+.arena[data-opponents='2'] .seat-1 .player-bubble,
+.arena[data-opponents='3'] .seat-2 .player-bubble,
+.arena[data-opponents='4'] :is(.seat-2, .seat-3) .player-bubble {
+  left: auto;
+  right: calc(100% + var(--space-md));
+}
+.arena[data-opponents='2'] .seat-1 .player-bubble:before,
+.arena[data-opponents='3'] .seat-2 .player-bubble:before,
+.arena[data-opponents='4'] :is(.seat-2, .seat-3) .player-bubble:before {
+  left: auto;
+  right: -9px;
+  transform: rotate(225deg);
+}
+.arena[data-opponents='1'] .seat-0 .player-bubble,
+.arena[data-opponents='3'] .seat-1 .player-bubble {
+  top: 100%;
+  left: 0;
+}
+.arena[data-opponents='1'] .seat-0 .player-bubble:before,
+.arena[data-opponents='3'] .seat-1 .player-bubble:before {
+  top: -9px;
+  left: 20px;
+  transform: rotate(135deg);
+}
+.self-player .player-bubble {
+  top: auto;
+  bottom: calc(100% + 12px);
+  left: 20%;
+  max-width: 340px;
+}
+.self-player .player-bubble:before {
+  top: auto;
+  bottom: -9px;
+  left: 20px;
+  transform: rotate(-45deg);
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reaction-bounce {
+  from {
+    transform: rotate(-8deg) scale(0.9);
+  }
+  to {
+    transform: rotate(8deg) scale(1.15);
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame {
+    grid-template-rows: 12vh 5vh 1fr 34vh 10vh;
+  }
+  .game-shell .action-bar {
+    min-height: var(--control-md);
+    padding: 0;
+  }
+  .game-shell .skill-card {
+    min-height: 96px !important;
+  }
+  .game-shell .hand-label {
+    margin: 0;
+  }
+  .settings-grid {
+    gap: var(--space-md);
+  }
+  .modal-shade :where(.dialog, .account-dialog) {
+    max-height: 94dvh !important;
+  }
+  .avatar-options {
+    grid-template-columns: repeat(8, var(--control-md)) !important;
+  }
+  .modal-shade .avatar-options button {
+    width: var(--control-md) !important;
+    height: var(--control-md) !important;
+  }
+}
+:where(.game-shell, .modal-shade, .private-result-shade) :where(label, p, output) {
+  font-size: var(--text-md) !important;
+  color: inherit;
+}
+.modal-shade :where(h1, h2, h3, h4) {
+  color: var(--color-text) !important;
+}
+:where(.game-shell, .modal-shade) :where(button, select) {
+  background: var(--control-bg) !important;
+  color: var(--control-ink) !important;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-page) 26.67%, transparent) !important;
+}
+:where(.game-shell, .modal-shade) button.gold {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+}
+:where(.game-shell, .modal-shade) button.active {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+}
+.game-shell .lobby-portals > button {
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      color-mix(in srgb, var(--color-text) 40%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(135deg, var(--color-panel), var(--color-panel)) !important;
+}
+.game-shell .lobby-portals > button:first-child {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-panel)) !important;
+}
+.game-shell .lobby-portals > button:nth-child(2) {
+  background: linear-gradient(135deg, var(--color-muted), var(--color-panel)) !important;
+}
+.modal-shade .room-create-dialog .match-settings {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: var(--space-md) !important;
+}
+.modal-shade .match-settings input,
+.modal-shade .match-settings select {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.modal-shade .friend-search {
+  gap: var(--space-sm);
+}
+.settings-page .setting-row:nth-child(3) {
+  grid-column: 1/-1;
+  grid-template-columns: 1fr 1fr;
+}
+.settings-page .setting-row:nth-child(3) select {
+  grid-column: auto;
+}
+/* Lobby owns its page padding; the header spans the viewport without negative margins. */
+.game-shell:not(.ingame) {
+  display: block;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.game-shell:not(.ingame) > .game-header {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--space-lg);
+  height: max(10vh, 64px);
+  min-height: 64px;
+}
+.game-shell:not(.ingame) > .game-lobby {
+  width: calc(100% - 2 * var(--space-lg));
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: var(--space-lg) 0;
+}
+.game-shell:not(.ingame) .lobby-title {
+  margin: 0 0 var(--space-md);
+  padding: 0;
+}
+.game-shell:not(.ingame) .lobby-title > small {
+  display: block;
+  line-height: 1.5;
+}
+/* Related controls share rows; wrap only when their readable minimum widths need it. */
+.button-row,
+.dev-buttons,
+.prediction-options,
+.ready-actions,
+.suit-picker,
+.account-tabs,
+.lobby-invites,
+.row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: var(--space-md) !important;
+}
+.button-row {
+  margin-top: var(--space-md);
+}
+.button-row > button,
+.dev-buttons > button,
+.prediction-options > button,
+.ready-actions > button {
+  width: auto !important;
+  max-width: 100%;
+  flex: 0 1 auto;
+  margin: 0 !important;
+}
+.modal-shade .account-tabs {
+  justify-content: flex-start;
+}
+.account-tabs > button {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  margin: 0 !important;
+}
+.friend-search,
+.join-code,
+.friend-chat form,
+.inline-bet-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) !important;
+}
+.friend-search input,
+.join-code input,
+.friend-chat form input {
+  flex: 1 1 160px;
+  min-width: 0;
+  width: auto !important;
+}
+.friend-search button,
+.join-code button,
+.friend-chat form button {
+  flex: 0 0 auto;
+  width: auto !important;
+}
+.friends-page .friend-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.friends-page .friend-row .friend-person {
+  flex: 1 1 0 !important;
+  min-width: 0;
+}
+.friends-page .friend-row > button:not(.friend-person) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+.modal-shade .join-room-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-md);
+}
+.join-room-dialog h2 {
+  grid-column: 1/-1;
+}
+.join-room-dialog > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.join-room-dialog > button.gold {
+  margin: 0 !important;
+}
+.suit-picker > button {
+  flex: 1 1 100px;
+  width: auto !important;
+}
+.prediction-options > button {
+  flex: 1 1 130px;
+}
+.dev-buttons > button {
+  flex: 1 1 230px;
+}
+.ready-actions > b {
+  flex: 1 1 220px;
+}
+.modal-card-targets {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.modal-card-targets > p {
+  flex-basis: 100%;
+}
+.room-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.room-filters > input {
+  flex: 1 1 220px;
+}
+.room-filters > select,
+.room-filters > button {
+  flex: 0 1 auto;
+  width: auto !important;
+}
+.settings-grid > button {
+  align-self: stretch;
+}
+.inline-bet-controls .bet-slider {
+  flex: 1 1 200px;
+}
+.inline-bet-controls > button {
+  flex: 0 0 auto;
+  width: auto !important;
+}
+/* Non-match pages: remove repeated headings and make use of landscape width. */
+.game-shell:not(.ingame) .lobby-portals {
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+}
+.modal-shade .room-create-dialog .room-option-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.account-dialog[data-account-tab='profile'] > .account-content {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  gap: var(--space-md) var(--space-lg);
+  align-items: start;
+}
+.account-dialog[data-account-tab='profile'] > .account-content > .account-tabs,
+.account-dialog[data-account-tab='profile'] > .account-content > .visitor-back,
+.account-dialog[data-account-tab='profile'] > .account-content > .account-error,
+.account-dialog[data-account-tab='profile'] > .account-content > .account-success,
+.account-dialog[data-account-tab='profile'] > .account-content > small {
+  grid-column: 1/-1;
+}
+.account-dialog[data-account-tab='profile'] > .account-content > .profile-hero {
+  grid-column: 1;
+  grid-row: span 2;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: 0;
+  margin: 0;
+}
+.account-dialog[data-account-tab='profile'] > .account-content > .profile-points {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  margin: 0;
+  padding: var(--space-md);
+}
+.profile-points > article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.account-dialog[data-account-tab='profile'] > .account-content > .profile-metrics {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+}
+.profile-edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+.profile-edit-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.profile-edit-grid > .avatar-options,
+.profile-edit-grid > .button-row {
+  grid-column: 1/-1;
+}
+.profile-edit-grid > .button-row {
+  margin: 0;
+}
+.account-dialog[data-account-tab='login'] > form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-lg);
+  align-items: end;
+}
+.account-dialog[data-account-tab='login'] > form > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.account-dialog[data-account-tab='login'] .avatar-options {
+  grid-column: 1/-1;
+}
+.account-dialog[data-account-tab='login'] .account-submit {
+  width: auto !important;
+  justify-self: start;
+  margin: 0 !important;
+}
+.account-dialog[data-account-tab='history'] > .account-content > .history-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto minmax(0, 2fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+.account-dialog[data-account-tab='history'] > .account-content > .history-row > p {
+  margin: 0;
+}
+.account-dialog[data-account-tab='history'] > .account-content > .history-row > small {
+  grid-column: 1/-1;
+}
+@media (max-width: 700px) {
+  .account-dialog[data-account-tab='profile'] > .account-content {
+    grid-template-columns: 1fr;
+  }
+  .account-dialog[data-account-tab='profile'] > .account-content > .profile-hero,
+  .account-dialog[data-account-tab='profile'] > .account-content > .profile-points,
+  .account-dialog[data-account-tab='profile'] > .account-content > .profile-metrics {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .profile-edit-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-shade .room-create-dialog .room-option-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+/* Focus and selection stay inside each control's border box, including scroll containers. */
+:root {
+  --focus-width: 3px;
+  --focus-inset: -4px;
+}
+:is(.game-shell, .modal-shade, .private-result-shade, .skill-caster, .quick-chat-panel)
+  :is(button, input, select, textarea, [role='button']):is(:focus, :focus-visible) {
+  outline: var(--focus-width) solid var(--color-accent) !important;
+  outline-offset: var(--focus-inset) !important;
+  box-shadow: inset 0 0 0 1px var(--color-page) !important;
+}
+:is(.game-shell, .modal-shade, .skill-caster)
+  :is(button.chosen, button.selected, button.picked, button[aria-pressed='true']) {
+  outline: var(--focus-width) solid var(--color-accent) !important;
+  outline-offset: var(--focus-inset) !important;
+}
+:is(.game-shell, .modal-shade, .skill-caster) button:hover:not(:disabled) {
+}
+:is(.game-shell, .modal-shade, .skill-caster) button:active:not(:disabled) {
+}
+:is(.game-shell, .modal-shade, .skill-caster)
+  :is(button, input:not([type='range']), select, textarea) {
+  box-sizing: border-box;
+}
+:is(.game-shell, .modal-shade, .skill-caster)
+  :is(.avatar-options, .skill-cards, .account-tabs, .suit-picker, .prediction-options) {
+  padding: var(--space-sm) !important;
+  gap: var(--space-md) !important;
+  scroll-padding: var(--space-sm);
+}
+:is(.game-shell, .modal-shade, .skill-caster) :is(button, input, select, textarea) {
+  scroll-margin: var(--space-md);
+}
+:is(.game-shell, .modal-shade) input[type='range'] {
+  min-height: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  padding-inline: var(--space-sm) !important;
+}
+@media (forced-colors: active) {
+  :is(button, input, select, textarea, [role='button']):focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: -4px !important;
+  }
+}
+/* Profile identity uses a compact stack, independent of dialog heading spacing. */
+.account-dialog .profile-hero > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.modal-shade .account-dialog .profile-hero h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+.account-dialog .profile-hero .rank-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: var(--control-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+  border-radius: var(--radius-ui);
+}
+.account-dialog .profile-hero p {
+  margin: 0;
+}
+.account-dialog .profile-hero .profile-identifiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+}
+.account-dialog .profile-hero > div {
+  flex: 1;
+}
+.account-dialog .profile-identifiers .copy-player-id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.copy-player-id .player-id-label {
+  flex: none;
+}
+.account-dialog .copy-player-id .player-id-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Opponent identity, cards and wager share one vertical centre line. */
+.game-shell .player-seat.compact-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .seat-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game-shell .player-seat .seat-person {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  max-width: 100%;
+}
+.game-shell .player-seat .seat-person .portrait-ring {
+  display: grid;
+  place-items: center;
+  width: var(--control-lg) !important;
+  height: var(--control-lg) !important;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  flex: none;
+}
+.game-shell .player-seat .portrait-ring .preset-avatar,
+.game-shell .player-seat .portrait-ring svg {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  display: block;
+}
+.game-shell .player-seat .seat-person > b {
+  max-width: 100%;
+  margin: 0;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.game-shell .player-seat .seat-person > i {
+  position: absolute;
+  top: 0;
+  right: calc(50% - var(--control-lg) / 2 - var(--space-md));
+  font-size: var(--text-sm) !important;
+}
+.game-shell .player-seat .opponent-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 !important;
+  width: 100%;
+}
+.game-shell .player-seat .opponent-wager {
+  position: static;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  min-height: 0;
+  width: 100%;
+  line-height: 1.3;
+}
+.game-shell .player-seat .opponent-wager > span,
+.game-shell .player-seat .opponent-wager > strong {
+  font-size: var(--text-md) !important;
+}
+.game-shell .player-seat .seat-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: 0 !important;
+  width: 100%;
+  text-align: center;
+}
+/* Wager sits beside the avatar/name stack, keeping the opponent block compact. */
+.game-shell .player-seat .seat-top {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, auto);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+.game-shell .player-seat .seat-top .opponent-wager {
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+}
+.game-shell .player-seat .seat-top .opponent-wager > span {
+  font-size: var(--text-sm) !important;
+}
+.game-shell .player-seat .seat-top .opponent-wager > strong {
+  font-size: var(--text-lg) !important;
+  font-variant-numeric: tabular-nums;
+}
+/* Overall match status belongs in the header; the arena has no separate banner row. */
+.game-shell.ingame {
+  grid-template-rows: max(10vh, 64px) minmax(0, 1fr) 31vh max(7vh, var(--control-md));
+}
+.game-shell.ingame > .game-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  height: 100%;
+}
+.ingame .game-header > .back-button {
+  justify-self: start;
+  order: 0;
+}
+.ingame .game-header > .header-controls {
+  justify-self: end;
+}
+.game-header .header-match-summary {
+  min-width: 0;
+  text-align: center;
+  font-size: var(--text-md) !important;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: normal;
+  color: var(--color-text);
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame {
+    grid-template-rows: max(12vh, var(--control-md)) minmax(0, 1fr) 34vh max(
+        10vh,
+        var(--control-md)
+      );
+  }
+  .game-header .header-match-summary {
+    font-size: var(--text-sm) !important;
+  }
+}
+/* Match surfaces span the viewport; padding belongs to their content, not the page. */
+.game-shell.ingame {
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+.game-shell.ingame > .game-header,
+.game-shell.ingame > .game-status-bar {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--space-lg);
+}
+.game-shell.ingame > .arena {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0;
+  border-radius: 0;
+  background: var(--color-page);
+}
+.game-shell.ingame > .hand-dock {
+  height: 100% !important;
+  max-height: none;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-inline: var(--space-lg);
+  border-radius: 0;
+}
+.game-shell.ingame .table-center:not(.lobby-center):not(.confirmation-center):not(.dealer-center) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+.game-shell.ingame .table-center > .round-note {
+  position: static;
+  inset: auto;
+  display: block;
+  float: none;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  align-self: center;
+  text-align: center;
+  font-size: var(--text-sm) !important;
+  line-height: 1.5;
+  white-space: normal;
+}
+/* Controls change appearance on hover, never their geometry or positioning transform. */
+:is(.game-shell, .modal-shade, .skill-caster) button {
+  transition:
+    filter 0.15s,
+    border-color 0.15s,
+    background-color 0.15s !important;
+}
+:is(.game-shell, .modal-shade, .skill-caster) button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+:is(.game-shell, .modal-shade, .skill-caster) button:active:not(:disabled) {
+  filter: brightness(0.95);
+}
+.game-shell .arena .results-reopen-anchor {
+  inset-inline: 0;
+  width: 100%;
+  top: 65%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.game-shell .arena .results-reopen-anchor .reopen-results {
+  position: static;
+  inset: auto;
+  margin: 0;
+  transform: none !important;
+  pointer-events: auto;
+}
+.skill-flight-layer,
+.skill-paths,
+.skill-source-ring,
+.skill-target-ring,
+.flying-skill-card {
+  pointer-events: none !important;
+}
+/* Match UI and teleported match pages share the same three typography/control scales. */
+.game-shell.ingame .action-bar,
+.game-shell.ingame .waiting-pill {
+  font-size: var(--text-md) !important;
+  line-height: 1.5;
+}
+.game-shell.ingame .waiting-pill {
+  position: static;
+  inset: auto;
+  transform: none;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+  text-align: center;
+  max-width: none;
+}
+.game-shell.ingame .table-center > .match-ended-note {
+  font-size: var(--text-md) !important;
+  text-align: center;
+  width: 100%;
+  margin: 0 auto;
+  color: var(--color-text) !important;
+}
+:is(.game-shell.ingame, .match-results-shade, .skill-caster, .private-result-shade, .modal-shade)
+  :is(button, input:not([type='range']), select, textarea) {
+  font-size: var(--text-md) !important;
+  min-height: var(--control-md) !important;
+  padding: var(--space-sm) var(--space-md) !important;
+  line-height: 1.3 !important;
+  box-sizing: border-box;
+}
+:is(.game-shell.ingame, .match-results-shade, .skill-caster, .private-result-shade, .modal-shade)
+  .close {
+  width: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  padding: 0 !important;
+}
+.game-shell.ingame :is(.seat-person, .avatar-button, .account-entry) {
+  padding: 0 !important;
+}
+.game-shell.ingame .seat-person {
+  min-height: 0 !important;
+}
+.game-shell.ingame .header-controls > .account-entry {
+  min-height: var(--control-md) !important;
+}
+:is(.match-results-shade, .skill-caster, .private-result-shade) :is(h1, h2, h3) {
+  font-size: var(--text-lg) !important;
+}
+:is(.match-results-shade, .skill-caster, .private-result-shade) :is(p, label, b, strong) {
+  font-size: var(--text-md) !important;
+  line-height: 1.5;
+}
+:is(.match-results-shade, .skill-caster, .private-result-shade) small {
+  font-size: var(--text-sm) !important;
+  line-height: 1.5;
+}
+.match-results-shade .match-results > p {
+  text-align: center;
+  font-size: var(--text-md) !important;
+}
+.skill-caster .card-popover {
+  width: min(94vw, 1000px);
+  padding: var(--space-lg);
+  gap: var(--space-md);
+}
+.game-shell.ingame .inline-bet-controls {
+  gap: var(--space-md);
+}
+.game-shell.ingame .inline-bet-controls button {
+  height: var(--control-md) !important;
+}
+.match-results .standing-name > .standing-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.match-results .standing-identity > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.match-results .standing-identity > .folded-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  font-style: normal;
+  font-size: var(--text-sm) !important;
+  line-height: 1;
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+.match-results .showdown-row,
+.match-results .showdown-row.winner {
+  border-width: 2px;
+}
+.match-results .standing-cards {
+  justify-content: flex-start;
+  min-width: 0;
+}
+.match-results :is(.result-hole, .result-board) {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+.match-results .standing-cards .playing-card {
+  flex-shrink: 0;
+}
+.match-results .result-divider {
+  flex-shrink: 0;
+}
+/* Give player identities more room without reducing the seven-card display. */
+.match-results.result-banner {
+  width: min(1240px, 96vw) !important;
+}
+.match-results .showdown-row {
+  grid-template-columns: clamp(180px, 23vw, 300px) minmax(0, 1fr) 100px;
+}
+@media (max-width: 650px) {
+  .match-results .showdown-row {
+    grid-template-columns: 120px minmax(0, 1fr) 60px;
+  }
+}
+.game-shell.ingame > .hand-dock,
+.game-shell.ingame .hand-dock :is(.dock-main, .action-bar, .hand-row, .self-player) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.game-shell.ingame .self-player {
+  flex-basis: clamp(140px, 14vw, 230px);
+  align-items: center;
+}
+.self-player .self-seat-top {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, auto);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+.self-player .self-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  text-align: center;
+}
+.self-player .self-identity > b {
+  font-size: var(--text-md);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.game-shell.ingame .self-player .self-wager {
+  position: static;
+  inset: auto;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  transform: none;
+  width: auto;
+  min-height: 0;
+  line-height: 1.3;
+  background: transparent !important;
+  box-shadow: none;
+  border: 0;
+}
+.game-shell.ingame .self-wager > strong {
+  font-size: var(--text-lg) !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.game-shell.ingame .self-wager > small {
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .game-status-bar {
+  overflow: visible;
+  padding-left: var(--space-sm);
+}
+.game-shell.ingame .game-status-bar > .footer-self-avatar {
+  position: relative;
+  order: -2;
+  flex: 0 0 calc(var(--control-lg) * 1.4);
+  width: calc(var(--control-lg) * 1.4);
+  height: 100%;
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 var(--space-md) 0 0;
+  padding: 0;
+  min-width: 0;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+}
+.game-shell.ingame .footer-self-avatar .portrait-ring {
+  width: calc(var(--control-lg) * 1.4) !important;
+  height: calc(var(--control-lg) * 1.4) !important;
+  min-height: 0 !important;
+  flex: none;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 0;
+  bottom: var(--space-sm);
+  overflow: hidden;
+  border: 2px solid var(--color-accent) !important;
+}
+.game-shell.ingame .footer-self-avatar .preset-avatar,
+.game-shell.ingame .footer-self-avatar svg {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+}
+.game-shell.ingame .footer-self-avatar .preset-avatar {
+  font-size: var(--control-lg) !important;
+}
+.game-shell.ingame .game-status-bar > button {
+  order: 0;
+}
+.game-shell.ingame .footer-self-avatar .player-bubble {
+  bottom: calc(var(--control-lg) * 1.4 + var(--space-md));
+  left: var(--space-md);
+  top: auto;
+}
+.game-shell.ingame .hand-dock > .self-player {
+  align-self: end;
+}
+.game-shell .player-seat .opponent-rank {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-ui);
+  background: var(--color-panel);
+  color: var(--color-accent);
+  font-size: var(--text-sm) !important;
+  line-height: 1.3;
+  text-align: center;
+}
+.game-shell .player-seat .opponent-wager .opponent-rank {
+  align-self: stretch;
+  width: 100%;
+  padding: 0 var(--space-sm);
+  min-height: 0;
+  border-radius: var(--radius-ui);
+  line-height: 1.5;
+  white-space: nowrap;
+  font-size: var(--text-sm) !important;
+}
+/* Opponent blocks share one content width: identity/wager above, two cards below. */
+.game-shell .player-seat.compact-seat {
+  --opponent-card-width: clamp(42px, 4vw, 66px);
+  --opponent-content-width: calc(var(--opponent-card-width) * 2 + var(--space-sm));
+  width: var(--opponent-content-width) !important;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  gap: var(--space-sm);
+  box-sizing: content-box;
+}
+.game-shell .player-seat .seat-top {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+}
+.game-shell .player-seat .seat-person {
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .seat-person .portrait-ring {
+  width: var(--opponent-card-width) !important;
+  height: var(--opponent-card-width) !important;
+}
+.game-shell .player-seat .seat-person > b {
+  font-size: var(--text-sm) !important;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-shell .player-seat .seat-top .opponent-wager {
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+}
+.game-shell .player-seat .seat-top .opponent-wager > strong {
+  font-size: var(--text-md) !important;
+}
+.game-shell .player-seat .opponent-wager .opponent-rank {
+  width: 100%;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.game-shell .player-seat .opponent-cards {
+  width: 100%;
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .opponent-cards .playing-card {
+  width: var(--opponent-card-width) !important;
+  height: calc(var(--opponent-card-width) * 1.4) !important;
+  flex: 0 0 var(--opponent-card-width);
+}
+.game-shell .player-seat .seat-caption {
+  font-size: var(--text-sm) !important;
+  line-height: 1.3;
+  gap: 0 var(--space-sm);
+}
+/* Restore readable identity sizes; spread the cards to match the information width. */
+.game-shell .player-seat.compact-seat {
+  --opponent-content-width: clamp(154px, 13vw, 218px);
+}
+.game-shell .player-seat .seat-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.game-shell .player-seat .seat-person .portrait-ring {
+  width: var(--control-lg) !important;
+  height: var(--control-lg) !important;
+}
+.game-shell .player-seat .seat-person > b {
+  font-size: var(--text-md) !important;
+}
+.game-shell .player-seat .seat-top .opponent-wager {
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .seat-top .opponent-wager > strong {
+  font-size: var(--text-lg) !important;
+}
+.game-shell .player-seat .opponent-wager .opponent-rank {
+  padding: 0 var(--space-sm);
+  white-space: nowrap;
+}
+.game-shell .player-seat .opponent-cards {
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .opponent-cards {
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.game-shell .player-seat .opponent-cards .playing-card {
+  width: calc((var(--opponent-content-width) - var(--space-sm)) / 2) !important;
+  height: auto !important;
+  aspect-ratio: 5 / 7;
+  flex: 0 0 calc((var(--opponent-content-width) - var(--space-sm)) / 2);
+}
+:root {
+  --radius-ui: 15px;
+}
+.game-shell .player-seat.compact-seat {
+  padding: var(--space-sm);
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-ui) !important;
+  background: transparent !important;
+  box-sizing: content-box;
+}
+.game-shell.ingame .quick-chat-panel {
+  left: auto;
+  right: var(--space-lg);
+  bottom: calc(max(7vh, var(--control-md)) + var(--space-md));
+  transform-origin: bottom right;
+}
+.game-shell.ingame .hand-dock .self-seat-top {
+  grid-template-columns: minmax(0, auto);
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame .quick-chat-panel {
+    bottom: calc(max(10vh, var(--control-md)) + var(--space-md));
+  }
+}
+
+.game-shell .player-seat.compact-seat {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* One bounded viewport grid: bars, table, aligned two-column controls. */
+.game-shell.ingame {
+  --match-top-height: clamp(48px, 8dvh, 64px);
+  --match-bottom-height: clamp(44px, 7dvh, 56px);
+  --operation-height: clamp(200px, 35dvh, 300px);
+  --hand-card-height: clamp(100px, 20dvh, 154px);
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  overflow: hidden;
+  grid-template-rows: var(--match-top-height) minmax(0, 1fr) var(--operation-height) var(
+      --match-bottom-height
+    );
+}
+.game-shell.ingame > .game-header {
+  min-height: 0;
+  height: 100%;
+  padding-inline: var(--space-md);
+  gap: var(--space-sm);
+}
+.game-shell.ingame .game-header button {
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  font-size: var(--text-sm) !important;
+  padding: var(--space-sm) !important;
+}
+.game-shell.ingame .game-header .account-entry {
+  width: var(--control-sm) !important;
+  min-width: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  padding: 0 !important;
+}
+.game-shell.ingame .header-controls {
+  gap: var(--space-sm) !important;
+}
+.game-shell.ingame .header-match-summary {
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame > .game-status-bar {
+  height: 100%;
+  min-height: 0;
+  gap: var(--space-md);
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .game-status-bar > button {
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  font-size: var(--text-sm) !important;
+  padding: var(--space-sm) !important;
+}
+.game-shell.ingame .game-status-bar .energy-meter b {
+  font-size: var(--text-md) !important;
+}
+.game-shell.ingame > .arena {
+  min-height: 0;
+  max-height: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.game-shell.ingame > .hand-dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(140px, 17vw, 220px);
+  gap: var(--space-md);
+  height: 100% !important;
+  min-height: 0;
+  padding: var(--space-sm) var(--space-md);
+  align-items: stretch;
+  overflow: hidden !important;
+}
+.game-shell.ingame .hand-dock > .dock-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden !important;
+}
+.game-shell.ingame .dock-main > .action-bar {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-md);
+  padding: 0;
+  min-height: var(--control-md);
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.game-shell.ingame .action-bar > .self-player {
+  position: static;
+  align-self: center;
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.game-shell.ingame .self-wager {
+  flex-direction: row !important;
+  gap: var(--space-sm) !important;
+}
+.game-shell.ingame .action-bar > .inline-bet-controls {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.game-shell.ingame .dock-main > .hand-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden !important;
+  padding: 0;
+}
+.game-shell.ingame .hole-area {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+.game-shell.ingame .hand-label {
+  display: block;
+  margin: 0;
+  line-height: 1.3;
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .hole-cards {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin: 0;
+}
+.game-shell.ingame .hole-cards .playing-card {
+  height: var(--hand-card-height) !important;
+  width: calc(var(--hand-card-height) * 5 / 7) !important;
+  aspect-ratio: 5/7;
+}
+.game-shell.ingame .hand-divider {
+  height: 100%;
+  align-self: stretch;
+  margin: 0;
+  flex: 0 0 1px;
+}
+.game-shell.ingame .skill-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden !important;
+}
+.game-shell.ingame .skill-cards {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  margin: 0;
+  padding: 0 0 var(--space-sm) !important;
+  gap: var(--space-sm) !important;
+}
+.game-shell.ingame button.skill-card {
+  height: var(--hand-card-height) !important;
+  min-height: var(--hand-card-height) !important;
+  width: calc(var(--hand-card-height) * 0.7) !important;
+  flex: 0 0 calc(var(--hand-card-height) * 0.7);
+  padding: var(--space-sm) !important;
+}
+.game-shell.ingame .hand-dock > .dock-tools {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  transform: none;
+}
+.game-shell.ingame .hand-dock > .dock-tools > button {
+  flex: 0 0 auto;
+  min-height: var(--control-md) !important;
+  width: 100%;
+  font-size: var(--text-sm) !important;
+  padding: var(--space-sm) !important;
+}
+.game-shell.ingame .hand-dock > .dock-tools > .quick-chat-trigger,
+.game-shell.ingame .hand-dock > .dock-tools > .dock-intel {
+  display: none;
+}
+.game-shell.ingame .reveal-own {
+  position: static;
+  inset: auto;
+  transform: none;
+  margin: 0;
+  min-height: var(--control-sm) !important;
+  height: var(--control-sm);
+  font-size: var(--text-sm) !important;
+  padding: var(--space-sm) !important;
+}
+.game-shell.ingame .reveal-own small {
+  display: none;
+}
+.game-shell.ingame .hole-area:has(.reveal-own) {
+  position: relative;
+  padding-right: 0;
+}
+.game-shell.ingame .hole-area:has(.reveal-own) .hand-label {
+  display: none;
+}
+.game-shell.ingame .empty-hand {
+  margin: 0;
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .own-contribution-mobile {
+  display: none !important;
+}
+.game-shell.ingame .quick-chat-panel {
+  bottom: calc(var(--match-bottom-height) + var(--space-sm));
+}
+.game-shell.ingame .footer-self-avatar .portrait-ring {
+  width: calc(var(--control-lg) * 1.2) !important;
+  height: calc(var(--control-lg) * 1.2) !important;
+  bottom: var(--space-sm);
+}
+.game-shell.ingame .table-center {
+  top: 55%;
+  max-height: 100%;
+  overflow: auto;
+}
+.game-shell.ingame .arena[data-opponents='4'] :is(.seat-0, .seat-3) {
+  top: 50%;
+  translate: 0 -50%;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame {
+    --match-top-height: 44px;
+    --match-bottom-height: 44px;
+    --operation-height: 146px;
+    --hand-card-height: 80px;
+  }
+  .game-shell.ingame > .hand-dock {
+    grid-template-columns: minmax(0, 1fr) 136px;
+  }
+  .game-shell.ingame .dock-main > .action-bar {
+    min-height: var(--control-sm);
+  }
+  .game-shell.ingame .action-bar button {
+    min-height: var(--control-sm) !important;
+    height: var(--control-sm) !important;
+    font-size: var(--text-sm) !important;
+    padding: var(--space-sm) !important;
+  }
+  .game-shell.ingame .player-seat.compact-seat {
+    --opponent-content-width: 112px;
+    gap: 0;
+    padding: var(--space-sm);
+  }
+  .game-shell.ingame .player-seat .seat-top {
+    gap: var(--space-sm);
+  }
+  .game-shell.ingame .player-seat .seat-person .portrait-ring {
+    width: var(--control-sm) !important;
+    height: var(--control-sm) !important;
+  }
+  .game-shell.ingame .player-seat .seat-person > b,
+  .game-shell.ingame .player-seat .seat-top .opponent-wager > strong {
+    font-size: var(--text-sm) !important;
+  }
+  .game-shell.ingame .player-seat .seat-top .opponent-wager {
+    gap: 0;
+  }
+  .game-shell.ingame .player-seat .seat-person {
+    gap: 0;
+  }
+  .game-shell.ingame .player-seat .seat-caption {
+    display: none;
+  }
+  .game-shell.ingame .arena .player-seat {
+    top: var(--space-sm);
+  }
+  .game-shell.ingame .arena[data-opponents='4'] :is(.seat-0, .seat-3) {
+    top: 50%;
+  }
+  .game-shell.ingame .community-cards .playing-card {
+    width: 38px;
+    height: 53.2px;
+  }
+}
+/* Reserve the control row before calculating card height, including the reveal button. */
+.game-shell.ingame {
+  --hand-card-height: clamp(88px, 16dvh, 144px);
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame {
+    --operation-height: 162px;
+    --hand-card-height: 74px;
+  }
+  .game-shell.ingame .player-seat.compact-seat {
+    --opponent-content-width: 100px;
+  }
+  .game-shell.ingame .player-seat .seat-caption {
+    display: flex;
+    font-size: var(--text-sm) !important;
+  }
+}
+/* Stable operation geometry: summary | reserved actions + hand | tools, 1:4:1. */
+.game-shell.ingame > .hand-dock {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.game-shell.ingame .hand-dock > .self-player {
+  position: static;
+  align-self: stretch;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  overflow: auto;
+}
+.game-shell.ingame .hand-dock > .self-player .self-seat-top {
+  display: block;
+  width: 100%;
+}
+.game-shell.ingame .hand-dock > .self-player .self-wager {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: var(--space-sm) !important;
+  width: 100%;
+  text-align: center;
+}
+.game-shell.ingame .wager-summary-label {
+  font-size: var(--text-sm) !important;
+  line-height: 1.3;
+}
+.game-shell.ingame .self-wager > b,
+.game-shell.ingame .self-wager > strong {
+  font-size: var(--text-md) !important;
+  line-height: 1.3;
+}
+.game-shell.ingame .hand-dock > .dock-main {
+  --action-slot-height: calc(var(--control-md) + var(--space-md));
+  grid-template-rows: var(--action-slot-height) minmax(0, 1fr);
+  height: 100%;
+}
+.game-shell.ingame .dock-main > .action-bar {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  width: 100%;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: auto;
+  align-items: center;
+  box-sizing: border-box;
+}
+.game-shell.ingame .dock-main > .hand-row {
+  height: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.game-shell.ingame .hand-dock > .dock-tools {
+  height: 100%;
+  justify-content: flex-start;
+  overflow: auto;
+}
+.game-shell.ingame .dock-tools > .reveal-own {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: var(--control-md) !important;
+  margin: 0;
+  display: block;
+}
+.game-shell.ingame .dock-tools > .reveal-highlight {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 35%, transparent) !important;
+}
+.game-shell.ingame .player-seat .portrait-ring {
+  position: relative;
+  overflow: visible !important;
+}
+.game-shell.ingame .player-seat .avatar-countdown {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-page);
+  color: var(--color-accent) !important;
+  font-size: var(--text-lg) !important;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--color-accent);
+}
+.game-shell.ingame .player-seat .portrait-ring > .dealer-badge {
+  position: absolute;
+  left: auto;
+  top: auto;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  min-width: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-page);
+  background: var(--color-accent);
+  color: var(--color-page) !important;
+  font-size: var(--text-sm) !important;
+  font-style: normal;
+  line-height: 1;
+  z-index: 2;
+}
+.game-shell.ingame .arena .player-seat .player-bubble {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + var(--space-sm));
+  right: auto;
+  translate: 0 -50%;
+  transform: none;
+}
+.game-shell.ingame .arena .player-seat .player-bubble:before {
+  top: 50%;
+  bottom: auto;
+  left: -9px;
+  right: auto;
+  transform: translateY(-50%) rotate(45deg);
+}
+.game-shell.ingame .arena[data-opponents='2'] .seat-1 .player-bubble,
+.game-shell.ingame .arena[data-opponents='3'] .seat-2 .player-bubble,
+.game-shell.ingame .arena[data-opponents='4'] :is(.seat-2, .seat-3) .player-bubble {
+  right: calc(100% + var(--space-sm));
+  left: auto;
+}
+.game-shell.ingame .arena[data-opponents='2'] .seat-1 .player-bubble:before,
+.game-shell.ingame .arena[data-opponents='3'] .seat-2 .player-bubble:before,
+.game-shell.ingame .arena[data-opponents='4'] :is(.seat-2, .seat-3) .player-bubble:before {
+  left: auto;
+  right: -9px;
+  transform: translateY(-50%) rotate(225deg);
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame > .hand-dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+  }
+  .game-shell.ingame .hand-dock > .dock-main {
+    --action-slot-height: var(--control-sm);
+  }
+  .game-shell.ingame .dock-tools > button {
+    min-height: var(--control-sm) !important;
+  }
+}
+/* Actions occupy a stable slot. Overlays and seats cannot escape the arena. */
+.game-shell.ingame .hand-dock > .dock-main {
+  --action-slot-height: calc(var(--control-md) + var(--space-md));
+  grid-template-rows: var(--action-slot-height) minmax(0, 1fr);
+}
+.game-shell.ingame .dock-main > .action-bar {
+  overflow: hidden;
+  flex-wrap: nowrap;
+  min-height: 0;
+}
+.game-shell.ingame .inline-bet-controls {
+  height: 100%;
+  min-height: 0;
+  flex-wrap: nowrap !important;
+  gap: var(--space-sm) !important;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  flex: 1 1 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+.game-shell.ingame .bet-slider > small {
+  display: none;
+}
+.game-shell.ingame .bet-slider > span {
+  white-space: nowrap;
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .inline-bet-controls button {
+  flex: 0 0 auto;
+  font-size: var(--text-sm) !important;
+  padding: var(--space-sm) !important;
+  min-height: var(--control-sm) !important;
+  height: var(--control-sm) !important;
+}
+.game-shell.ingame .hole-area {
+  position: relative !important;
+}
+.game-shell.ingame .hole-area .reveal-own {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  translate: -50% -50%;
+  transform: none !important;
+  width: max-content;
+  max-width: 100%;
+  z-index: 12;
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 40%, transparent) !important;
+}
+.game-shell.ingame .hole-area:has(.reveal-own) .hand-label {
+  display: block;
+}
+.game-shell.ingame .arena .player-seat .player-bubble {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: 0 -50%;
+}
+.game-shell.ingame > .arena {
+  padding-block: var(--space-sm);
+  box-sizing: border-box;
+  contain: layout;
+}
+.game-shell.ingame .arena .player-seat.compact-seat {
+  top: var(--space-sm) !important;
+  bottom: auto;
+  translate: none !important;
+  max-height: calc(100% - 2 * var(--space-sm));
+  overflow: visible;
+}
+.game-shell.ingame .arena[data-opponents='4'] :is(.seat-0, .seat-3) {
+  top: auto !important;
+  bottom: var(--space-sm);
+  translate: none !important;
+}
+.game-shell.ingame .arena .player-seat .seat-top {
+  flex-shrink: 0;
+}
+.game-shell.ingame .arena .player-seat .opponent-cards {
+  min-height: 0;
+  flex-shrink: 1;
+}
+.game-shell.ingame .arena .player-seat .opponent-cards .playing-card {
+  max-height: clamp(52px, 16dvh, 130px);
+  object-fit: contain;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame .hand-dock > .dock-main {
+    --action-slot-height: calc(var(--control-sm) + var(--space-sm));
+  }
+  .game-shell.ingame .bet-slider input[type='range'] {
+    min-height: 20px !important;
+    height: 20px !important;
+  }
+  .game-shell.ingame .bet-slider > span small {
+    display: none;
+  }
+}
+.game-shell.ingame .opponent-seats {
+  display: contents;
+}
+.game-shell.ingame.preparing {
+  grid-template-rows: var(--match-top-height) minmax(0, 1fr) var(--match-bottom-height);
+}
+.game-shell.ingame.preparing > .arena {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md);
+  overflow: hidden !important;
+}
+.game-shell.ingame.preparing .opponent-seats {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: var(--space-md);
+  min-height: 0;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+.game-shell.ingame.preparing .arena .player-seat.compact-seat {
+  position: relative !important;
+  inset: auto !important;
+  translate: none !important;
+  width: auto !important;
+  flex: 0 0 auto;
+  padding: var(--space-sm);
+  gap: var(--space-sm);
+  max-height: none;
+}
+.game-shell.ingame.preparing .player-seat .seat-top {
+  display: flex;
+  justify-content: center;
+  width: auto;
+}
+.game-shell.ingame.preparing .player-seat .seat-ready {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--color-accent);
+}
+.game-shell.ingame.preparing .arena > .table-center {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  translate: none !important;
+  width: 100% !important;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: var(--space-sm);
+  height: 100%;
+  max-height: 100%;
+  overflow: auto !important;
+  align-self: stretch;
+  min-height: 0;
+  text-align: center;
+  z-index: 1;
+}
+.game-shell.ingame.preparing .lobby-center {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-md);
+  text-align: left;
+}
+.game-shell.ingame.preparing .lobby-center .room-preparation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.game-shell.ingame.preparing .lobby-center .room-preparation-header h2 {
+  margin: 0;
+  font-size: var(--text-lg) !important;
+  line-height: 1.3;
+}
+.game-shell.ingame.preparing .lobby-center .room-preparation-header p {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-sm) !important;
+  line-height: 1.3;
+}
+.game-shell.ingame.preparing .lobby-center .match-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+.game-shell.ingame.preparing .lobby-center .match-settings .match-mode {
+  grid-column: span 2;
+}
+.game-shell.ingame.preparing .lobby-center :is(label, input, select, button) {
+  font-size: var(--text-md) !important;
+}
+.game-shell.ingame.preparing .lobby-center :is(input, select, button) {
+  height: var(--control-md) !important;
+  min-height: var(--control-md) !important;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0 var(--space-sm) !important;
+}
+.game-shell.ingame.preparing .lobby-center button {
+  width: auto;
+  white-space: nowrap;
+}
+.room-preparation-toolbar,
+.lobby-bot-tools,
+.lobby-start-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.room-preparation-toolbar {
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.lobby-bot-tools select {
+  width: auto;
+  min-width: 0;
+}
+.lobby-start-actions {
+  margin-left: auto;
+}
+.game-shell.ingame.preparing .match-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.game-shell.ingame.preparing .match-settings :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+.game-shell.ingame.preparing .match-setting-note {
+  grid-column: 1/-1;
+}
+.game-shell.ingame.preparing .confirmation-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+.game-shell.ingame.preparing .confirmation-center > :is(h2, p, small) {
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.4;
+}
+.game-shell.ingame.preparing .confirmation-center > h2 {
+  font-size: var(--text-lg) !important;
+}
+.game-shell.ingame.preparing .confirmation-center .ready-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 640px);
+  gap: var(--space-md) !important;
+  margin: 0;
+  padding: var(--space-sm);
+  box-sizing: border-box;
+}
+.game-shell.ingame.preparing .confirmation-center .ready-actions > button {
+  width: 100% !important;
+  min-width: 0;
+  height: var(--control-md) !important;
+  min-height: var(--control-md) !important;
+  padding: 0 var(--space-md) !important;
+  font-size: var(--text-md) !important;
+  white-space: nowrap;
+}
+.game-shell.ingame .hand-dock > .dock-main {
+  --action-slot-height: calc(var(--control-md) + 2 * var(--space-sm));
+}
+.game-shell.ingame .inline-bet-controls .bet-slider {
+  display: grid;
+  grid-template-rows: auto 22px;
+  align-content: center;
+  gap: 0;
+  height: 100%;
+  overflow: visible;
+  max-height: none;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider > span {
+  font-size: var(--text-sm) !important;
+  line-height: 1.3;
+  min-height: 0;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider input[type='range'] {
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 var(--space-sm) !important;
+  margin: 0;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider > small {
+  display: none;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .game-shell.ingame .hand-dock > .dock-main {
+    --action-slot-height: 52px;
+  }
+  .game-shell.ingame.preparing .player-seat .portrait-ring {
+    width: var(--control-sm) !important;
+    height: var(--control-sm) !important;
+  }
+  .game-shell.ingame.preparing > .arena {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+}
+/* The reveal overlay is anchored to the actual pair, not its label/container. */
+.game-shell.ingame .hole-area .hole-cards {
+  position: relative;
+  width: max-content;
+  flex: none;
+}
+.game-shell.ingame .hole-cards > .reveal-own {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  translate: none !important;
+  transform: none !important;
+  width: max-content;
+  max-width: 100%;
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  z-index: 12;
+}
+.game-shell.ingame .inline-bet-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  width: 100% !important;
+  gap: var(--space-sm) !important;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  justify-self: stretch;
+}
+.game-shell.ingame .inline-bet-controls .bet-slider input[type='range'] {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.game-shell.ingame .inline-bet-controls > button {
+  width: auto !important;
+  max-width: none;
+  white-space: nowrap;
+}
+.game-shell.ingame .inline-bet-controls .bet-amount-control {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  align-items: center !important;
+  align-content: center !important;
+  gap: var(--space-sm) !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+.game-shell.ingame .bet-amount-control .bet-amount-caption {
+  display: flex !important;
+  align-items: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  font-size: var(--text-sm) !important;
+}
+.game-shell.ingame .bet-amount-control input[type='range'] {
+  height: var(--control-sm) !important;
+  min-height: var(--control-sm) !important;
+  max-height: var(--control-sm) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 var(--space-sm) !important;
+  box-sizing: border-box !important;
+  align-self: center;
+}

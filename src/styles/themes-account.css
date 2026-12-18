@@ -1,0 +1,1402 @@
+/* Shared theme tokens also reach dialogs teleported to body. */
+:root {
+  --page-a: var(--color-panel);
+  --page-b: var(--color-muted);
+  --page-c: var(--color-panel);
+  --ink: var(--color-panel);
+  --panel-a: var(--color-panel);
+  --panel-b: var(--color-panel);
+  --panel-inner: var(--color-panel);
+  --line: var(--color-panel);
+  --text: var(--color-text);
+  --muted: var(--color-text);
+  --accent: var(--color-accent);
+  --surface: var(--color-text);
+  --input: var(--color-text);
+  --surface-line: var(--color-muted);
+  --button: var(--color-panel);
+  --button-hover: var(--color-panel);
+  --hero: var(--color-panel);
+}
+
+.game-shell {
+  background: linear-gradient(180deg, var(--page-a), var(--page-b) 48%, var(--page-c));
+  color: var(--ink);
+}
+.game-header {
+  background: color-mix(in srgb, var(--page-b) 85%, transparent);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.brand h1,
+.brand small,
+.brand p {
+  color: var(--hero);
+  text-shadow: none;
+}
+.round-banner,
+.round-banner > b,
+.round-note,
+.lobby-center h2,
+.dealer-center h2,
+.confirmation-center h2,
+.lobby-center > p,
+.dealer-center > p,
+.dealer-center > small {
+  color: var(--ink);
+  text-shadow: none;
+}
+.player-seat,
+.hand-dock,
+.reward-core,
+.ranked-result,
+.public-event,
+.private-result-dialog,
+.skill-inspection-shade .card-popover {
+  background: linear-gradient(145deg, var(--panel-a), var(--panel-b));
+  border-color: var(--line);
+}
+.action-bar {
+  background: var(--panel-b);
+  border-color: var(--line);
+}
+.self-summary,
+.contribution {
+  background: var(--panel-inner);
+  border-color: var(--line);
+}
+.seat-name,
+.seat-chips,
+.self-summary,
+.hand-label,
+.decision-context > b,
+.waiting-pill {
+  color: var(--text);
+}
+.self-summary strong,
+.contribution > strong,
+.reward-core strong,
+.bet-announcement strong {
+  color: var(--accent);
+}
+.seat-state,
+.hand-label small,
+.empty-hand,
+.decision-context > span,
+.decision-context > small,
+.contribution > span,
+.contribution .current-bet,
+.advanced-toggle {
+  color: var(--muted);
+}
+.reward-core > span,
+.reward-core strong small {
+  color: var(--text);
+}
+.header-controls button,
+.dock-tools button,
+.theme-picker select {
+  background: var(--button);
+  color: var(--color-text);
+  border-color: var(--line);
+}
+.header-controls button:hover,
+.dock-tools button:hover {
+  background: var(--button-hover);
+}
+.skill-count {
+  background: var(--button) !important;
+}
+.wallet {
+  color: var(--color-panel);
+}
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+.theme-picker select {
+  font: inherit;
+  border-radius: var(--radius-ui);
+  padding: 8px 5px;
+  max-width: 110px;
+}
+.theme-picker option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.preset-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--color-text) 70.2%, transparent);
+  line-height: 1;
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--color-panel) 14.51%, transparent);
+}
+.portrait-ring .preset-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.account-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  font-size: var(--text-sm) !important;
+}
+.account-entry span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-controls > .wallet {
+  display: none;
+}
+.account-shade {
+  z-index: 150;
+}
+.account-dialog {
+  position: relative;
+  width: 660px;
+  max-width: 96vw;
+  max-height: 92dvh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 30px;
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--color-page) 40%, transparent);
+}
+.account-dialog h2 {
+  font-size: var(--text-lg);
+  margin: 10px 0;
+}
+.account-dialog h3 {
+  font-size: var(--text-md);
+  margin: 20px 0 10px;
+}
+.account-dialog p {
+  line-height: 1.6;
+}
+.account-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  margin: 14px 0;
+}
+.account-dialog input,
+.account-dialog textarea,
+.match-settings input,
+.match-settings select {
+  background: var(--input);
+  color: var(--ink);
+  border: 1px solid var(--surface-line);
+  padding: 10px;
+  border-radius: var(--radius-ui);
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.account-dialog button {
+  font-size: var(--text-sm);
+  padding: 9px 13px;
+  background: var(--button);
+  border-color: var(--line);
+  color: var(--color-text);
+  box-shadow: none;
+}
+.account-dialog .gold {
+  background: linear-gradient(var(--color-accent), var(--color-accent));
+  color: var(--color-panel);
+}
+.account-dialog .close {
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-lg);
+}
+.account-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-right: 20px;
+  margin-bottom: 20px;
+}
+.account-tabs .active {
+  outline: 2px solid var(--hero);
+  outline-offset: 2px;
+}
+.subtle {
+  display: block;
+  color: var(--ink);
+  opacity: 0.78;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.account-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+.account-dialog .link-button {
+  display: block;
+  background: none;
+  color: var(--ink);
+  border: 0;
+  padding: 10px 0;
+  margin-top: 10px;
+}
+.avatar-options {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+  margin: 16px 0;
+}
+.avatar-options button {
+  padding: 3px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+}
+.avatar-options button.chosen {
+  border-color: var(--hero);
+  background: color-mix(in srgb, var(--hero) 15%, transparent);
+}
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.profile-hero h2 {
+  margin: 0 0 8px;
+}
+.profile-hero p {
+  font-size: var(--text-sm);
+  margin: 10px 0 4px;
+}
+.profile-hero small {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.rank-badge {
+  display: inline-block;
+  background: var(--panel-inner);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-ui);
+  padding: 5px 12px;
+}
+.profile-points {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  background: color-mix(in srgb, var(--hero) 10%, transparent);
+  border-radius: var(--radius-ui);
+}
+.profile-points b {
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+.profile-points span {
+  font-size: var(--text-sm);
+}
+.profile-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0;
+}
+.profile-metrics article {
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.profile-metrics b {
+  font-size: var(--text-lg);
+}
+.profile-metrics span {
+  font-size: var(--text-sm);
+}
+.friend-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--surface-line);
+}
+.friend-row .friend-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  text-align: left;
+}
+.friend-person small {
+  font-size: var(--text-sm);
+}
+.history-row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--surface-line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+}
+.history-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.history-row small {
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+.history-row strong {
+  font-size: var(--text-lg);
+  color: var(--color-panel);
+}
+.history-row strong.positive {
+  color: var(--color-panel);
+}
+.history-row p,
+.history-row > small {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.account-error {
+  padding: 10px;
+  background: var(--color-text);
+  color: var(--color-panel);
+  border-radius: var(--radius-ui);
+  font-size: var(--text-sm);
+}
+.account-success {
+  padding: 10px;
+  background: var(--color-text);
+  color: var(--color-panel);
+  border-radius: var(--radius-ui);
+  font-size: var(--text-sm);
+}
+.dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--surface-line);
+}
+.dialog h2,
+.dialog p,
+.dialog small {
+  color: var(--ink);
+}
+.match-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 12px 0;
+}
+.match-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  min-width: 0;
+}
+.match-settings .match-mode {
+  grid-column: 1/-1;
+}
+.match-settings input,
+.match-settings select {
+  padding: 8px;
+  font-size: var(--text-sm);
+}
+.entrance-card {
+  background: var(--surface);
+  border-color: var(--surface-line);
+  color: var(--ink);
+  width: 390px;
+}
+.entrance-card h2,
+.entrance-card p,
+.entrance-disclaimer {
+  color: var(--ink) !important;
+}
+.entrance-card h2 {
+  font-size: var(--text-lg);
+}
+.entrance-card > .ribbon {
+  font-size: var(--text-sm);
+}
+.entrance-card > input {
+  margin: 5px 0;
+}
+.lobby-center {
+  max-height: 96%;
+  overflow: auto;
+  width: min(430px, 55%);
+}
+.lobby-center .match-settings {
+  margin: 8px 0;
+}
+.confirmation-center {
+  top: 48%;
+  width: min(400px, 55%);
+  color: var(--ink);
+}
+.confirmation-center h2 {
+  font-size: var(--text-lg);
+}
+.confirmation-center p {
+  font-size: var(--text-sm);
+}
+.confirmation-center small {
+  font-size: var(--text-sm);
+}
+.confirmation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 15px auto;
+}
+.confirmation-list span {
+  display: flex;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius-ui);
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+}
+.ready-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text);
+}
+.ready-actions b {
+  font-size: var(--text-sm);
+}
+.ready-actions button {
+  font-size: var(--text-sm);
+  padding: 9px 15px;
+}
+.exit-dialog p {
+  font-size: var(--text-md);
+  line-height: 1.7;
+}
+.exit-dialog > button {
+  margin: 6px;
+}
+/* The verified grid remains content-sized. Larger cards get the space saved by the action row. */
+.decision-context {
+  margin-bottom: 4px;
+}
+.decision-context > b {
+  font-size: var(--text-md);
+}
+.decision-context > span,
+.decision-context > small {
+  font-size: var(--text-sm);
+}
+.three-decisions {
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 8px;
+}
+.three-decisions button,
+.three-decisions .retreat-action {
+  min-height: 40px;
+  padding: 6px 12px;
+  gap: 2px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.three-decisions strong {
+  font-size: var(--text-md);
+  letter-spacing: 0;
+}
+.three-decisions span {
+  font-size: var(--text-sm);
+}
+.advanced-toggle {
+  padding-top: 5px;
+  font-size: var(--text-sm);
+}
+.action-bar {
+  padding: 7px 10px !important;
+}
+.community-cards .playing-card {
+  width: 64px;
+  height: 92px;
+}
+.community-cards {
+  min-height: 92px;
+}
+.hole-cards .playing-card {
+  width: 76px;
+  height: 108px;
+}
+.hole-cards .rune-value {
+  font-size: var(--text-lg);
+}
+.hole-cards .rune-element {
+  font-size: var(--text-lg);
+}
+.skill-card {
+  width: 79px;
+  height: 112px;
+  min-width: 79px;
+  padding: 6px;
+}
+.skill-card > b {
+  font-size: var(--text-sm);
+}
+.skill-card > span {
+  font-size: var(--text-lg);
+  line-height: 38px;
+  height: 38px;
+}
+.skill-card > small {
+  font-size: var(--text-sm);
+}
+.skill-card > em {
+  font-size: var(--text-sm);
+}
+.skill-cards {
+  height: 130px;
+  gap: 9px;
+}
+.hand-label {
+  font-size: var(--text-sm);
+}
+.hand-label small {
+  font-size: var(--text-sm);
+}
+.hole-area {
+  column-gap: 10px;
+}
+.opponent-cards .playing-card.small {
+  width: 31px;
+  height: 43px;
+}
+.opponent-cards .rune-value {
+  font-size: var(--text-md);
+}
+.opponent-cards .rune-element {
+  font-size: var(--text-sm);
+}
+.player-seat .contribution {
+  margin-top: 4px;
+}
+.skill-can-target {
+  transition: box-shadow 0.2s;
+}
+.skill-dropping .skill-can-target {
+  outline: 3px dashed var(--color-accent);
+  outline-offset: 5px;
+  box-shadow: 0 0 25px color-mix(in srgb, var(--color-accent) 46.67%, transparent);
+  z-index: 60;
+}
+.skill-source {
+  box-shadow:
+    0 0 0 3px var(--color-panel),
+    0 0 24px color-mix(in srgb, var(--color-panel) 53.33%, transparent) !important;
+}
+.skill-affected {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.skill-dropping [data-skill-slot] {
+  position: relative;
+  z-index: 61;
+}
+.skill-caster.dragging {
+  background: transparent !important;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.skill-caster .card-popover {
+  width: 390px;
+  max-width: 94vw;
+  padding: 23px;
+  overflow: auto;
+}
+.cast-preview {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 145px;
+  height: 194px;
+  margin: 0 auto 18px;
+  background: linear-gradient(var(--color-panel), var(--color-panel));
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--color-page) 40%, transparent);
+  color: var(--color-text);
+}
+.cast-preview:active {
+  cursor: grabbing;
+}
+.cast-preview > span {
+  font-size: var(--text-lg);
+}
+.cast-preview > b {
+  font-size: var(--text-md);
+}
+.cast-preview > small {
+  font-size: var(--text-sm);
+}
+.cast-preview > em {
+  font-size: var(--text-sm);
+  font-style: normal;
+  max-width: 120px;
+  text-align: center;
+}
+.card-popover .drag-instruction {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  padding: 8px 0;
+}
+.cast-hint {
+  font-size: var(--text-sm);
+  color: var(--color-accent) !important;
+}
+.manual-cast {
+  margin: 14px 0;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.manual-cast label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+  gap: 10px;
+}
+.manual-cast select {
+  padding: 7px;
+  min-width: 110px;
+}
+.card-popover > .purple {
+  width: 100%;
+  margin-top: 10px;
+}
+.skill-drag-ghost {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: color-mix(in srgb, var(--color-panel) 94.12%, transparent);
+  color: var(--color-text);
+  border: 2px solid var(--color-muted);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--color-panel) 53.33%, transparent);
+  pointer-events: none;
+}
+.skill-drag-ghost > span {
+  font-size: var(--text-lg);
+}
+.skill-drag-ghost > b {
+  font-size: var(--text-md);
+}
+.skill-drag-ghost > small {
+  position: absolute;
+  top: 100%;
+  margin-top: 10px;
+  background: color-mix(in srgb, var(--color-panel) 92.94%, transparent);
+  color: var(--color-text);
+  width: 210px;
+  padding: 9px;
+  border-radius: var(--radius-ui);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+.skill-drag-ghost.valid {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+.skill-flight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+}
+.skill-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.skill-paths path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 8 8;
+}
+.source-path {
+  stroke: var(--color-panel);
+  animation: path-source 4.5s both;
+}
+.target-path {
+  stroke: var(--color-accent);
+  animation: path-target 4.5s both;
+}
+.flying-skill-card {
+  position: fixed;
+  width: 154px;
+  min-height: 210px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: linear-gradient(145deg, var(--color-panel), var(--color-panel));
+  color: var(--color-text);
+  border: 2px solid var(--color-muted);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 12px 45px color-mix(in srgb, var(--color-panel) 40%, transparent);
+  animation: skill-from-seat 4.5s both;
+}
+.flying-skill-card > span {
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+.flying-skill-card > b {
+  font-size: var(--text-md);
+}
+.flying-skill-card > p {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  margin: 0;
+}
+.flying-skill-card > small {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.skill-source-ring,
+.skill-target-ring {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 3px solid var(--color-panel);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--color-panel) 60%, transparent);
+  animation: seat-cast-glow 4.5s both;
+}
+.skill-source-ring small,
+.skill-target-ring small {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 7px;
+  background: color-mix(in srgb, var(--color-panel) 92.94%, transparent);
+  color: var(--color-text);
+  padding: 5px 9px;
+  border-radius: var(--radius-ui);
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+.skill-target-ring {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  animation: target-cast-glow 4.5s both;
+}
+@keyframes skill-from-seat {
+  0% {
+    transform: translate(calc(-50% + var(--from-x)), calc(-50% + var(--from-y))) scale(0.16);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  28%,
+  70% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translate(calc(-50% + var(--to-x)), calc(-50% + var(--to-y))) scale(0.18);
+    opacity: 0;
+  }
+}
+@keyframes path-source {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  12%,
+  28% {
+    opacity: 0.9;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes path-target {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  65%,
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes seat-cast-glow {
+  0% {
+    opacity: 0;
+    scale: 0.7;
+  }
+  12%,
+  30% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes target-cast-glow {
+  0%,
+  55% {
+    opacity: 0;
+    scale: 0.7;
+  }
+  75%,
+  92% {
+    opacity: 1;
+    scale: 1.2;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@media (max-width: 1150px) {
+  .brand h1 {
+    font-size: var(--text-lg);
+  }
+  .brand h1 small {
+    display: none;
+  }
+  .header-controls > button:nth-last-of-type(n + 4) {
+    display: none;
+  }
+  .account-entry {
+    max-width: 155px;
+  }
+  .theme-picker > span {
+    display: none;
+  }
+  .hole-area {
+    grid-template-columns: auto;
+  }
+  .reveal-own {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: none;
+  }
+  .hand-row {
+    gap: 12px;
+  }
+  .dock-tools {
+    min-width: 115px;
+    grid-template-columns: 1fr;
+  }
+  .dock-tools button {
+    font-size: var(--text-sm);
+    min-height: 23px;
+    padding: 4px;
+  }
+  .skill-card {
+    width: 72px;
+    min-width: 72px;
+    height: 108px;
+  }
+  .skill-cards {
+    height: 126px;
+  }
+}
+@media (max-width: 850px) {
+  .game-header .brand h1 {
+    font-size: var(--text-md);
+  }
+  .game-header .brand p {
+    font-size: var(--text-sm);
+  }
+  .header-controls {
+    gap: 5px;
+  }
+  .theme-picker select {
+    font-size: var(--text-sm);
+    max-width: 90px;
+  }
+  .account-entry {
+    max-width: 130px;
+  }
+  .hand-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dock-tools {
+    grid-template-columns: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .hole-cards .playing-card {
+    width: 62px;
+    height: 88px;
+  }
+  .hole-cards .rune-value {
+    font-size: var(--text-lg);
+  }
+  .skill-card {
+    width: 65px;
+    min-width: 65px;
+    height: 96px;
+  }
+  .skill-card > b {
+    font-size: var(--text-sm);
+  }
+  .skill-card > span {
+    font-size: var(--text-lg);
+  }
+  .skill-cards {
+    height: 114px;
+  }
+  .community-cards .playing-card {
+    width: 49px;
+    height: 70px;
+  }
+  .community-cards {
+    min-height: 70px;
+  }
+  .opponent-cards .playing-card.small {
+    width: 25px;
+    height: 35px;
+  }
+  .lobby-center {
+    width: 55%;
+  }
+  .lobby-center .match-settings {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .lobby-center .match-settings label {
+    font-size: var(--text-sm);
+  }
+  .lobby-center .match-settings input,
+  .lobby-center .match-settings select {
+    font-size: var(--text-sm);
+    padding: 4px;
+  }
+}
+@media (max-width: 650px) {
+  .game-header .brand h1 {
+    font-size: var(--text-md);
+  }
+  .game-header .brand p {
+    font-size: var(--text-sm);
+  }
+  .header-controls .account-entry > span:last-child {
+    display: none;
+  }
+  .account-entry {
+    padding: 4px !important;
+  }
+  .account-entry .preset-avatar {
+    width: 25px !important;
+    height: 25px !important;
+    font-size: var(--text-md) !important;
+  }
+  .theme-picker select {
+    max-width: 76px;
+    padding: 6px 3px;
+    font-size: var(--text-sm);
+  }
+  .header-controls .game-only {
+    display: none;
+  }
+  .header-controls > button {
+    font-size: var(--text-sm);
+    padding: 6px;
+  }
+  .header-controls {
+    gap: 4px;
+  }
+  .three-decisions button,
+  .three-decisions .retreat-action {
+    min-height: 38px;
+    padding: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .three-decisions strong {
+    font-size: var(--text-sm);
+  }
+  .three-decisions span {
+    font-size: var(--text-sm);
+  }
+  .hole-area {
+    width: 122px;
+  }
+  .hole-cards .playing-card {
+    width: 55px;
+    height: 79px;
+  }
+  .hole-cards .rune-value {
+    font-size: var(--text-lg);
+  }
+  .hole-cards .rune-element {
+    font-size: var(--text-md);
+  }
+  .skill-card {
+    width: 61px;
+    min-width: 61px;
+    height: 92px;
+  }
+  .skill-card > span {
+    font-size: var(--text-lg);
+    height: 30px;
+    line-height: 30px;
+  }
+  .skill-card > b {
+    font-size: var(--text-sm);
+  }
+  .skill-card > small {
+    font-size: var(--text-sm);
+  }
+  .skill-card > em {
+    font-size: var(--text-sm);
+  }
+  .skill-cards {
+    height: 111px;
+    padding-top: 7px;
+  }
+  .hand-label {
+    font-size: var(--text-sm);
+  }
+  .hand-label small {
+    font-size: var(--text-sm);
+  }
+  .community-cards .playing-card {
+    width: 35px;
+    height: 51px;
+  }
+  .community-cards .rune-value {
+    font-size: var(--text-md);
+  }
+  .community-cards .rune-element {
+    font-size: var(--text-sm);
+  }
+  .community-cards .rune-name {
+    font-size: var(--text-sm);
+  }
+  .community-cards {
+    min-height: 51px;
+  }
+  .opponent-cards .playing-card.small {
+    width: 17px;
+    height: 25px;
+  }
+  .opponent-cards .rune-value {
+    font-size: var(--text-sm);
+  }
+  .opponent-cards .rune-element {
+    font-size: var(--text-sm);
+  }
+  .account-dialog {
+    padding: 23px 16px;
+  }
+  .profile-hero {
+    gap: 12px;
+  }
+  .profile-hero .preset-avatar {
+    width: 55px !important;
+    height: 55px !important;
+    font-size: var(--text-lg) !important;
+  }
+  .profile-hero h2 {
+    font-size: var(--text-md);
+  }
+  .profile-metrics b {
+    font-size: var(--text-md);
+  }
+  .avatar-options {
+    gap: 4px;
+  }
+  .avatar-options .preset-avatar {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: var(--text-md) !important;
+  }
+  .account-tabs button {
+    font-size: var(--text-sm);
+    padding: 7px;
+  }
+  .friend-person small {
+    display: none;
+  }
+  .confirmation-center {
+    width: 60%;
+  }
+  .confirmation-center h2 {
+    font-size: var(--text-md);
+  }
+  .confirmation-list {
+    gap: 4px;
+    margin: 7px 0;
+  }
+  .confirmation-list span {
+    font-size: var(--text-sm);
+    padding: 4px;
+  }
+  .confirmation-center > p,
+  .confirmation-center > small {
+    font-size: var(--text-sm);
+  }
+  .ready-actions {
+    gap: 6px;
+  }
+  .ready-actions button {
+    font-size: var(--text-sm);
+    padding: 8px;
+  }
+  .ready-actions b {
+    font-size: var(--text-sm);
+  }
+  .cast-preview {
+    width: 125px;
+    height: 165px;
+    margin-bottom: 10px;
+  }
+  .cast-preview > span {
+    font-size: var(--text-lg);
+  }
+  .cast-preview > b {
+    font-size: var(--text-md);
+  }
+  .flying-skill-card {
+    width: 135px;
+    min-height: 185px;
+    padding: 15px 10px;
+  }
+  .flying-skill-card > span {
+    font-size: var(--text-lg);
+  }
+  .flying-skill-card > b {
+    font-size: var(--text-md);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .header-controls > button {
+    display: none;
+  }
+  .hand-dock {
+    overflow-y: auto;
+  }
+  .hole-cards .playing-card {
+    width: 44px;
+    height: 64px;
+  }
+  .skill-card {
+    width: 52px;
+    min-width: 52px;
+    height: 78px;
+  }
+  .skill-card > span {
+    font-size: var(--text-lg);
+    line-height: 25px;
+    height: 25px;
+  }
+  .skill-card > b {
+    font-size: var(--text-sm);
+  }
+  .skill-cards {
+    height: 97px;
+  }
+  .community-cards .playing-card {
+    width: 32px;
+    height: 47px;
+  }
+  .community-cards {
+    min-height: 47px;
+  }
+  .hand-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  .hole-area {
+    width: 100px;
+  }
+  .cast-preview {
+    width: 100px;
+    height: 132px;
+  }
+  .skill-caster .card-popover {
+    max-height: 95dvh;
+  }
+  .flying-skill-card {
+    width: 120px;
+    min-height: 165px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flying-skill-card {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+  .skill-paths path,
+  .skill-source-ring,
+  .skill-target-ring {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+.entry-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: var(--ink);
+}
+.entry-identity b {
+  font-size: var(--text-md);
+}
+.entry-identity span {
+  font-size: var(--text-sm);
+  flex: 1;
+}
+.entry-identity button {
+  font-size: var(--text-sm);
+  padding: 5px 7px;
+}
+.entry-signin {
+  width: 100%;
+  margin: 10px 0;
+  font-size: var(--text-sm);
+}
+.match-setting-note {
+  grid-column: 1/-1;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.8;
+}
+.arena {
+  background: radial-gradient(
+    ellipse at 50% 5%,
+    color-mix(in srgb, var(--page-b) 70%, transparent),
+    transparent 65%
+  );
+}
+.hole-cards {
+  align-items: flex-start;
+}
+.self-player.skill-source,
+.self-player.skill-affected {
+  outline: none;
+  box-shadow: none !important;
+}
+.self-player.skill-source .portrait-ring {
+  box-shadow:
+    0 0 0 3px var(--color-panel),
+    0 0 24px color-mix(in srgb, var(--color-panel) 53.33%, transparent);
+}
+.self-player.skill-affected .portrait-ring {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.entry-identity > .preset-avatar {
+  flex: 0 0 34px;
+}
+.entrance-card {
+  transform: none;
+  padding: 18px;
+}
+.entrance-card > h2 {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  margin: 8px 0;
+}
+.entrance-card > p {
+  margin-bottom: 8px;
+}
+.entrance-card .entry-identity {
+  padding: 6px 0;
+}
+.entrance-card .match-settings {
+  gap: 7px;
+  margin: 8px 0;
+}
+.entrance-card .match-settings label {
+  font-size: var(--text-sm);
+  gap: 4px;
+}
+.entrance-card .match-settings input,
+.entrance-card .match-settings select {
+  padding: 6px;
+}
+.entrance-card .start-button {
+  padding: 11px;
+  font-size: var(--text-lg);
+}
+.entrance-card .entry-join {
+  margin: 14px 0 10px;
+}
+.entrance-card .entrance-disclaimer {
+  line-height: 1.5;
+}
+.flying-skill-card,
+.cast-preview {
+  background: linear-gradient(145deg, var(--panel-a), var(--panel-b));
+  border-color: var(--line);
+}
+.scene-targeting .arena {
+  outline: 3px dashed var(--color-accent);
+  outline-offset: -8px;
+  box-shadow: inset 0 0 35px color-mix(in srgb, var(--color-accent) 26.67%, transparent);
+}

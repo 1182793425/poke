@@ -1,0 +1,333 @@
+/* Default theme: quiet grayscale. Change only these five base colors for a new theme. */
+:root {
+  --color-page: #f3f3f3;
+  --color-panel: #ffffff;
+  --color-text: #292929;
+  --color-muted: #707070;
+  --color-accent: #444444;
+  --page-a: var(--color-page);
+  --page-b: var(--color-page);
+  --page-c: var(--color-page);
+  --ink: var(--color-text);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --panel-a: var(--color-panel);
+  --panel-b: var(--color-panel);
+  --panel-inner: var(--color-page);
+  --surface: var(--color-panel);
+  --input: var(--color-page);
+  --hero: var(--color-text);
+  --line: var(--color-muted);
+  --surface-line: var(--color-muted);
+  --accent: var(--color-accent);
+  --button: var(--color-panel);
+  --button-hover: var(--color-page);
+  --gold: var(--color-accent);
+  --violet: var(--color-accent);
+  --control-bg: var(--color-panel);
+  --control-border: var(--color-muted);
+  --control-ink: var(--color-text);
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-page);
+}
+body,
+.game-shell {
+  background: var(--color-page) !important;
+  color: var(--color-text) !important;
+}
+.game-shell .scenery {
+  display: none;
+}
+:where(.game-shell, .modal-shade, .private-result-shade, .quick-chat-panel)
+  :where(h1, h2, h3, h4, p, label, span, b, strong, small, em, i, output, a) {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+:where(.game-shell, .modal-shade, .private-result-shade)
+  :where(p, small, .subtle, .round-note, .lobby-footnote) {
+  color: var(--color-muted) !important;
+  opacity: 1 !important;
+}
+:where(.game-shell, .modal-shade) :where(button, input, select, textarea) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+  text-shadow: none !important;
+}
+:where(.game-shell, .modal-shade) :where(input, textarea)::placeholder {
+  color: var(--color-muted) !important;
+  opacity: 1;
+}
+:where(.game-shell, .modal-shade) button:disabled {
+  opacity: 1 !important;
+  filter: none !important;
+  color: var(--color-muted) !important;
+  border-style: dashed !important;
+  box-shadow: none !important;
+}
+:where(.game-shell, .modal-shade)
+  :where(button.gold, button.active, button.picked, button.selected) {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+}
+.game-shell .game-header,
+.game-shell .room-directory,
+.game-shell .hand-dock,
+.game-status-bar,
+.quick-chat-panel,
+.modal-shade :where(.dialog, .account-dialog, .room-create-dialog),
+.private-result-dialog {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+}
+.game-shell .lobby-portals > button,
+.game-shell .lobby-portals > button:first-child,
+.game-shell .lobby-portals > button:nth-child(2) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+}
+.game-shell .lobby-portals > button > span {
+  color: var(--color-accent) !important;
+}
+.game-shell .lobby-portals small {
+  color: var(--color-muted) !important;
+}
+:where(.game-shell, .modal-shade) :where(.playing-card, .rune-tile) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+  text-shadow: none !important;
+}
+:where(.game-shell, .modal-shade) :where(.playing-card, .rune-tile) * {
+  color: var(--color-text) !important;
+  text-shadow: none !important;
+}
+:where(.game-shell, .modal-shade) :where(.playing-card.back, .playing-card:has(.empty-card)) {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+}
+:where(.game-shell, .modal-shade) :where(.playing-card.back, .playing-card:has(.empty-card)) * {
+  color: var(--color-text) !important;
+}
+.game-shell .skill-card {
+  background: var(--color-panel) !important;
+  color: var(--color-text) !important;
+}
+.game-shell .skill-card.picked {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+}
+.player-bubble,
+.player-bubble[data-tone='qualified'] {
+  background: var(--color-text) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-muted) !important;
+}
+.player-bubble[data-tone='qualified'] {
+  background: var(--color-accent) !important;
+}
+.player-bubble[data-tone='eliminated'] {
+  background: var(--color-muted) !important;
+  color: var(--color-page) !important;
+}
+.player-bubble * {
+  color: inherit !important;
+}
+.energy-meter,
+.energy-meter b {
+  color: var(--color-text) !important;
+  text-shadow: none !important;
+}
+.energy-track {
+  background: var(--color-page) !important;
+  border-color: var(--color-muted) !important;
+}
+.energy-track .energy-fill {
+  background: var(--color-accent) !important;
+  box-shadow: none !important;
+}
+input[type='range'] {
+  background: var(--color-page) !important;
+  border-color: var(--color-muted) !important;
+  accent-color: var(--color-accent);
+}
+input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0% var(--range-progress, 0%),
+    var(--color-muted) var(--range-progress, 0%) 100%
+  ) !important;
+}
+input[type='range']::-webkit-slider-thumb {
+  background: var(--color-text) !important;
+  border-color: var(--color-page) !important;
+  box-shadow: none !important;
+}
+input[type='range']::-moz-range-track {
+  background: var(--color-muted) !important;
+}
+input[type='range']::-moz-range-progress {
+  background: var(--color-accent) !important;
+  height: 100%;
+  border-radius: inherit;
+}
+input[type='range']::-moz-range-thumb {
+  background: var(--color-text) !important;
+  border-color: var(--color-page) !important;
+}
+.friend-chat,
+.friends-conversation .friend-chat,
+.friends-conversation .chat-messages article {
+  background: var(--color-page) !important;
+  color: var(--color-text) !important;
+}
+.friends-conversation .chat-messages article.mine {
+  background: var(--color-panel) !important;
+  border: 1px solid var(--color-accent);
+}
+.error-toast,
+.account-error,
+.account-success {
+  background: var(--color-page) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-accent) !important;
+}
+.rank-badge {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+}
+.settings-grid .setting-row {
+  grid-column: auto !important;
+}
+/* Friends workspace shares the navigation's left edge; messages are plain text. */
+.modal-shade .account-dialog.friends-page > .account-tabs {
+  padding: 0 !important;
+  margin: 0 0 var(--space-md) !important;
+}
+.friends-page .friends-workspace,
+.friends-page .friends-sidebar,
+.friends-page .friend-search {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.modal-shade .friends-page .friends-sidebar h3 {
+  font-size: var(--text-md) !important;
+  margin: var(--space-md) 0 var(--space-sm) !important;
+}
+.friends-page .friend-search {
+  flex-wrap: nowrap;
+}
+.friends-page .friend-search input {
+  width: 0 !important;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.friends-page .friends-sidebar {
+  padding-right: var(--space-md);
+}
+.friends-page .friends-conversation .friend-chat {
+  padding: 0 !important;
+  background: transparent !important;
+}
+.friends-page .friends-conversation .chat-messages {
+  padding: var(--space-sm) 0 !important;
+}
+.friends-page .friends-conversation .chat-messages article,
+.friends-page .friends-conversation .chat-messages article.mine {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 var(--space-md) !important;
+  padding: 0 !important;
+  text-align: left;
+}
+.friends-page .chat-messages,
+.friends-page .chat-messages article p,
+.friends-page .message-meta,
+.friends-page .message-meta span,
+.friends-page .message-meta time {
+  font-size: var(--text-sm) !important;
+}
+.friends-page .chat-messages article p {
+  margin: var(--space-sm) 0 0 !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.modal-shade .friends-page .message-name {
+  font-size: var(--text-sm) !important;
+  font-weight: 400 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  color: var(--color-accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.modal-shade.friend-profile-overlay {
+  z-index: 450 !important;
+}
+/* Match statistics use opaque dark surfaces and explicit readable text roles. */
+.modal-shade .stats-grid article {
+  background: var(--color-page) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-muted) !important;
+}
+.modal-shade .stats-grid article > span {
+  color: var(--color-text) !important;
+  font-size: var(--text-md) !important;
+}
+.modal-shade .stats-grid article > b {
+  color: var(--color-accent) !important;
+  font-size: var(--text-lg) !important;
+}
+.modal-shade .stats-grid article > small,
+.modal-shade .dialog .stat-note {
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+  opacity: 1 !important;
+}
+
+/* Betting action keeps the primary contrast pair in every interaction state. */
+.game-shell .inline-bet-controls > button.bet-submit:not(:disabled) {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-accent) !important;
+}
+.game-shell .inline-bet-controls > button.bet-submit:disabled {
+  background: var(--color-panel) !important;
+  color: var(--color-muted) !important;
+  border-color: var(--color-muted) !important;
+}
+
+/* Plain chat rows: same typography, incoming left / outgoing right. */
+.modal-shade .friends-page .friends-conversation .chat-messages article.mine {
+  text-align: right !important;
+}
+.friends-page .chat-messages article.mine .message-meta {
+  justify-content: flex-end;
+}
+.modal-shade .friends-page .chat-messages article :is(p, button, span, time) {
+  font-family: inherit !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal;
+}
+.modal-shade .friends-page .chat-messages article p {
+  color: var(--color-text) !important;
+}

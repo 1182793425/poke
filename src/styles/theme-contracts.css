@@ -1,0 +1,241 @@
+/* Card contract: front, back, ink, ornament, pattern, and suit artwork (themes.js).
+   Independent from UI colors; applies equally to board, hand, results and skills. */
+:root,
+:root[data-card-theme='classic'] {
+  --card-face: #f5f0df;
+  --card-ink: #293348;
+  --card-back: #293348;
+  --card-back-ink: #e9ca83;
+  --card-ornament: #b39759;
+  --card-pattern: repeating-linear-gradient(45deg, transparent 0 8px, #b3975920 8px 10px);
+  --card-font: system-ui, sans-serif;
+  --card-skill-face: #e9dfc5;
+}
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile {
+  background: var(--card-pattern), var(--card-face) !important;
+  color: var(--card-ink) !important;
+  border-color: var(--card-ornament) !important;
+  font-family: var(--card-font);
+}
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile * {
+  color: var(--card-ink) !important;
+  font-family: var(--card-font);
+}
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile.back {
+  background: var(--card-pattern), var(--card-back) !important;
+  box-shadow:
+    inset 0 0 0 3px var(--card-back),
+    inset 0 0 0 4px var(--card-ornament) !important;
+}
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile.back * {
+  color: var(--card-back-ink) !important;
+}
+.game-shell button.skill-card,
+.flying-skill-card,
+.modal-shade .card-popover {
+  background: var(--card-pattern), var(--card-skill-face) !important;
+  color: var(--card-ink) !important;
+  border-color: var(--card-ornament) !important;
+  font-family: var(--card-font);
+}
+.game-shell button.skill-card *,
+.flying-skill-card *,
+.modal-shade .card-popover :is(h2, h3, p, small, strong) {
+  color: var(--card-ink) !important;
+}
+.game-shell button.skill-card.picked {
+  outline: 3px solid var(--card-ornament) !important;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px var(--card-face) !important;
+}
+.settings-grid .theme-setting {
+  margin: 0;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-ui);
+  min-width: 0;
+}
+.theme-setting legend {
+  font-size: var(--text-md);
+  padding: 0 var(--space-sm);
+}
+.theme-choices {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.theme-choices > button {
+  flex: 1 1 auto;
+  font-size: var(--text-sm) !important;
+  min-height: var(--control-sm) !important;
+}
+
+/* The same back-face contract is available to concealed skill cards. */
+.game-shell button.skill-card.back,
+.flying-skill-card.back {
+  background: var(--card-pattern), var(--card-back) !important;
+  color: var(--card-back-ink) !important;
+}
+.game-shell button.skill-card.back *,
+.flying-skill-card.back * {
+  color: var(--card-back-ink) !important;
+}
+
+/* Element materials are card art, independent of the five-color interface palette.
+   Suit IDs remain stable: 0 metal, 1 fire, 2 wood, 3 water. */
+:root {
+  --element-metal: #9b6a12;
+  --element-metal-light: #ffe39a;
+  --element-wood: #695036;
+  --element-wood-light: #bd9970;
+  --element-water: #176da6;
+  --element-water-light: #8de2f2;
+  --element-fire: #b33a30;
+  --element-fire-light: #ffab6e;
+  --element-frame-width: 4px;
+  --element-detail-opacity: 1;
+}
+.playing-card.element-0 {
+  --element-ink: var(--element-metal);
+  --element-light: var(--element-metal-light);
+}
+.playing-card.element-1 {
+  --element-ink: var(--element-fire);
+  --element-light: var(--element-fire-light);
+}
+.playing-card.element-2 {
+  --element-ink: var(--element-wood);
+  --element-light: var(--element-wood-light);
+}
+.playing-card.element-3 {
+  --element-ink: var(--element-water);
+  --element-light: var(--element-water-light);
+}
+:is(.game-shell, .modal-shade, .private-result-shade)
+  .playing-card.rune-tile:not(.back):not(:has(.empty-card)) {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--element-ink) !important;
+}
+.playing-card.rune-tile .element-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--element-frame-width);
+  pointer-events: none;
+  z-index: 0;
+  background: var(--element-ink);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.playing-card.rune-tile.element-0 .element-frame {
+  background: linear-gradient(
+    125deg,
+    var(--element-ink),
+    var(--element-light) 22%,
+    var(--element-ink) 44%,
+    var(--element-light) 67%,
+    var(--element-ink)
+  );
+}
+.playing-card.rune-tile.element-2 .element-frame {
+  background: repeating-linear-gradient(
+    12deg,
+    var(--element-ink) 0 2px,
+    var(--element-light) 3px 4px,
+    var(--element-ink) 5px 8px
+  );
+}
+.playing-card.rune-tile.element-3 .element-frame {
+  background: repeating-linear-gradient(
+    125deg,
+    var(--element-ink) 0%,
+    var(--element-light) 25%,
+    var(--element-ink) 50%
+  );
+  background-size: 250% 250%;
+  animation: element-water-flow 5s linear infinite;
+}
+.playing-card.rune-tile.element-1 .element-frame {
+  background: linear-gradient(0deg, var(--element-ink), var(--element-light), var(--element-ink));
+  animation: element-fire-breathe 2.8s ease-in-out infinite;
+}
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile .rune-element,
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile .rune-element *,
+:is(.game-shell, .modal-shade, .private-result-shade) .playing-card.rune-tile .rune-name {
+  color: var(--element-ink) !important;
+}
+.playing-card .rune-element,
+.playing-card .rune-value,
+.playing-card .rune-name {
+  position: relative;
+  z-index: 1;
+}
+.rune-element .suit-mark {
+  display: block;
+  width: 1.35em;
+  height: 1.35em;
+  overflow: visible;
+}
+.suit-mark .suit-detail {
+  opacity: var(--element-detail-opacity);
+}
+.playing-card.rune-tile.unused .element-frame {
+  animation: none;
+}
+@keyframes element-water-flow {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+@keyframes element-fire-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing-card.rune-tile .element-frame {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+.card-theme-preview {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm);
+}
+.modal-shade .card-theme-preview .playing-card.rune-tile {
+  width: auto !important;
+  height: clamp(74px, 15dvh, 110px) !important;
+  min-width: 0;
+  aspect-ratio: 5 / 7;
+  flex: 0 1 auto;
+}
+.card-theme-preview .rune-value {
+  font-size: var(--text-md) !important;
+}
+.card-theme-preview .rune-element {
+  font-size: var(--text-sm) !important;
+}
+.card-theme-preview .rune-name {
+  display: block !important;
+  font-size: var(--text-sm) !important;
+}
+
+.modal-shade .settings-page .theme-choices > button.active {
+  background: var(--color-accent) !important;
+  color: var(--color-page) !important;
+  border-color: var(--color-accent) !important;
+}

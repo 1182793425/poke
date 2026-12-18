@@ -1,0 +1,284 @@
+{
+  "counter": {
+    "name": "反窥",
+    "icon": "↩",
+    "cost": 1,
+    "type": "反制",
+    "text": "被窥探时，反看对方一张真实符文。",
+    "usage": "拖到自己的头像，等待触发。",
+    "publicText": "反窥生效",
+    "targetMode": "self",
+    "category": "target",
+    "animation": {
+      "style": "pulse",
+      "duration": 900
+    },
+    "private": true
+  },
+  "disguise": {
+    "name": "伪装",
+    "icon": "◐",
+    "cost": 1,
+    "type": "欺骗",
+    "text": "普通窥探看到假符文，反窥仍看到真实符文。",
+    "usage": "拖到自己的头像。",
+    "publicText": "伪装生效",
+    "targetMode": "self",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    },
+    "private": true
+  },
+  "exchange": {
+    "name": "置换",
+    "icon": "⇄",
+    "cost": 2,
+    "type": "交换",
+    "text": "交换双方各一张符文。",
+    "usage": "先拖到自己的符文，再从该符文拖到对手符文。",
+    "publicText": "置换生效",
+    "targetMode": "enemy-card",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "peek": {
+    "name": "窥探",
+    "icon": "◉",
+    "cost": 1,
+    "type": "情报",
+    "text": "查看对手一张符文，可能是伪装。",
+    "usage": "拖到对手的一张符文。",
+    "publicText": "窥探生效",
+    "targetMode": "enemy-card",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "random": {
+    "name": "刷新",
+    "icon": "⟳",
+    "cost": 2,
+    "type": "随机",
+    "text": "将选中的符文替换为随机符文。",
+    "usage": "拖到自己要替换的那张符文。",
+    "publicText": "刷新符文生效",
+    "targetMode": "own-card",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "suit": {
+    "name": "换元素",
+    "icon": "◇",
+    "cost": 2,
+    "type": "改变",
+    "text": "改变自己一张符文的元素。",
+    "usage": "拖到自己的指定符文，再在弹窗中选择元素。",
+    "publicText": "更换元素生效",
+    "targetMode": "own-card",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "ward": {
+    "name": "护盾",
+    "icon": "⬡",
+    "cost": 1,
+    "type": "防守",
+    "text": "抵挡下一次窥探、置换或拆解。",
+    "targetMode": "self",
+    "category": "target",
+    "animation": {
+      "style": "pulse",
+      "duration": 900
+    },
+    "usage": "拖到自己的头像。",
+    "publicText": "护盾生效",
+    "private": true
+  },
+  "draw": {
+    "name": "补牌",
+    "icon": "✦",
+    "cost": 1,
+    "type": "补给",
+    "text": "获得两张技能，技能库上限八张。",
+    "targetMode": "self",
+    "category": "target",
+    "animation": {
+      "style": "pulse",
+      "duration": 900
+    },
+    "usage": "拖到自己的头像。",
+    "publicText": "补牌生效"
+  },
+  "disarm": {
+    "name": "拆解",
+    "icon": "✂",
+    "cost": 1,
+    "type": "干扰",
+    "text": "随机移除对手一张技能。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    },
+    "usage": "拖到对手的头像。",
+    "publicText": "拆解生效"
+  },
+  "aegis": {
+    "name": "守护符",
+    "icon": "✧",
+    "cost": 0,
+    "type": "被动",
+    "text": "自动抵挡一次敌方技能，随后消耗。",
+    "targetMode": "self",
+    "category": "target",
+    "passive": true,
+    "animation": {
+      "style": "pulse",
+      "duration": 900
+    },
+    "usage": "持有生效，无需拖动。",
+    "publicText": "守护符生效"
+  },
+  "swap": {
+    "name": "换位",
+    "icon": "⇆",
+    "cost": 1,
+    "type": "私密",
+    "text": "交换自己左右两张符文的位置。",
+    "usage": "拖到自己任意一张符文。",
+    "targetMode": "own-card",
+    "category": "target",
+    "private": true,
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "steal": {
+    "name": "偷取",
+    "icon": "✦",
+    "cost": 2,
+    "type": "技能",
+    "text": "随机偷取对手一张技能，可被护盾或护身符抵挡。",
+    "usage": "拖到对手头像。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1600
+    }
+  },
+  "rank": {
+    "name": "改数",
+    "icon": "✦",
+    "cost": 3,
+    "type": "技能",
+    "text": "将选中的手牌数字改为 2–14，元素不变。",
+    "usage": "拖到自己的指定符文，在弹窗中输入数字。",
+    "targetMode": "own-card",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1600
+    }
+  },
+  "board_refresh": {
+    "name": "重铸",
+    "icon": "✦",
+    "cost": 5,
+    "type": "技能",
+    "text": "刷新全部五张公共符文；仅最终轮可抽到，概率10%。",
+    "usage": "拖到中央公共符文区。",
+    "targetMode": "scene",
+    "category": "scene",
+    "animation": {
+      "style": "flight",
+      "duration": 1600
+    }
+  },
+  "rollback": {
+    "name": "回溯",
+    "icon": "↶",
+    "cost": 3,
+    "type": "反制",
+    "text": "秘密准备，下一次对手改变你的手牌时自动撤销该次换牌；对手技能仍消耗。",
+    "usage": "拖到自己的头像，保护持续到本局结束或触发一次。",
+    "targetMode": "self",
+    "category": "target",
+    "private": true,
+    "animation": {
+      "style": "pulse",
+      "duration": 1600
+    }
+  },
+  "flow_block": {
+    "name": "断流",
+    "icon": "✦",
+    "cost": 3,
+    "type": "限制",
+    "text": "目标直到下个回合结束，无法获得其他玩家回合带来的1点圣水；自身回合仍加2。",
+    "usage": "拖到对手头像。可被护盾或护身符抵挡；同类限制只刷新，不叠加。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "siphon": {
+    "name": "汲能",
+    "icon": "✦",
+    "cost": 3,
+    "type": "限制",
+    "text": "扣除对手最多4圣水，获得实际扣除量的一半，向下取整。",
+    "usage": "拖到对手头像。可被护盾或护身符抵挡；同类限制只刷新，不叠加。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "skill_limit": {
+    "name": "禁咒",
+    "icon": "✦",
+    "cost": 4,
+    "type": "限制",
+    "text": "目标下个回合最多使用1张主动技能。投入、弃牌和自动防守不受限。",
+    "usage": "拖到对手头像。可被护盾或护身符抵挡；同类限制只刷新，不叠加。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  },
+  "combo_tax": {
+    "name": "连招税",
+    "icon": "✦",
+    "cost": 3,
+    "type": "限制",
+    "text": "目标下个回合从第2张主动技能起，每张额外消耗2圣水。",
+    "usage": "拖到对手头像。可被护盾或护身符抵挡；同类限制只刷新，不叠加。",
+    "targetMode": "enemy-player",
+    "category": "target",
+    "animation": {
+      "style": "flight",
+      "duration": 1400
+    }
+  }
+}

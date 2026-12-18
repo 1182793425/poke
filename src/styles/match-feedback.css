@@ -1,0 +1,516 @@
+/* Ranked showdown, non-blocking arrivals, and public game notices. */
+.avatar-button {
+  padding: 0;
+  display: block;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  background-color: var(--color-panel);
+}
+.avatar-button:hover {
+  box-shadow: 0 0 15px color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+.avatar-button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.ranked-result {
+  width: min(680px, 82%);
+  max-height: 94%;
+  top: 50%;
+  padding: 18px 22px;
+}
+.ranked-result h2 {
+  font-size: var(--text-lg);
+  margin: 10px 0 15px;
+}
+.showdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 17px;
+  position: relative;
+  max-height: 43dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.showdown-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 88px;
+  gap: 12px;
+  align-items: center;
+  background: var(--color-page);
+  border: 1px solid color-mix(in srgb, var(--color-panel) 40%, transparent);
+  border-radius: var(--radius-ui);
+  padding: 10px 12px;
+  min-height: 72px;
+  transition:
+    background 0.8s,
+    border-color 0.8s,
+    box-shadow 0.8s;
+}
+.showdown-row.winner {
+  background: linear-gradient(100deg, var(--color-panel), var(--color-panel));
+  border: 2px solid var(--color-accent);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--color-accent) 13.33%, transparent);
+}
+.showdown-row.folded {
+  opacity: 0.65;
+}
+.standing-name {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  text-align: left;
+}
+.standing-name > strong {
+  grid-row: 1/3;
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+.standing-name > b {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+.standing-name > small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.standing-cards {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.standing-cards > .playing-card.small {
+  width: 31px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.standing-cards > small {
+  font-size: var(--text-sm);
+  max-width: 68px;
+}
+.standing-reward {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+.standing-reward > b {
+  font-size: var(--text-md);
+  color: var(--color-accent);
+}
+.standing-reward > small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.rank-move {
+  transition: transform 1.6s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+.rank-enter-active {
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+.rank-enter-from {
+  opacity: 0;
+  transform: translateY(15px);
+}
+.rank-leave-active {
+  position: absolute;
+}
+.skill-arrival {
+  position: absolute;
+  left: 50%;
+  top: -32px;
+  transform: translateX(-50%);
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--color-panel) 92.55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 53.33%, transparent);
+  border-radius: var(--radius-ui);
+  padding: 7px 16px;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  z-index: 28;
+  pointer-events: none;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-page) 33.33%, transparent);
+  animation: notice-in 0.35s;
+}
+.bet-announcement {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  max-width: 90%;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--color-page) 93.73%, transparent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-ui);
+  z-index: 30;
+  pointer-events: none;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-page) 33.33%, transparent);
+  font-size: var(--text-sm);
+  animation: bet-speak 0.7s ease-out;
+}
+.bet-announcement > b {
+  color: var(--color-text);
+}
+.bet-announcement > span {
+  color: var(--color-accent);
+}
+.bet-announcement strong {
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+.bet-announcement small {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.bet-call-enter-active,
+.bet-call-leave-active {
+  transition:
+    opacity 0.35s,
+    translate 0.35s;
+}
+.bet-call-enter-from {
+  opacity: 0;
+  translate: 0 15px;
+}
+.bet-call-leave-to {
+  opacity: 0;
+  translate: 0 -10px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.stats-grid article {
+  background: var(--color-page);
+  color: var(--color-text);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-ui);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.stats-grid article > span {
+  font-size: var(--text-md);
+}
+.stats-grid article > b {
+  font-size: var(--text-lg);
+}
+.stats-grid article > small {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.stat-note {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.game-only {
+  border-color: var(--color-muted) !important;
+  color: var(--color-text) !important;
+}
+.entrance-disclaimer {
+  display: block;
+  font-size: var(--text-sm) !important;
+  line-height: 1.65;
+  color: var(--color-panel) !important;
+}
+.entrance-disclaimer button {
+  display: block;
+  background: transparent;
+  color: var(--color-panel);
+  border: 0;
+  padding: 4px 0;
+  font-size: var(--text-sm);
+  box-shadow: none;
+}
+.game-header .game-only {
+  font-size: var(--text-sm);
+}
+.bet-announcement + .result-banner {
+  z-index: 31;
+}
+@keyframes bet-speak {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-height: 700px) and (min-width: 851px) {
+  .ranked-result {
+    padding: 12px;
+    max-height: 98%;
+  }
+  .ranked-result h2 {
+    font-size: var(--text-md);
+    margin: 7px 0;
+  }
+  .showdown-list {
+    max-height: 34dvh;
+    gap: 5px;
+    margin: 7px 0;
+  }
+  .showdown-row {
+    min-height: 50px;
+    padding: 6px 9px;
+  }
+  .standing-cards > .playing-card.small {
+    width: 25px;
+    height: 36px;
+  }
+  .standing-name > strong {
+    font-size: var(--text-md);
+  }
+  .ranked-result > button {
+    font-size: var(--text-sm);
+    padding: 8px;
+  }
+  .bet-announcement {
+    bottom: 0;
+    padding: 7px 15px;
+  }
+  .bet-announcement strong {
+    font-size: var(--text-lg);
+  }
+}
+@media (max-width: 850px) {
+  .ranked-result {
+    width: 90%;
+    max-height: 96%;
+    padding: 15px;
+  }
+  .showdown-row {
+    grid-template-columns: 110px 1fr 74px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .standing-name > b {
+    font-size: var(--text-sm);
+  }
+  .standing-cards > .playing-card.small {
+    width: 27px;
+    height: 39px;
+  }
+  .standing-reward > b {
+    font-size: var(--text-sm);
+  }
+  .skill-arrival {
+    top: -31px;
+    max-width: 95%;
+    font-size: var(--text-sm);
+  }
+  .bet-announcement {
+    padding: 8px 15px;
+    font-size: var(--text-sm);
+    gap: 9px;
+  }
+  .bet-announcement strong {
+    font-size: var(--text-lg);
+  }
+  .bet-announcement small {
+    font-size: var(--text-sm);
+  }
+}
+@media (max-width: 580px) {
+  .ranked-result {
+    width: 98%;
+    max-height: 98%;
+    padding: 10px 9px;
+  }
+  .ranked-result h2 {
+    font-size: var(--text-md);
+    margin: 7px 0;
+  }
+  .ranked-result > span {
+    font-size: var(--text-sm);
+    letter-spacing: 1px;
+  }
+  .showdown-list {
+    max-height: 36dvh;
+    gap: 5px;
+    margin: 8px 0 12px;
+  }
+  .showdown-row {
+    grid-template-columns: 87px 1fr 58px;
+    gap: 5px;
+    padding: 6px;
+    min-height: 58px;
+  }
+  .standing-name {
+    grid-template-columns: 17px 1fr;
+    gap: 2px 4px;
+  }
+  .standing-name > strong {
+    font-size: var(--text-md);
+  }
+  .standing-name > b {
+    font-size: var(--text-sm);
+    max-width: 65px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .standing-name > small {
+    font-size: var(--text-sm);
+  }
+  .standing-cards {
+    gap: 3px;
+  }
+  .standing-cards > .playing-card.small {
+    width: 24px;
+    height: 35px;
+  }
+  .standing-cards .playing-card.small b {
+    font-size: var(--text-sm);
+  }
+  .standing-cards .playing-card.small .suit {
+    font-size: var(--text-md);
+  }
+  .standing-cards > small {
+    font-size: var(--text-sm);
+    max-width: 45px;
+  }
+  .standing-reward > b {
+    font-size: var(--text-sm);
+  }
+  .standing-reward > small {
+    font-size: var(--text-sm);
+  }
+  .ranked-result > .gold {
+    font-size: var(--text-sm);
+    padding: 8px;
+  }
+  .bet-announcement {
+    bottom: 0;
+    gap: 7px;
+    padding: 7px 11px;
+    font-size: var(--text-sm);
+    max-width: 98%;
+  }
+  .bet-announcement strong {
+    font-size: var(--text-md);
+  }
+  .bet-announcement small {
+    font-size: var(--text-sm);
+  }
+  .skill-arrival {
+    left: 0;
+    transform: none;
+    max-width: 100%;
+    top: -30px;
+    font-size: var(--text-sm);
+    padding: 6px 10px;
+  }
+  .dock-tools {
+    bottom: calc(100% + 33px);
+  }
+  .stats-grid {
+    gap: 9px;
+  }
+  .stats-grid article {
+    padding: 12px 9px;
+  }
+  .stats-grid article > b {
+    font-size: var(--text-lg);
+  }
+  .stats-grid article > span {
+    font-size: var(--text-sm);
+  }
+  .game-header .game-only {
+    font-size: var(--text-sm);
+    max-width: 64px;
+    padding: 5px;
+  }
+  .game-header .wallet {
+    font-size: var(--text-sm);
+  }
+  .entrance-disclaimer {
+    font-size: var(--text-sm) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ranked-result {
+    width: 98%;
+    padding: 9px;
+    max-height: 98%;
+  }
+  .showdown-list {
+    max-height: 50dvh;
+  }
+  .showdown-row {
+    grid-template-columns: 90px 1fr 58px;
+    min-height: 47px;
+    padding: 5px;
+  }
+  .standing-cards > .playing-card.small {
+    width: 23px;
+    height: 33px;
+  }
+  .ranked-result h2 {
+    font-size: var(--text-md);
+    margin: 5px 0;
+  }
+  .standing-name > strong {
+    font-size: var(--text-md);
+  }
+  .standing-name > b,
+  .standing-reward > b {
+    font-size: var(--text-sm);
+  }
+  .standing-name > small,
+  .standing-reward > small {
+    font-size: var(--text-sm);
+  }
+  .skill-arrival {
+    top: -10px;
+    font-size: var(--text-sm);
+  }
+  .bet-announcement {
+    font-size: var(--text-sm);
+    padding: 5px 10px;
+    gap: 6px;
+  }
+  .bet-announcement strong {
+    font-size: var(--text-md);
+  }
+  .bet-announcement small {
+    font-size: var(--text-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rank-move,
+  .showdown-row {
+    transition: none !important;
+  }
+  .skill-arrival,
+  .bet-announcement {
+    animation: none !important;
+  }
+}

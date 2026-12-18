@@ -1,0 +1,7 @@
+services:
+  garnet:
+    image: ghcr.io/microsoft/garnet:latest
+    command: ["--bind", "0.0.0.0", "--port", "6379"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped

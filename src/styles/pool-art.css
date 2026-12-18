@@ -1,0 +1,391 @@
+/* Visible chip weight, contained inside the pool and each seat. */
+.chip-pile {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100px;
+  max-width: 350px;
+  width: 100%;
+  margin: 0 auto 6px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 5px color-mix(in srgb, var(--color-page) 53.33%, transparent));
+}
+.chip-tower {
+  --chip: var(--color-panel);
+  --rim: var(--color-muted);
+  position: relative;
+  width: 40px;
+  height: calc(var(--height) * 5px + 18px);
+  flex-shrink: 0;
+  transform: translateY(calc((var(--column) - 3) * 1px));
+  z-index: calc(10 - var(--column));
+}
+.chip-tower.ruby {
+  --chip: var(--color-panel);
+  --rim: var(--color-muted);
+}
+.chip-tower.ivory {
+  --chip: var(--color-muted);
+  --rim: var(--color-text);
+}
+.chip-tower.blue {
+  --chip: var(--color-panel);
+  --rim: var(--color-muted);
+}
+.chip-tower.gold {
+  --chip: var(--color-accent);
+  --rim: var(--color-accent);
+}
+.poker-chip {
+  position: absolute;
+  bottom: calc((var(--level) - 1) * 5px);
+  left: 0;
+  width: 43px;
+  height: 19px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--rim) 0deg 12deg,
+    var(--chip) 12deg 42deg,
+    var(--rim) 42deg 54deg,
+    var(--chip) 54deg 90deg
+  );
+  border: 1px solid color-mix(in srgb, var(--color-text) 46.67%, transparent);
+  box-shadow:
+    0 3px 0 var(--chip),
+    0 4px 0 color-mix(in srgb, var(--color-page) 66.67%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+}
+.poker-chip:before {
+  content: '';
+  position: absolute;
+  inset: 3px 7px;
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+  background: var(--chip);
+}
+.poker-chip span {
+  position: relative;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: 1;
+  opacity: 0.85;
+}
+.chip-pile.compact {
+  height: 35px;
+  gap: 0;
+  margin: 2px auto 0;
+  max-width: 95px;
+}
+.compact .chip-tower {
+  width: 24px;
+  height: calc(var(--height) * 3px + 10px);
+}
+.compact .poker-chip {
+  width: 26px;
+  height: 12px;
+  bottom: calc((var(--level) - 1) * 3px);
+  box-shadow:
+    0 2px 0 var(--chip),
+    0 3px 0 var(--color-page);
+}
+.compact .poker-chip span {
+  font-size: var(--text-sm);
+}
+.compact .poker-chip:before {
+  inset: 2px 4px;
+}
+.contribution .chip-pile {
+  grid-column: 1/-1;
+}
+.reward-core {
+  position: relative;
+  padding: 8px 18px 11px;
+  overflow: visible;
+  max-width: 410px;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    color-mix(in srgb, var(--color-panel) 92.55%, transparent),
+    color-mix(in srgb, var(--color-page) 92.94%, transparent)
+  );
+  border-color: var(--color-accent);
+}
+.reward-core > strong {
+  font-size: var(--text-lg);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 var(--color-panel);
+  font-variant-numeric: tabular-nums;
+}
+.reward-core > span {
+  font-size: var(--text-sm);
+}
+.reward-core > em {
+  font-size: var(--text-sm);
+}
+.deposit-flight {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  font-weight: 900;
+  text-shadow: 0 2px 7px var(--color-page);
+  animation: deposit-arrive 0.8s ease-out both;
+  pointer-events: none;
+  z-index: 4;
+}
+.deposit-flight:before {
+  content: '◉ ◉';
+  font-size: var(--text-md);
+  color: var(--color-accent);
+  margin-right: 8px;
+}
+.reward-core.settled {
+  animation: pool-claimed 1.2s ease-out;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--color-accent) 26.67%, transparent);
+}
+.result-banner {
+  box-shadow:
+    0 0 45px color-mix(in srgb, var(--color-accent) 20%, transparent),
+    0 12px 35px color-mix(in srgb, var(--color-page) 53.33%, transparent);
+}
+.result-banner h2 {
+  font-size: var(--text-lg);
+  text-shadow: 0 3px 4px var(--color-page);
+}
+.player-seat:has(.contribution strong) {
+  font-variant-numeric: tabular-nums;
+}
+.table-center {
+  top: 56%;
+}
+.arena {
+  min-height: 540px;
+  height: 540px;
+}
+.table-rim {
+  inset: 14% 17% 5%;
+}
+.contribution {
+  padding: 7px 9px;
+  gap: 2px 7px;
+}
+.seat-state {
+  min-height: 20px;
+}
+.community-cards {
+  margin-top: 5px;
+}
+.skill-effect {
+  top: 45%;
+}
+.round-note {
+  font-size: var(--text-sm);
+}
+.reward-core > .chip-pile {
+  flex: none;
+}
+@keyframes deposit-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 65px) scale(0.65);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1.05);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -35px) scale(0.9);
+  }
+}
+@keyframes pool-claimed {
+  0% {
+    box-shadow: 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent);
+  }
+  40% {
+    box-shadow: 0 0 50px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 32px color-mix(in srgb, var(--color-accent) 26.67%, transparent);
+  }
+}
+@media (max-width: 1100px) {
+  .chip-pile {
+    height: 82px;
+  }
+  .chip-tower {
+    width: 34px;
+  }
+  .poker-chip {
+    width: 37px;
+  }
+  .reward-core > strong {
+    font-size: var(--text-lg);
+  }
+  .arena {
+    height: 540px;
+  }
+  .reward-core {
+    max-width: 350px;
+  }
+}
+@media (max-width: 850px) {
+  .arena {
+    height: 600px;
+    min-height: 600px;
+  }
+  .table-center {
+    top: 58%;
+    width: 60%;
+  }
+  .table-rim {
+    inset: 22% 15% 4%;
+  }
+  .seat-0,
+  .seat-3 {
+    top: 33%;
+  }
+  .chip-pile {
+    gap: 0;
+    height: 75px;
+  }
+  .chip-tower {
+    width: 29px;
+  }
+  .poker-chip {
+    width: 32px;
+  }
+  .compact .poker-chip {
+    width: 24px;
+  }
+  .compact .chip-tower {
+    width: 22px;
+  }
+}
+@media (max-width: 580px) {
+  .arena {
+    height: 650px;
+    min-height: 650px;
+  }
+  .seat-0,
+  .seat-3 {
+    top: 54%;
+  }
+  .table-center {
+    top: 33%;
+    width: 92%;
+  }
+  .table-rim {
+    inset: 11% 5% 30%;
+  }
+  .reward-core {
+    max-width: 285px;
+    margin-bottom: 8px;
+  }
+  .reward-core > strong {
+    font-size: var(--text-lg);
+  }
+  .reward-core > .chip-pile {
+    height: 64px;
+    max-width: 235px;
+  }
+  .chip-tower {
+    width: 26px;
+  }
+  .poker-chip {
+    width: 29px;
+    height: 15px;
+  }
+  .chip-tower {
+    height: calc(var(--height) * 4px + 15px);
+  }
+  .poker-chip {
+    bottom: calc((var(--level) - 1) * 4px);
+  }
+  .chip-pile.compact {
+    height: 28px;
+  }
+  .community-cards .playing-card {
+    width: 43px;
+    height: 63px;
+  }
+  .deposit-flight {
+    font-size: var(--text-md);
+  }
+  .result-banner {
+    top: 35%;
+  }
+  .result-banner h2 {
+    font-size: var(--text-lg);
+  }
+  .contribution {
+    padding: 6px;
+  }
+  .reward-core > em {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deposit-flight {
+    animation: none;
+    display: none;
+  }
+  .reward-core.settled {
+    animation: none;
+  }
+}
+.chip-tower {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.contribution .current-bet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.contribution .current-bet b {
+  font-size: var(--text-md);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+.self-player > .contribution {
+  width: 100%;
+  margin-top: 10px;
+}
+.self-player .contribution > strong {
+  font-size: var(--text-lg);
+}
+.self-player .contribution > span {
+  font-size: var(--text-sm);
+}
+.own-contribution-mobile {
+  display: none;
+}
+@media (max-width: 580px) {
+  .own-contribution-mobile {
+    display: block;
+    margin-bottom: 12px;
+    max-width: 165px;
+  }
+  .own-contribution-mobile .chip-pile {
+    height: 28px;
+  }
+  .contribution .current-bet {
+    font-size: var(--text-sm);
+  }
+  .contribution .current-bet b {
+    font-size: var(--text-sm);
+  }
+}

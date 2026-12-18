@@ -1,0 +1,44 @@
+/* Native CSS zoom scales every element, including body-teleported overlays.
+   Only viewport bounds are compensated, not individual sizes or artwork ratios. */
+:root {
+  --ui-scale: 1;
+  --ui-viewport-height: calc(100dvh / var(--ui-scale));
+  --ui-viewport-width: calc(100vw / var(--ui-scale));
+  zoom: var(--ui-scale);
+}
+.game-shell {
+  min-height: var(--ui-viewport-height) !important;
+}
+.game-shell.ingame {
+  height: var(--ui-viewport-height) !important;
+  min-height: 0 !important;
+  max-height: var(--ui-viewport-height) !important;
+}
+.modal-shade :is(.dialog, .account-dialog, .room-create-dialog),
+.private-result-dialog,
+.match-results {
+  width: min(calc(var(--ui-viewport-width) * 0.94), 1200px) !important;
+  max-width: calc(var(--ui-viewport-width) * 0.94) !important;
+  max-height: calc(var(--ui-viewport-height) * 0.9) !important;
+}
+.modal-shade.account-shade .account-dialog,
+.modal-shade.account-shade .account-dialog.friends-page {
+  width: min(calc(var(--ui-viewport-width) * 0.94), 1200px) !important;
+  max-width: calc(var(--ui-viewport-width) * 0.94) !important;
+  height: min(calc(var(--ui-viewport-height) * 0.88), 780px) !important;
+  max-height: calc(var(--ui-viewport-height) * 0.88) !important;
+}
+.quick-chat-panel {
+  width: min(480px, calc(var(--ui-viewport-width) * 0.46));
+  max-height: calc(var(--ui-viewport-height) * 0.65);
+}
+.skill-caster .card-popover {
+  max-width: calc(var(--ui-viewport-width) * 0.94) !important;
+  max-height: calc(var(--ui-viewport-height) * 0.9) !important;
+}
+.settings-grid .ui-scale-setting {
+  grid-column: 1 / -1 !important;
+}
+.ui-scale-setting > button {
+  justify-self: start;
+}

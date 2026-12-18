@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" width="70" height="70" id="svg6359" version="1.0" viewBox="79 0 70 70">
+  <ns0:defs id="defs6361">
+    <ns1:perspective id="perspective6367" />
+    <ns1:perspective id="perspective5533" />
+    <ns1:perspective id="perspective3275" />
+    <ns1:perspective id="perspective2777" />
+    <ns1:perspective id="perspective2819" />
+    <ns1:perspective id="perspective2806" />
+    <ns1:perspective id="perspective2714" />
+    <ns1:perspective id="perspective6738" />
+    <ns1:perspective id="perspective6736" />
+    <ns1:perspective id="perspective6734" />
+    <ns1:perspective id="perspective6732" />
+    <ns1:perspective id="perspective6730" />
+    <ns1:perspective id="perspective6728" />
+    <ns1:perspective id="perspective2557" />
+    <ns1:perspective id="perspective6846" />
+    <ns1:perspective id="perspective6844" />
+    <ns1:perspective id="perspective6842" />
+    <ns1:perspective id="perspective6840" />
+    <ns1:perspective id="perspective6838" />
+    <ns1:perspective id="perspective6836" />
+    <ns1:perspective id="perspective9092" />
+    <ns1:perspective id="perspective9090" />
+    <ns1:perspective id="perspective9088" />
+    <ns1:perspective id="perspective9086" />
+    <ns1:perspective id="perspective9084" />
+    <ns1:perspective id="perspective9082" />
+    <ns1:perspective id="perspective9241" />
+    <ns1:perspective id="perspective9239" />
+    <ns1:perspective id="perspective9237" />
+    <ns1:perspective id="perspective9235" />
+    <ns1:perspective id="perspective9233" />
+    <ns1:perspective id="perspective9231" />
+    <ns1:perspective id="perspective9229" />
+    <ns1:perspective id="perspective9415" />
+    <ns1:perspective id="perspective9413" />
+    <ns1:perspective id="perspective9411" />
+    <ns1:perspective id="perspective9409" />
+    <ns1:perspective id="perspective9407" />
+    <ns1:perspective id="perspective9405" />
+    <ns1:perspective id="perspective9577" />
+    <ns1:perspective id="perspective9575" />
+    <ns1:perspective id="perspective9573" />
+    <ns1:perspective id="perspective9571" />
+    <ns1:perspective id="perspective9569" />
+    <ns1:perspective id="perspective9567" />
+    <ns1:perspective id="perspective9565" />
+    <ns1:perspective id="perspective12439" />
+    <ns1:perspective id="perspective12849" />
+  </ns0:defs>
+  <ns0:g id="layer1" transform="translate(-17.75,-8.5)">
+    <ns0:text xml:space="preserve" style="font-size:18px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:end;line-height:100%;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:DejaVu Serif;-inkscape-font-specification:DejaVu Serif Italic" x="10.8125" y="51.53125" id="text6874"><ns0:tspan id="tspan6876" x="10.8125" y="51.53125" /></ns0:text>
+    <ns0:path style="fill:#fedaa4;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:bevel;marker:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" id="path12855" d="M 75,42.5 A 32.5,32.5 0 1 1 10,42.5 A 32.5,32.5 0 1 1 75,42.5 z" transform="translate(12.75,1.25)" />
+    <ns0:path transform="matrix(0.8956604,0,0,0.8956604,17.184433,5.684433)" d="M 75,42.5 A 32.5,32.5 0 1 1 10,42.5 A 32.5,32.5 0 1 1 75,42.5 z" id="path12857" style="fill:none;fill-opacity:1;stroke:#cc0000;stroke-width:2.23298979;stroke-linecap:round;stroke-linejoin:bevel;marker:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+    <ns0:path style="fill:#fedaa4;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:bevel;marker:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" id="path12863" d="M 75,42.5 A 32.5,32.5 0 1 1 10,42.5 A 32.5,32.5 0 1 1 75,42.5 z" transform="translate(88.75,1.25)" />
+    <ns0:path transform="matrix(0.8956604,0,0,0.8956604,93.184433,5.684433)" d="M 75,42.5 A 32.5,32.5 0 1 1 10,42.5 A 32.5,32.5 0 1 1 75,42.5 z" id="path12865" style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:2.23298979;stroke-linecap:round;stroke-linejoin:bevel;marker:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+    <ns0:path style="font-size:40px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:end;line-height:100%;writing-mode:lr-tb;text-anchor:end;fill:#cc0000;fill-opacity:1;stroke:#cc0000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:DejaVu Serif;-inkscape-font-specification:DejaVu Serif Italic" d="M 46.421875,55.3125 L 46.421875,38.59375 L 47.515625,37.5 L 45.171875,36.40625 C 46.213531,34.32294 47.177071,32.4219 48.0625,30.703125 C 48.947903,28.984404 49.807277,27.916697 50.640625,27.5 L 47.046875,25.3125 C 46.005198,29.687528 44.677074,33.541691 43.0625,36.875 C 41.447911,40.208351 39.442704,43.593764 37.046875,47.03125 L 37.515625,47.5 C 39.598954,45.312512 41.786452,42.395849 44.078125,38.75 L 44.078125,55.46875 C 44.078116,57.239584 44.026033,59.479165 43.921875,62.1875 L 46.578125,61.09375 C 46.473947,59.010415 46.421864,57.083334 46.421875,55.3125 L 46.421875,55.3125 z M 58.921875,33.125 L 58.921875,38.75 L 47.984375,38.75 L 49.234375,40 C 50.17186,39.687518 51.213526,39.531268 52.359375,39.53125 L 58.921875,39.53125 L 58.921875,57.5 L 49.546875,57.5 L 50.796875,58.75 C 51.734359,58.437499 52.776024,58.28125 53.921875,58.28125 L 71.578125,58.28125 L 68.921875,55.46875 L 66.890625,57.5 L 61.265625,57.5 L 61.265625,39.53125 L 73.453125,39.53125 L 70.640625,36.40625 L 68.140625,38.75 L 61.265625,38.75 L 61.265625,28.59375 L 62.359375,27.65625 L 58.765625,25.9375 C 58.869768,28.645862 58.921851,31.041693 58.921875,33.125 L 58.921875,33.125 z" id="text12867" />
+    <ns0:path style="font-size:40px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:end;line-height:100%;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:DejaVu Serif;-inkscape-font-specification:DejaVu Serif Italic" d="M 129.84375,31 L 129.84375,40.21875 L 113.4375,40.21875 L 114.6875,41.46875 C 115.625,41.156267 116.66666,41.000017 117.8125,41 L 129.84375,41 L 129.84375,57.40625 L 116.25,57.40625 L 117.5,58.65625 C 118.43749,58.34375 119.47916,58.1875 120.625,58.1875 L 146.40625,58.1875 L 143.28125,55.0625 L 141.09375,57.40625 L 132.1875,57.40625 L 132.1875,41 L 149.0625,41 L 146.09375,37.875 L 143.75,40.21875 L 132.1875,40.21875 L 132.1875,28.65625 L 133.4375,27.5625 L 129.6875,25.84375 C 129.79165,28.03128 129.84373,29.750028 129.84375,31 L 129.84375,31 z" id="text12859" />
+  </ns0:g>
+</ns0:svg>
